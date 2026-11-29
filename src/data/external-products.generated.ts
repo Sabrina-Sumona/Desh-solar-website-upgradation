@@ -16909,8 +16909,10 @@ export const externalProducts = [
     ],
     "search": "su vastika falcon 1250va 12v ups su vastika ips ups ups 1250va 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/suvastika-falcon-1250.webp",
+    "importedGallery": [
+      "/assets/products/suvastika-falcon-1250.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "UPS",
@@ -17025,8 +17027,10 @@ export const externalProducts = [
     ],
     "search": "su vastika mppt 1500 solar hybrid ups su vastika mppt 1500 ips ups solar ips see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/suvastika-mppt-1500.webp",
+    "importedGallery": [
+      "/assets/products/suvastika-mppt-1500.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -17063,8 +17067,10 @@ export const externalProducts = [
     ],
     "search": "suvastika solar hybrid pcu pwm 1100 12v su vastika ips ups solar ips 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/suvastika-pwm-1100.webp",
+    "importedGallery": [
+      "/assets/products/suvastika-pwm-1100.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",

@@ -4135,6 +4135,27 @@ async function main() {
   }
 
 
+  
+  // DESH_SOLAR_SUVASTIKA_MANUAL_IMAGES_V1
+  // Keep approved manual images across future catalog syncs.
+  const suvastikaManualImages = {
+    "ext-su-vastika-su-vastika-falcon-1250va-12v-ups-3389c3b0": "/assets/products/suvastika-falcon-1250.webp",
+    "ext-su-vastika-mppt-1500-c3f1bd07": "/assets/products/suvastika-mppt-1500.webp",
+    "ext-su-vastika-suvastika-solar-hybrid-pcu-pwm-1100-12v-419a4a4e": "/assets/products/suvastika-pwm-1100.webp",
+  };
+
+  for (const item of unique) {
+    const image = suvastikaManualImages[item.id];
+
+    if (!image) continue;
+
+    item.approvedImages = {
+      ...item.approvedImages,
+      main: image,
+      gallery: [image],
+    };
+  }
+
   const generated =
     unique.map(
       productToGeneratedRecord
