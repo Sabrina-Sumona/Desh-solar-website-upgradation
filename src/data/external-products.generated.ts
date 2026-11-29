@@ -16757,8 +16757,10 @@ export const externalProducts = [
     ],
     "search": "smarten nova 1250va 12v pure sine wave home ups smarten ips ups ups 1250va 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/smarten-smarten-nova-1500va-sine-wave-ips-cum-ups.webp",
-    "importedGallery": ["/assets/products/smarten-smarten-nova-1500va-sine-wave-ips-cum-ups.webp"],
+    "image": "/assets/products/smarten-nova-1250va-approved.webp",
+    "importedGallery": [
+      "/assets/products/smarten-nova-1250va-approved.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "UPS",
@@ -16833,8 +16835,10 @@ export const externalProducts = [
     ],
     "search": "smarten nova 700va 12v pure sine wave home ups smarten ips ups ups 700va 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/smarten-smarten-nova-1500va-sine-wave-ips-cum-ups.webp",
-    "importedGallery": ["/assets/products/smarten-smarten-nova-1500va-sine-wave-ips-cum-ups.webp"],
+    "image": "/assets/products/smarten-smarten-nova-700va-12v-pure-sine-wave-home-ups.jpg",
+    "importedGallery": [
+      "/assets/products/smarten-smarten-nova-700va-12v-pure-sine-wave-home-ups.jpg"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "UPS",

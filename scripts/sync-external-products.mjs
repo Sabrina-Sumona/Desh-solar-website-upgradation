@@ -4156,7 +4156,27 @@ async function main() {
     };
   }
 
-  const generated =
+
+  // DESH_SOLAR_SMARTEN_NOVA_IMAGE_CORRECTIONS_V1
+  // Preserve approved exact-model Smarten NOVA images.
+  const smartenNovaApprovedImages = new Map([
+    ["ext-smarten-smarten-nova-700va-12v-pure-sine-wave-home-ups-17941fc0", "/assets/products/smarten-smarten-nova-700va-12v-pure-sine-wave-home-ups.jpg"],
+    ["ext-smarten-smarten-nova-1250va-12v-pure-sine-wave-home-ups-0be5ad74", "/assets/products/smarten-nova-1250va-approved.webp"],
+  ]);
+
+  for (const item of unique) {
+    const approved = smartenNovaApprovedImages.get(item.id);
+
+    if (!approved) continue;
+
+    item.approvedImages = {
+      ...item.approvedImages,
+      main: approved,
+      gallery: [approved],
+    };
+  }
+
+const generated =
     unique.map(
       productToGeneratedRecord
     );
