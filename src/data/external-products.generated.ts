@@ -16929,13 +16929,13 @@ export const externalProducts = [
   },
   {
     "id": "ext-su-vastika-su-vastika-1050-pure-sine-wave-ips-ccf2479b",
-    "name": "Su-vastika 1050 Pure Sine Wave IPS",
+    "name": "Su-vastika 1050 Pure Sine Wave UPS / IPS",
     "category": "ips",
     "categoryLabel": "IPS / UPS",
     "subcategory": "Home IPS",
     "brand": "su-vastika",
     "brandLabel": "Su-vastika",
-    "power": "See exact model specification",
+    "power": "900 VA / 640 W (12V DC)",
     "priceText": "Tk 10,200",
     "price": 10200,
     "oldPriceText": null,
@@ -16945,7 +16945,7 @@ export const externalProducts = [
       "business",
       "backup"
     ],
-    "search": "su vastika 1050 pure sine wave ips su vastika ips ups home ips see exact model specification",
+    "search": "su vastika 1050 pure sine wave ups ips 900 va 640 w 12v dc su vastika home ups inverter 900va 640w 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/suvastika-1050-official.webp",
     "importedGallery": [],
@@ -16963,7 +16963,8 @@ export const externalProducts = [
       "https://ipsbazarbd.com/product/su-vastika-1050-pure-sine-wave-ips/"
     ],
     "sourcePriceText": "BDT 10200.00",
-    "importStatus": "review"
+    "importStatus": "review",
+    "model": "1050"
   },
   {
     "id": "ext-su-vastika-su-vastika-1350-12v-pure-sign-wave-home-ips-ups-9bce682b",

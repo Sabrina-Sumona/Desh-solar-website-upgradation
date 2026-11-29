@@ -4124,6 +4124,16 @@ async function main() {
   process.stdout.write(
     "\n"
   );
+  // DESH_SOLAR_SUVASTIKA_1050_MANUFACTURER_CORRECTION_V1
+  // Preserve approved manufacturer image and gallery.
+  for (const item of unique) {
+    if (item.id !== "ext-su-vastika-su-vastika-1050-pure-sine-wave-ips-ccf2479b") continue;
+
+    item.title = "Su-vastika 1050 Pure Sine Wave UPS / IPS";
+    item.model = "1050";
+    item.power = "900 VA / 640 W (12V DC)";
+  }
+
 
   const generated =
     unique.map(
