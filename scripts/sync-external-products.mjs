@@ -4135,7 +4135,7 @@ async function main() {
   }
 
 
-  
+
   // DESH_SOLAR_SUVASTIKA_MANUAL_IMAGES_V1
   // Keep approved manual images across future catalog syncs.
   const suvastikaManualImages = {
@@ -4196,7 +4196,30 @@ async function main() {
     };
   }
 
-  const generated =
+
+  // DESH_SOLAR_POWMR_SHARED_IMAGE_V1
+  // Use one approved representative PowMr image for all PowMr charge controllers below.
+  const powmrSharedImageOverrides = new Map([
+    ["ext-powmr-powmr-25a-mppt-solar-charge-controller-364f2beb", "/assets/products/powmr-shared-controller.webp"],
+    ["ext-powmr-powmr-35a-mppt-solar-charge-controller-757cc02e", "/assets/products/powmr-shared-controller.webp"],
+    ["ext-powmr-powmr-40a-mppt-solar-charge-controller-5661d30a", "/assets/products/powmr-shared-controller.webp"],
+    ["ext-powmr-powmr-45a-mppt-solar-charge-controller-37286caa", "/assets/products/powmr-shared-controller.webp"],
+    ["ext-powmr-powmr-60a-mppt-solar-charge-controller-a2d13624", "/assets/products/powmr-shared-controller.webp"],
+  ]);
+
+  for (const item of unique) {
+    const approved = powmrSharedImageOverrides.get(item.id);
+
+    if (!approved) continue;
+
+    item.approvedImages = {
+      ...item.approvedImages,
+      main: approved,
+      gallery: [approved],
+    };
+  }
+
+const generated =
     unique.map(
       productToGeneratedRecord
     );

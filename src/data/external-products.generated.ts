@@ -5465,8 +5465,10 @@ export const externalProducts = [
     ],
     "search": "powmr 25a mppt solar charge controller powmr components and protection charge controller 25a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/powmr-shared-controller.webp",
+    "importedGallery": [
+      "/assets/products/powmr-shared-controller.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5503,8 +5505,10 @@ export const externalProducts = [
     ],
     "search": "powmr 35a mppt solar charge controller powmr components and protection charge controller 35a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/powmr-shared-controller.webp",
+    "importedGallery": [
+      "/assets/products/powmr-shared-controller.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5541,8 +5545,10 @@ export const externalProducts = [
     ],
     "search": "powmr 40a mppt solar charge controller powmr components and protection charge controller 40a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/powmr-shared-controller.webp",
+    "importedGallery": [
+      "/assets/products/powmr-shared-controller.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5579,8 +5585,10 @@ export const externalProducts = [
     ],
     "search": "powmr 45a mppt solar charge controller powmr components and protection charge controller 45a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/powmr-shared-controller.webp",
+    "importedGallery": [
+      "/assets/products/powmr-shared-controller.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5617,8 +5625,10 @@ export const externalProducts = [
     ],
     "search": "powmr 60a mppt solar charge controller powmr components and protection charge controller 60a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/powmr-shared-controller.webp",
+    "importedGallery": [
+      "/assets/products/powmr-shared-controller.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
