@@ -4176,7 +4176,27 @@ async function main() {
     };
   }
 
-const generated =
+
+  // DESH_SOLAR_SMARTEN_NOVA_SHARED_1500VA_V1
+  // Shared NOVA family image; 1100VA remains independent.
+  const smartenNovaShared1500Ids = new Set([
+    "ext-smarten-smarten-nova-1050va-12v-pure-sine-wave-home-ups-ec6f0226",
+    "ext-smarten-smarten-nova-1250va-12v-pure-sine-wave-home-ups-0be5ad74",
+    "ext-smarten-smarten-nova-1500va-sine-wave-ips-cum-ups-20d55d9e",
+    "ext-smarten-smarten-nova-700va-12v-pure-sine-wave-home-ups-17941fc0",
+  ]);
+
+  for (const item of unique) {
+    if (!smartenNovaShared1500Ids.has(item.id)) continue;
+
+    item.approvedImages = {
+      ...item.approvedImages,
+      main: "/assets/products/smarten-smarten-nova-1500va-sine-wave-ips-cum-ups.webp",
+      gallery: ["/assets/products/smarten-smarten-nova-1500va-sine-wave-ips-cum-ups.webp"],
+    };
+  }
+
+  const generated =
     unique.map(
       productToGeneratedRecord
     );
