@@ -5981,8 +5981,10 @@ export const externalProducts = [
     ],
     "search": "srne 60a mppt solar charge controller 12v 24v auto srne components and protection charge controller 60a 12v 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-shiner-shared.webp",
+    "importedGallery": [
+      "/assets/products/srne-shiner-shared.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -6019,8 +6021,10 @@ export const externalProducts = [
     ],
     "search": "srne shiner 12v 24v 20a mppt solar charge controller srne components and protection charge controller 12v 24v 20a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-shiner-shared.webp",
+    "importedGallery": [
+      "/assets/products/srne-shiner-shared.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -6057,8 +6061,10 @@ export const externalProducts = [
     ],
     "search": "srne shiner 12v 24v 30a mppt solar charge controller srne components and protection charge controller 12v 24v 30a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-shiner-shared.webp",
+    "importedGallery": [
+      "/assets/products/srne-shiner-shared.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -6095,8 +6101,10 @@ export const externalProducts = [
     ],
     "search": "srne shiner 12v 24v 40a mppt solar charge controller srne components and protection charge controller 12v 24v 40a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-shiner-shared.webp",
+    "importedGallery": [
+      "/assets/products/srne-shiner-shared.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -13994,8 +14002,10 @@ export const externalProducts = [
     ],
     "search": "srne 3 3 kw 24v 80a mppt 500vdc hf2430s80 h with wifi srne hf2430s80 h solar inverter off grid hybrid inverter 3 3kw 24v 80a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-hf2430s80-h.webp",
+    "importedGallery": [
+      "/assets/products/srne-hf2430s80-h.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
