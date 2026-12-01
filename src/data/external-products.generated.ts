@@ -5143,8 +5143,8 @@ export const externalProducts = [
     "category": "component",
     "categoryLabel": "Components & Protection",
     "subcategory": "Charge Controller",
-    "brand": "other",
-    "brandLabel": "Other",
+    "brand": "srne",
+    "brandLabel": "SRNE",
     "power": "10A",
     "priceText": "Tk 1,800",
     "price": 1800,
@@ -5155,7 +5155,7 @@ export const externalProducts = [
       "business",
       "industrial"
     ],
-    "search": "solar charge controller 10a new pwm hc series other components and protection charge controller 10a",
+    "search": "solar charge controller 10a new pwm hc series srne components and protection charge controller 10a hc2410",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],
@@ -5173,7 +5173,8 @@ export const externalProducts = [
       "https://ipsbazarbd.com/product/solar-charge-controller-10a/"
     ],
     "sourcePriceText": "BDT 1800.00",
-    "importStatus": "review"
+    "importStatus": "review",
+    "model": "HC2410"
   },
   {
     "id": "ext-other-solar-charge-controller-20a-new-pwm-hc-series-de14e6ca",
@@ -5181,8 +5182,8 @@ export const externalProducts = [
     "category": "component",
     "categoryLabel": "Components & Protection",
     "subcategory": "Charge Controller",
-    "brand": "other",
-    "brandLabel": "Other",
+    "brand": "srne",
+    "brandLabel": "SRNE",
     "power": "20A",
     "priceText": "Tk 2,300",
     "price": 2300,
@@ -5193,7 +5194,7 @@ export const externalProducts = [
       "business",
       "industrial"
     ],
-    "search": "solar charge controller 20a new pwm hc series other components and protection charge controller 20a",
+    "search": "solar charge controller 20a new pwm hc series srne components and protection charge controller 20a hc2420",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],
@@ -5211,7 +5212,8 @@ export const externalProducts = [
       "https://ipsbazarbd.com/product/solar-charge-controller-20a/"
     ],
     "sourcePriceText": "BDT 2300.00",
-    "importStatus": "review"
+    "importStatus": "review",
+    "model": "HC2420"
   },
   {
     "id": "ext-other-solar-charge-controller-30a-new-pwm-hc-series-caf569dc",
@@ -5219,8 +5221,8 @@ export const externalProducts = [
     "category": "component",
     "categoryLabel": "Components & Protection",
     "subcategory": "Charge Controller",
-    "brand": "other",
-    "brandLabel": "Other",
+    "brand": "srne",
+    "brandLabel": "SRNE",
     "power": "30A",
     "priceText": "Tk 2,800",
     "price": 2800,
@@ -5231,7 +5233,7 @@ export const externalProducts = [
       "business",
       "industrial"
     ],
-    "search": "solar charge controller 30a new pwm hc series other components and protection charge controller 30a",
+    "search": "solar charge controller 30a new pwm hc series srne components and protection charge controller 30a hc2430",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],
@@ -5249,7 +5251,8 @@ export const externalProducts = [
       "https://ipsbazarbd.com/product/solar-charge-controller-30a/"
     ],
     "sourcePriceText": "BDT 2800.00",
-    "importStatus": "review"
+    "importStatus": "review",
+    "model": "HC2430"
   },
   {
     "id": "ext-other-solar-charge-controller-40a-new-pwm-hc-series-6bae293f",
@@ -5257,8 +5260,8 @@ export const externalProducts = [
     "category": "component",
     "categoryLabel": "Components & Protection",
     "subcategory": "Charge Controller",
-    "brand": "other",
-    "brandLabel": "Other",
+    "brand": "srne",
+    "brandLabel": "SRNE",
     "power": "40A",
     "priceText": "Tk 3,700",
     "price": 3700,
@@ -5269,7 +5272,7 @@ export const externalProducts = [
       "business",
       "industrial"
     ],
-    "search": "solar charge controller 40a new pwm hc series other components and protection charge controller 40a",
+    "search": "solar charge controller 40a new pwm hc series srne components and protection charge controller 40a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],

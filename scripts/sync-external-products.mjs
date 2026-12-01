@@ -4116,6 +4116,35 @@ async function main() {
   }
   // DESH_SOLAR_SUNTEC_CONSOLIDATION_V1_END
 
+  // DESH_SOLAR_SRNE_HC_BRAND_FIX_V1_START
+  // Correct SRNE HC PWM brand classification without changing IDs, prices or image mappings.
+  const srneHcBrandCorrections = new Map([
+    ["ext-other-solar-charge-controller-10a-new-pwm-hc-series-5aa0fef8", { name: "Solar Charge Controller 10A New PWM HC series", source: "https://ipsbazarbd.com/product/solar-charge-controller-10a/", model: "HC2410" }],
+    ["ext-other-solar-charge-controller-20a-new-pwm-hc-series-de14e6ca", { name: "Solar Charge Controller 20A New PWM HC series", source: "https://ipsbazarbd.com/product/solar-charge-controller-20a/", model: "HC2420" }],
+    ["ext-other-solar-charge-controller-30a-new-pwm-hc-series-caf569dc", { name: "Solar Charge Controller 30A New PWM HC series", source: "https://ipsbazarbd.com/product/solar-charge-controller-30a/", model: "HC2430" }],
+    ["ext-other-solar-charge-controller-40a-new-pwm-hc-series-6bae293f", { name: "Solar Charge Controller 40A New PWM HC series", source: "https://ipsbazarbd.com/product/solar-charge-controller-40a-new-pwm-hc-series/", model: null }],
+  ]);
+  const srneHcSeen = new Set();
+  for (const item of merged.values()) {
+    const correction = srneHcBrandCorrections.get(item.id);
+    if (!correction) continue;
+    if (srneHcSeen.has(item.id) || item.title !== correction.name ||
+        item.brand !== "other" || item.brandLabel !== "Other" ||
+        item.classification.category !== "component" ||
+        item.classification.subcategory !== "Charge Controller" ||
+        !item.sourceUrls.includes(correction.source)) {
+      throw new Error(`SRNE HC classification source mismatch: ${item.id}`);
+    }
+    srneHcSeen.add(item.id);
+    item.brand = "srne";
+    item.brandLabel = "SRNE";
+    if (correction.model) item.model = correction.model;
+  }
+  if (srneHcSeen.size !== srneHcBrandCorrections.size) {
+    throw new Error("SRNE HC classification: expected exactly four source records");
+  }
+  // DESH_SOLAR_SRNE_HC_BRAND_FIX_V1_END
+
   const unique = [
     ...merged.values(),
   ].sort(
