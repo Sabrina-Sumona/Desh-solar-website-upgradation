@@ -5157,8 +5157,8 @@ export const externalProducts = [
     ],
     "search": "solar charge controller 10a new pwm hc series srne components and protection charge controller 10a hc2410",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-hc-pwm-family-approved.webp",
+    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5196,8 +5196,8 @@ export const externalProducts = [
     ],
     "search": "solar charge controller 20a new pwm hc series srne components and protection charge controller 20a hc2420",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-hc-pwm-family-approved.webp",
+    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5235,8 +5235,8 @@ export const externalProducts = [
     ],
     "search": "solar charge controller 30a new pwm hc series srne components and protection charge controller 30a hc2430",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-hc-pwm-family-approved.webp",
+    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5274,8 +5274,8 @@ export const externalProducts = [
     ],
     "search": "solar charge controller 40a new pwm hc series srne components and protection charge controller 40a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/srne-hc-pwm-family-approved.webp",
+    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",

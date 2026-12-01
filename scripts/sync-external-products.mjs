@@ -4324,6 +4324,35 @@ async function main() {
     };
   }
 
+  // DESH_SOLAR_SRNE_HC_APPROVED_IMAGE_V1_START
+  // User-approved HC-family representative photograph; individual model image/provenance unverified.
+  const srneHcApprovedPhoto = "/assets/products/srne-hc-pwm-family-approved.webp";
+  const srneHcApprovedIds = new Set([
+    "ext-other-solar-charge-controller-10a-new-pwm-hc-series-5aa0fef8",
+    "ext-other-solar-charge-controller-20a-new-pwm-hc-series-de14e6ca",
+    "ext-other-solar-charge-controller-30a-new-pwm-hc-series-caf569dc",
+    "ext-other-solar-charge-controller-40a-new-pwm-hc-series-6bae293f"
+]);
+  const srneHcApprovedSeen = new Set();
+  for (const item of unique) {
+    if (!srneHcApprovedIds.has(item.id)) continue;
+    if (srneHcApprovedSeen.has(item.id) || item.brand !== 'srne' || item.brandLabel !== 'SRNE' ||
+        item.classification?.category !== 'component' ||
+        item.classification?.subcategory !== 'Charge Controller' ||
+        item.approvedImages?.main !== '/assets/products/product-placeholder.svg') {
+      throw new Error('SRNE HC image source mismatch: ' + item.id);
+    }
+    srneHcApprovedSeen.add(item.id);
+    item.approvedImages = {
+      ...item.approvedImages,
+      main: srneHcApprovedPhoto,
+      gallery: [srneHcApprovedPhoto],
+    };
+  }
+  if (srneHcApprovedSeen.size !== srneHcApprovedIds.size) {
+    throw new Error('SRNE HC image integration: expected exactly four models.');
+  }
+  // DESH_SOLAR_SRNE_HC_APPROVED_IMAGE_V1_END
 const generated =
     unique.map(
       productToGeneratedRecord
