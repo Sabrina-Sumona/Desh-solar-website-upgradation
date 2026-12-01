@@ -1212,7 +1212,9 @@ export const externalProducts = [
     "search": "genix green 51 2v 314ah 16 kwh lithium battery genixgreen battery lithium battery 51 2v 314ah 16kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-genix-green-51-2v-314ah-16-kwh-lithium-battery-official-64f073b9ff.webp",
-    "importedGallery": ["/assets/products/genixgreen-genix-green-51-2v-314ah-16-kwh-lithium-battery-official-64f073b9ff.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-genix-green-51-2v-314ah-16-kwh-lithium-battery-official-64f073b9ff.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1250,7 +1252,9 @@ export const externalProducts = [
     "search": "genixgreen 51 2v 100a 5 12kwh lithium battery genixgreen battery lithium battery 51 2v 100a 5 12kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-genixgreen-51-2v-100a-5-12kwh-lithium-battery-official-619eedaad9.webp",
-    "importedGallery": ["/assets/products/genixgreen-genixgreen-51-2v-100a-5-12kwh-lithium-battery-official-619eedaad9.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-genixgreen-51-2v-100a-5-12kwh-lithium-battery-official-619eedaad9.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1289,7 +1293,9 @@ export const externalProducts = [
     "search": "genixgreen 51 2v 100ah 5 12kwh es box34 wall mounted lithium battery genixgreen es box34 battery lithium battery 51 2v 100ah 5 12kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-es-box34-official-f49bec60c8.webp",
-    "importedGallery": ["/assets/products/genixgreen-es-box34-official-f49bec60c8.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-es-box34-official-f49bec60c8.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1329,7 +1335,9 @@ export const externalProducts = [
     "search": "genixgreen 51 2v 100ah 5 12kwh ess 5120 ks12 rack mounted lithium battery genixgreen ess 5120 ks12 battery lithium battery 51 2v 100ah 5 12kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-ess-5120-ks12-official-fe39c12e5f.webp",
-    "importedGallery": ["/assets/products/genixgreen-ess-5120-ks12-official-fe39c12e5f.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-ess-5120-ks12-official-fe39c12e5f.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1368,7 +1376,9 @@ export const externalProducts = [
     "search": "genixgreen 51 2v 340ah 17 4kwh es box49 max lithium battery genixgreen es box49 battery lithium battery 51 2v 340ah 17 4kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-es-box49-official-688d421bb0.webp",
-    "importedGallery": ["/assets/products/genixgreen-es-box49-official-688d421bb0.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-es-box49-official-688d421bb0.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1406,7 +1416,9 @@ export const externalProducts = [
     "search": "genixgreen 5kw 51 2v lithium battery genixgreen battery lithium battery 5kw 51 2v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-genixgreen-5kw-51-2v-lithium-battery-official-37bb0e50c7.webp",
-    "importedGallery": ["/assets/products/genixgreen-genixgreen-5kw-51-2v-lithium-battery-official-37bb0e50c7.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-genixgreen-5kw-51-2v-lithium-battery-official-37bb0e50c7.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1445,7 +1457,9 @@ export const externalProducts = [
     "search": "genixgreen 768v 314ah 241kwh g cube 01w 241 high voltage lithium battery genixgreen g cube 01w 241 battery lithium battery 768v 314ah 241kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-g-cube-01w-241-official-e16a4a8296.webp",
-    "importedGallery": ["/assets/products/genixgreen-g-cube-01w-241-official-e16a4a8296.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-g-cube-01w-241-official-e16a4a8296.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1484,7 +1498,9 @@ export const externalProducts = [
     "search": "genixgreen es box12 plus lcd 51 2v 200ah 10 24kw lithium battery genixgreen es box12 battery lithium battery 51 2v 200ah 10 24kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/genixgreen-es-box12-official-3b5f861611.webp",
-    "importedGallery": ["/assets/products/genixgreen-es-box12-official-3b5f861611.webp"],
+    "importedGallery": [
+      "/assets/products/genixgreen-es-box12-official-3b5f861611.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1893,7 +1909,9 @@ export const externalProducts = [
     "search": "hithium heroee 12 8v 314ah lithium lithium battery hithium battery lithium battery 12 8v 314ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-neopower4-manufacturer-083fac1141dc.webp",
-    "importedGallery": ["/assets/products/hithium-neopower4-manufacturer-083fac1141dc.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-neopower4-manufacturer-083fac1141dc.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1931,7 +1949,9 @@ export const externalProducts = [
     "search": "hithium heroee 16 51 2v 16kwh lithium battery hithium battery lithium battery 51 2v 16kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-heroee16-manufacturer-7e83dd7fc5ea.webp",
-    "importedGallery": ["/assets/products/hithium-heroee16-manufacturer-7e83dd7fc5ea.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-heroee16-manufacturer-7e83dd7fc5ea.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -1969,7 +1989,9 @@ export const externalProducts = [
     "search": "hithium heroee 16 51 2v 16kwh lithium lithium battery hithium battery lithium battery 51 2v 16kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-heroee16-manufacturer-7e83dd7fc5ea.webp",
-    "importedGallery": ["/assets/products/hithium-heroee16-manufacturer-7e83dd7fc5ea.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-heroee16-manufacturer-7e83dd7fc5ea.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2007,7 +2029,9 @@ export const externalProducts = [
     "search": "hithium heroee neopower 4 g2 12 8v 314ah 4kwh lifepo lithium battery hithium battery lithium battery 12 8v 314ah 4kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-neopower4-manufacturer-083fac1141dc.webp",
-    "importedGallery": ["/assets/products/hithium-neopower4-manufacturer-083fac1141dc.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-neopower4-manufacturer-083fac1141dc.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2513,8 +2537,10 @@ export const externalProducts = [
     ],
     "search": "luxwatt 12 8v 100ah lithium battery lux 12100fp 1 28kwh luxwatt lux 12100fp battery lithium battery 12 8v 100ah 1 28kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/luxwatt-lux-12100fp.webp",
+    "importedGallery": [
+      "/assets/products/luxwatt-lux-12100fp.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2551,8 +2577,10 @@ export const externalProducts = [
     ],
     "search": "luxwatt 12 8v 200ah 2 56kwh lithium battery luxwatt battery lithium battery 12 8v 200ah 2 56kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/luxwatt-lux-12200fp.webp",
+    "importedGallery": [
+      "/assets/products/luxwatt-lux-12200fp.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -5906,7 +5934,9 @@ export const externalProducts = [
     "search": "smarten prime plus mppt controller 30 ah smarten components and protection charge controller 30ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/smarten-smarten-prime-plus-mppt-controller-50ah-12-24v.webp",
-    "importedGallery": ["/assets/products/smarten-smarten-prime-plus-mppt-controller-50ah-12-24v.webp"],
+    "importedGallery": [
+      "/assets/products/smarten-smarten-prime-plus-mppt-controller-50ah-12-24v.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5944,7 +5974,9 @@ export const externalProducts = [
     "search": "smarten prime plus mppt controller 50ah 12 24v smarten components and protection charge controller 50ah 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/smarten-smarten-prime-plus-mppt-controller-50ah-12-24v.webp",
-    "importedGallery": ["/assets/products/smarten-smarten-prime-plus-mppt-controller-50ah-12-24v.webp"],
+    "importedGallery": [
+      "/assets/products/smarten-smarten-prime-plus-mppt-controller-50ah-12-24v.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -8713,7 +8745,9 @@ export const externalProducts = [
     "search": "demuda 1 5kw 12v hybrid solar inverter dfhy 1 5kw eu demuda dfhy 1 5kw eu solar inverter off grid hybrid inverter 1 5kw 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/demuda-dfhy-3-6kw-shared.webp",
-    "importedGallery": ["/assets/products/demuda-dfhy-family-b.webp"],
+    "importedGallery": [
+      "/assets/products/demuda-dfhy-family-b.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -8752,7 +8786,9 @@ export const externalProducts = [
     "search": "demuda 2 2kw 12v hybrid solar inverter dfhy 2 2kva eu demuda dfhy 2 2kva eu solar inverter off grid hybrid inverter 2 2kw 12v 2 2kva",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/demuda-dfhy-3-6kw-shared.webp",
-    "importedGallery": ["/assets/products/demuda-dfhy-family-b.webp"],
+    "importedGallery": [
+      "/assets/products/demuda-dfhy-family-b.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -8791,7 +8827,9 @@ export const externalProducts = [
     "search": "demuda 3 6kw 24v hybrid solar inverter dfhy 3 6kw demuda dfhy 3 6kw solar inverter off grid hybrid inverter 3 6kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/demuda-dfhy-3-6kw-shared.webp",
-    "importedGallery": ["/assets/products/demuda-dfhy-family-a.webp"],
+    "importedGallery": [
+      "/assets/products/demuda-dfhy-family-a.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -8830,7 +8868,9 @@ export const externalProducts = [
     "search": "demuda 4 2kw 24v hybrid solar inverter dfhy 4 2kw demuda dfhy 4 2kw solar inverter off grid hybrid inverter 4 2kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/demuda-dfhy-3-6kw-shared.webp",
-    "importedGallery": ["/assets/products/demuda-dfhy-family-a.webp"],
+    "importedGallery": [
+      "/assets/products/demuda-dfhy-family-a.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -10948,7 +10988,9 @@ export const externalProducts = [
     "search": "hinvert 1 5kw 12v mppt solar off grid hybrid inverter with built in wifi hinvert solar inverter off grid hybrid inverter 1 5kw 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-1500w-12v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-1500w-12v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-1500w-12v.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -10986,7 +11028,9 @@ export const externalProducts = [
     "search": "hinvert 3kw 24v mppt solar off grid hybrid inverter with built in wifi hinvert solar inverter off grid hybrid inverter 3kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-2500w-24v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-2500w-24v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-2500w-24v.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -11024,7 +11068,9 @@ export const externalProducts = [
     "search": "hinvert 4kw 24v mppt solar off grid hybrid inverter with built in wifi hinvert solar inverter off grid hybrid inverter 4kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-3600w-24v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-3600w-24v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-3600w-24v.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -11062,7 +11108,9 @@ export const externalProducts = [
     "search": "hinvert 6kw 48v mppt solar off grid hybrid inverter with built in wifi hinvert solar inverter off grid hybrid inverter 6kw 48v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-6000w-48v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-6000w-48v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-6000w-48v.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -11100,7 +11148,9 @@ export const externalProducts = [
     "search": "hinvert hmk plus 1 5 kw solar inverter wi fi hinvert solar inverter off grid hybrid inverter 1 5kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-1500w-12v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-1500w-12v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-1500w-12v.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -11137,8 +11187,10 @@ export const externalProducts = [
     ],
     "search": "luxwatt 1 2kw pure sine wave hybrid solar inverter luxwatt solar inverter off grid hybrid inverter 1 2kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/luxwatt-1-2kw-inverter.webp",
+    "importedGallery": [
+      "/assets/products/luxwatt-1-2kw-inverter.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -11175,8 +11227,10 @@ export const externalProducts = [
     ],
     "search": "luxwatt 3 6kw single phase solar inverter 24v pure sine wave luxwatt solar inverter off grid hybrid inverter 3 6kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/luxwatt-3-6kw-inverter.webp",
+    "importedGallery": [
+      "/assets/products/luxwatt-3-6kw-inverter.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -15000,7 +15054,9 @@ export const externalProducts = [
     "search": "hinvert hmk plus 1 5kw off grid solar inverter hinvert ips ups solar ips 1 5kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-1500w-12v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-1500w-12v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-1500w-12v.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -15038,7 +15094,9 @@ export const externalProducts = [
     "search": "hinvert hmk plus 2 5kw mppt 24v off grid solar inverter hinvert ips ups solar ips 2 5kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-2500w-24v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-2500w-24v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-2500w-24v.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -15076,7 +15134,9 @@ export const externalProducts = [
     "search": "hinvert hmk plus 3 5kw mppt 24v off grid solar inverter hinvert ips ups solar ips 3 5kw 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hinvert-hmk-plus-3600w-24v.webp",
-    "importedGallery": ["/assets/products/hinvert-hmk-plus-3600w-24v.webp"],
+    "importedGallery": [
+      "/assets/products/hinvert-hmk-plus-3600w-24v.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -16674,7 +16734,9 @@ export const externalProducts = [
     "search": "smarten 500va 12v home ups smarten ips ups ups 500va 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/smarten-smarten-500va-12v-home-ups.webp",
-    "importedGallery": ["/assets/products/smarten-smarten-500va-12v-home-ups.webp"],
+    "importedGallery": [
+      "/assets/products/smarten-smarten-500va-12v-home-ups.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "UPS",
@@ -16712,7 +16774,9 @@ export const externalProducts = [
     "search": "smarten ips nova 1100va machine only bes smarten ips ups home ips 1100va",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/smarten-smarten-ips-nova-1100va-machine-only-bes.jpg",
-    "importedGallery": ["/assets/products/smarten-smarten-ips-nova-1100va-machine-only-bes.jpg"],
+    "importedGallery": [
+      "/assets/products/smarten-smarten-ips-nova-1100va-machine-only-bes.jpg"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",
@@ -16910,7 +16974,9 @@ export const externalProducts = [
     "search": "smarten superb 2500 va solar inverter smarten ips ups solar ips 2500va",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/smarten-superb-2500va-selected-4e42d76f1879.webp",
-    "importedGallery": ["/assets/products/smarten-superb-2500va-selected-4e42d76f1879.webp"],
+    "importedGallery": [
+      "/assets/products/smarten-superb-2500va-selected-4e42d76f1879.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -20530,7 +20596,9 @@ export const externalProducts = [
     "search": "hithium heroee 1 200w 1000wh portable power station and ips hithium portable power portable power station 200w 1000wh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-heroee1-manufacturer-bf6963d38fcf.webp",
-    "importedGallery": ["/assets/products/hithium-heroee1-manufacturer-bf6963d38fcf.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-heroee1-manufacturer-bf6963d38fcf.webp"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
@@ -20568,7 +20636,9 @@ export const externalProducts = [
     "search": "hithium heroee 1 portable power station 200w 1kwh hithium portable power portable power station 200w 1kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-heroee1-manufacturer-bf6963d38fcf.webp",
-    "importedGallery": ["/assets/products/hithium-heroee1-manufacturer-bf6963d38fcf.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-heroee1-manufacturer-bf6963d38fcf.webp"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
@@ -20606,7 +20676,9 @@ export const externalProducts = [
     "search": "hithium heroee 2 1000w portable inbuilt smart ips hithium portable power portable power station 1000w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-heroee2-manufacturer-b890bebf1195.webp",
-    "importedGallery": ["/assets/products/hithium-heroee2-manufacturer-b890bebf1195.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-heroee2-manufacturer-b890bebf1195.webp"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
@@ -20644,7 +20716,9 @@ export const externalProducts = [
     "search": "hithium heroee maxpower 8 aio portable solar power station 5kw hithium portable power portable power station 5kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/hithium-maxpower8-manufacturer-86e1d0b2f042.webp",
-    "importedGallery": ["/assets/products/hithium-maxpower8-manufacturer-86e1d0b2f042.webp"],
+    "importedGallery": [
+      "/assets/products/hithium-maxpower8-manufacturer-86e1d0b2f042.webp"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",

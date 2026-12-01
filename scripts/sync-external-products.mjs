@@ -4219,6 +4219,27 @@ async function main() {
     };
   }
 
+  // DESH_SOLAR_LUXWATT_APPROVED_IMAGES_V1
+  // Apply approved LUXWATT product images.
+  const luxwattApprovedImageOverrides = new Map([
+    ["ext-luxwatt-lux-12100fp-68a890bd", "/assets/products/luxwatt-lux-12100fp.webp"],
+    ["ext-luxwatt-luxwatt-12-8v-200ah-2-56kwh-lithium-battery-f7bbbe67", "/assets/products/luxwatt-lux-12200fp.webp"],
+    ["ext-luxwatt-luxwatt-1-2kw-pure-sine-wave-hybrid-solar-inverter-049fbb74", "/assets/products/luxwatt-1-2kw-inverter.webp"],
+    ["ext-luxwatt-luxwatt-3-6kw-single-phase-solar-inverter-24v-pure-sine-wave-77a876c7", "/assets/products/luxwatt-3-6kw-inverter.webp"],
+  ]);
+
+  for (const item of unique) {
+    const approved = luxwattApprovedImageOverrides.get(item.id);
+
+    if (!approved) continue;
+
+    item.approvedImages = {
+      ...item.approvedImages,
+      main: approved,
+      gallery: [approved],
+    };
+  }
+
 const generated =
     unique.map(
       productToGeneratedRecord
