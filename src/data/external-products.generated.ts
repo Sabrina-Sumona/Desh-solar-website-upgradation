@@ -14357,8 +14357,10 @@ export const externalProducts = [
     ],
     "search": "exide 1125va pure sine wave inverter exide ips ups home ips 1125va",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/exide-gqp-shared.webp",
+    "importedGallery": [
+      "/assets/products/exide-gqp-shared.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",
@@ -14395,8 +14397,10 @@ export const externalProducts = [
     ],
     "search": "exide 1450va 12v inverter exide ips ups home ips 1450va 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/exide-gqp-shared.webp",
+    "importedGallery": [
+      "/assets/products/exide-gqp-shared.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",
@@ -14433,8 +14437,10 @@ export const externalProducts = [
     ],
     "search": "exide 700va pure sine wave inverter exide ips ups home ips 700va",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/exide-gqp-shared.webp",
+    "importedGallery": [
+      "/assets/products/exide-gqp-shared.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",
@@ -14471,8 +14477,10 @@ export const externalProducts = [
     ],
     "search": "exide hybrid ups 2200 24v exide ips ups solar ips 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/exide-solar-hybrid-2200.webp",
+    "importedGallery": [
+      "/assets/products/exide-solar-hybrid-2200.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -14509,8 +14517,10 @@ export const externalProducts = [
     ],
     "search": "exide solar hybrid inverter 1100va exide ips ups solar ips 1100va",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/exide-solar-hybrid-1100.webp",
+    "importedGallery": [
+      "/assets/products/exide-solar-hybrid-1100.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",

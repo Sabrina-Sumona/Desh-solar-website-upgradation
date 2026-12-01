@@ -4223,6 +4223,23 @@ const generated =
     unique.map(
       productToGeneratedRecord
     );
+  // DESH_SOLAR_EXIDE_IMAGE_OVERRIDES_V1_START
+  // Approved representative images. Three home inverters share the GQP family image.
+  const exideApprovedImageOverrides = new Map([
+    ["ext-exide-exide-1125va-pure-sine-wave-inverter-5722f72d", "/assets/products/exide-gqp-shared.webp"],
+    ["ext-exide-exide-1450va-12v-inverter-best-price-in-bd-abbb8cf7", "/assets/products/exide-gqp-shared.webp"],
+    ["ext-exide-exide-700va-pure-sine-wave-inverter-a637a585", "/assets/products/exide-gqp-shared.webp"],
+    ["ext-exide-exide-hybrid-ups-2200-24v-308f6db7", "/assets/products/exide-solar-hybrid-2200.webp"],
+    ["ext-exide-exide-solar-hybrid-inverter-1100va-best-price-0792f06a", "/assets/products/exide-solar-hybrid-1100.webp"],
+  ]);
+  for (const record of generated) {
+    const image = exideApprovedImageOverrides.get(String(record.id));
+    if (!image) continue;
+    record.image = image;
+    record.importedGallery = [image];
+  }
+  // DESH_SOLAR_EXIDE_IMAGE_OVERRIDES_V1_END
+
 
   // DESH_SOLAR_SRNE_APPROVED_IMAGE_V1: user-approved SRNE representative images.
   const srneApprovedImages = new Map([
