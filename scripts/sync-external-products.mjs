@@ -4061,6 +4061,61 @@ async function main() {
     }
   }
 
+  // DESH_SOLAR_SUNTEC_CONSOLIDATION_V1_START
+  // Merge exact SUNTEC Newgen duplicate records, retaining all supplier prices/URLs.
+  const suntecConsolidationPairs = [
+    {
+      "keep": "ext-suntec-suntec-newgen-2kva-1600w-12v-off-grid-hybrid-inverter-499cffce",
+      "drop": "ext-other-suntec-2kva-1600w-12v-off-grid-hybrid-inverter-940ccaa2",
+      "label": "SUNTEC Newgen 2KVA 1600W 12V",
+      "power": "2KVA / 1600W / 12V"
+    },
+    {
+      "keep": "ext-suntec-suntec-newgen-4kva-3200w-24v-off-grid-hybrid-inverter-8f38c36a",
+      "drop": "ext-other-suntec-4kva-3200w-24v-off-grid-hybrid-inverter-88ec9480",
+      "label": "SUNTEC Newgen 4KVA 3200W 24V",
+      "power": "4KVA / 3200W / 24V"
+    }
+  ];
+  for (const pair of suntecConsolidationPairs) {
+    const byId = (id) => [...merged.entries()].filter(([, item]) => item.id === id);
+    const canonicalMatches = byId(pair.keep);
+    const duplicateMatches = byId(pair.drop);
+    if (canonicalMatches.length !== 1 || duplicateMatches.length !== 1) {
+      throw new Error(`SUNTEC consolidation source mismatch: ${pair.label}`);
+    }
+    const [canonicalKey, kept] = canonicalMatches[0];
+    const [duplicateKey, retired] = duplicateMatches[0];
+    if (canonicalKey === duplicateKey || kept.power !== pair.power || retired.power !== pair.power ||
+        kept.brand !== "suntec" || retired.brand !== "other" ||
+        kept.brandLabel !== "SUNTEC" || retired.brandLabel !== "Other") {
+      throw new Error(`SUNTEC consolidation identity mismatch: ${pair.label}`);
+    }
+    for (const item of [kept, retired]) {
+      if (item.sources.length !== item.sourceUrls.length ||
+          item.sourcePrices.length !== item.sourceUrls.length ||
+          item.sourcePriceTexts.length !== item.sourceUrls.length) {
+        throw new Error(`SUNTEC supplier arrays are not aligned: ${pair.label}`);
+      }
+    }
+    for (let j = 0; j < retired.sourceUrls.length; j++) {
+      if (kept.sourceUrls.includes(retired.sourceUrls[j])) continue;
+      kept.sourceUrls.push(retired.sourceUrls[j]);
+      kept.sources.push(retired.sources[j]);
+      kept.sourcePrices.push(retired.sourcePrices[j]);
+      kept.sourcePriceTexts.push(retired.sourcePriceTexts[j]);
+    }
+    // No reseller reference images are added; the approved image remains unchanged.
+    merged.delete(duplicateKey);
+    duplicateRows.push({
+      key: `suntec-manual-${pair.keep}`,
+      keptName: kept.title, duplicateName: retired.title,
+      keptSource: kept.sources.join(" + "), duplicateSource: retired.sources.join(" + "),
+      keptUrl: kept.sourceUrls[0], duplicateUrl: retired.sourceUrls[0],
+    });
+  }
+  // DESH_SOLAR_SUNTEC_CONSOLIDATION_V1_END
+
   const unique = [
     ...merged.values(),
   ].sort(

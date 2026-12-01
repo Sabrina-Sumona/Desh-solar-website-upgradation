@@ -14111,12 +14111,8 @@ export const externalProducts = [
       "System Integration"
     ],
     "featuredOrder": 10349,
-    "sourceSites": [
-      "solar.com.bd"
-    ],
-    "sourceUrls": [
-      "https://solar.com.bd/product/suntec-newgen-2kva-1600w-12v-off-grid-hybrid-inverter/"
-    ],
+    "sourceSites": ["solar.com.bd","ipsbazarbd.com"],
+    "sourceUrls": ["https://solar.com.bd/product/suntec-newgen-2kva-1600w-12v-off-grid-hybrid-inverter/","https://ipsbazarbd.com/product/suntec-2kva-1600w-12v-off-grid-hybrid-inverter/"],
     "sourcePriceText": "BDT 19500",
     "importStatus": "review"
   },
@@ -14129,8 +14125,8 @@ export const externalProducts = [
     "brand": "suntec",
     "brandLabel": "SUNTEC",
     "power": "4KVA / 3200W / 24V",
-    "priceText": "Tk 26,500",
-    "price": 26500,
+    "priceText": "Tk 23,500",
+    "price": 23500,
     "oldPriceText": null,
     "oldPrice": null,
     "apps": [
@@ -14149,12 +14145,8 @@ export const externalProducts = [
       "System Integration"
     ],
     "featuredOrder": 10350,
-    "sourceSites": [
-      "solar.com.bd"
-    ],
-    "sourceUrls": [
-      "https://solar.com.bd/product/suntec-newgen-4kva-3200w-24v-off-grid-hybrid-inverter/"
-    ],
+    "sourceSites": ["solar.com.bd","ipsbazarbd.com"],
+    "sourceUrls": ["https://solar.com.bd/product/suntec-newgen-4kva-3200w-24v-off-grid-hybrid-inverter/","https://ipsbazarbd.com/product/suntec-4kva-3200w-24v-off-grid-hybrid-inverter/"],
     "sourcePriceText": "BDT 26500",
     "importStatus": "review"
   },
@@ -16478,82 +16470,6 @@ export const externalProducts = [
       "https://ipsbazarbd.com/product/microtek-ups-luxe-sw-1000-12v/"
     ],
     "sourcePriceText": "BDT 11500.00",
-    "importStatus": "review"
-  },
-  {
-    "id": "ext-other-suntec-2kva-1600w-12v-off-grid-hybrid-inverter-940ccaa2",
-    "name": "SUNTEC 2KVA 1600W 12V Off-Grid Hybrid Inverter",
-    "category": "ips",
-    "categoryLabel": "IPS / UPS",
-    "subcategory": "Solar IPS",
-    "brand": "other",
-    "brandLabel": "Other",
-    "power": "2KVA / 1600W / 12V",
-    "priceText": "Tk 19,500",
-    "price": 19500,
-    "oldPriceText": null,
-    "oldPrice": null,
-    "apps": [
-      "home",
-      "business",
-      "backup"
-    ],
-    "search": "suntec 2kva 1600w 12v off grid hybrid inverter other ips ups solar ips 2kva 1600w 12v",
-    "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
-    "role": "Backup Conversion + Control",
-    "bestFor": [
-      "Solar IPS",
-      "Home / Office Backup",
-      "Power Continuity"
-    ],
-    "featuredOrder": 10409,
-    "sourceSites": [
-      "ipsbazarbd.com"
-    ],
-    "sourceUrls": [
-      "https://ipsbazarbd.com/product/suntec-2kva-1600w-12v-off-grid-hybrid-inverter/"
-    ],
-    "sourcePriceText": "BDT 19500.00",
-    "importStatus": "review"
-  },
-  {
-    "id": "ext-other-suntec-4kva-3200w-24v-off-grid-hybrid-inverter-88ec9480",
-    "name": "SUNTEC 4KVA 3200W 24V Off-Grid Hybrid Inverter",
-    "category": "ips",
-    "categoryLabel": "IPS / UPS",
-    "subcategory": "Solar IPS",
-    "brand": "other",
-    "brandLabel": "Other",
-    "power": "4KVA / 3200W / 24V",
-    "priceText": "Tk 23,500",
-    "price": 23500,
-    "oldPriceText": null,
-    "oldPrice": null,
-    "apps": [
-      "home",
-      "business",
-      "backup"
-    ],
-    "search": "suntec 4kva 3200w 24v off grid hybrid inverter other ips ups solar ips 4kva 3200w 24v",
-    "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
-    "role": "Backup Conversion + Control",
-    "bestFor": [
-      "Solar IPS",
-      "Home / Office Backup",
-      "Power Continuity"
-    ],
-    "featuredOrder": 10410,
-    "sourceSites": [
-      "ipsbazarbd.com"
-    ],
-    "sourceUrls": [
-      "https://ipsbazarbd.com/product/suntec-4kva-3200w-24v-off-grid-hybrid-inverter/"
-    ],
-    "sourcePriceText": "BDT 23500.00",
     "importStatus": "review"
   },
   {
