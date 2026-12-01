@@ -4357,6 +4357,29 @@ const generated =
     unique.map(
       productToGeneratedRecord
     );
+  // DESH_SOLAR_JA_SOLAR_APPROVED_IMAGES_V1_START
+  // Approved original JA Solar datasheet family artwork. 540W exact model is not established.
+  const jaSolarFamilyImageOverrides = new Map([
+    ["ext-ja-solar-ja-solar-540w-mono-solar-panel-best-price-at-e4054e7e", "/assets/products/ja-solar-540w-family.webp"],
+    ["ext-ja-solar-ja-solar-deep-blue-4-0-pro-615w-bifacial-solar-panel-0f23c9da", "/assets/products/ja-solar-deep-blue-4-pro-family.webp"],
+    ["ext-ja-solar-ja-solar-deep-blue-4-0-pro-620w-bifacial-solar-panel-be1d523c", "/assets/products/ja-solar-deep-blue-4-pro-family.webp"],
+  ]);
+  const jaSolarImageApplied = new Set();
+  for (const record of generated) {
+    const approved = jaSolarFamilyImageOverrides.get(String(record.id));
+    if (!approved) continue;
+    if (jaSolarImageApplied.has(record.id) || !/ja\s*solar/i.test(String(record.brandLabel))) {
+      throw new Error('JA Solar image mapping identity mismatch: ' + record.id);
+    }
+    jaSolarImageApplied.add(record.id);
+    record.image = approved;
+    record.importedGallery = [approved];
+  }
+  if (jaSolarImageApplied.size !== jaSolarFamilyImageOverrides.size) {
+    throw new Error('JA Solar image mapping: expected exactly 3 products');
+  }
+  // DESH_SOLAR_JA_SOLAR_APPROVED_IMAGES_V1_END
+
   // DESH_SOLAR_DJDC_IMAGE_OVERRIDES_V1_START
   // DJDC: four reviewed, Dongjin-hosted photographs. Existing 12V 100Ah remains unchanged.
   const djdcImageOverrides = new Map([

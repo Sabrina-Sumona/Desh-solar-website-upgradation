@@ -17603,8 +17603,8 @@ export const externalProducts = [
     ],
     "search": "ja solar 540w mono solar panel ja solar solar panel solar panel 540w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/ja-solar-540w-family.webp",
+    "importedGallery": ["/assets/products/ja-solar-540w-family.webp"],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
@@ -17641,8 +17641,8 @@ export const externalProducts = [
     ],
     "search": "ja solar deep blue 4 0 pro 615w bifacial solar panel ja solar solar panel bifacial solar panel 615w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/ja-solar-deep-blue-4-pro-family.webp",
+    "importedGallery": ["/assets/products/ja-solar-deep-blue-4-pro-family.webp"],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -17679,8 +17679,8 @@ export const externalProducts = [
     ],
     "search": "ja solar deep blue 4 0 pro 620w bifacial solar panel ja solar solar panel bifacial solar panel 620w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/ja-solar-deep-blue-4-pro-family.webp",
+    "importedGallery": ["/assets/products/ja-solar-deep-blue-4-pro-family.webp"],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
