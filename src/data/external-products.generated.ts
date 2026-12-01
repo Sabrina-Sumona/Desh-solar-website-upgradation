@@ -16682,7 +16682,7 @@ export const externalProducts = [
   },
   {
     "id": "ext-smarten-smarten-ips-nova-1100va-machine-only-bes-bee91c46",
-    "name": "SMARTEN IPS NOVA 1100VA MACHINE ONLY » Bes",
+    "name": "Smarten NOVA 1100VA IPS/UPS (Machine Only)",
     "category": "ips",
     "categoryLabel": "IPS / UPS",
     "subcategory": "Home IPS",

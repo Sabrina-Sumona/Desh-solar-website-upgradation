@@ -4163,7 +4163,20 @@ async function main() {
       )
   );
 
-  const imageFailures =
+  
+  // DESH_SOLAR_SMARTEN_NOVA_1100_TITLE_V1_START
+  const smarten1100TitleRecords = unique.filter(
+    item => item.id === "ext-smarten-smarten-ips-nova-1100va-machine-only-bes-bee91c46"
+  );
+  if (smarten1100TitleRecords.length !== 1 ||
+      !/nova\s*1100\s*va/i.test(smarten1100TitleRecords[0].title) ||
+      !/machine\s*only/i.test(smarten1100TitleRecords[0].title)) {
+    throw new Error("Smarten NOVA 1100VA source mismatch");
+  }
+  smarten1100TitleRecords[0].title = "Smarten NOVA 1100VA IPS/UPS (Machine Only)";
+  // DESH_SOLAR_SMARTEN_NOVA_1100_TITLE_V1_END
+
+const imageFailures =
     [];
 
   for (
