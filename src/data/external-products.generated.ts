@@ -679,8 +679,10 @@ export const externalProducts = [
     ],
     "search": "djdc 24v 100ah lithium battery 2 56kwh wall mounted high capacity solar energy storage djdc battery lithium battery 24v 100ah 2 56kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/djdc-24v100ah-wall-mounted.webp",
+    "importedGallery": [
+      "/assets/products/djdc-24v100ah-wall-mounted.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -717,8 +719,10 @@ export const externalProducts = [
     ],
     "search": "djdc 48v100ah wall mounted lithium battery djdc battery lithium battery see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/djdc-48v100ah-wall-mounted.webp",
+    "importedGallery": [
+      "/assets/products/djdc-48v100ah-wall-mounted.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -755,8 +759,10 @@ export const externalProducts = [
     ],
     "search": "djdc 48v200ah wall mounted lithium battery djdc battery lithium battery see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/djdc-48v200ah-wall-mounted.webp",
+    "importedGallery": [
+      "/assets/products/djdc-48v200ah-wall-mounted.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -14335,8 +14341,10 @@ export const externalProducts = [
     ],
     "search": "djdc 24v100ah ips lithium battery djdc ips ups home ips see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/djdc-24v100ah-ips.webp",
+    "importedGallery": [
+      "/assets/products/djdc-24v100ah-ips.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",

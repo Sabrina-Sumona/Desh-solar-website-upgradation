@@ -4244,6 +4244,22 @@ const generated =
     unique.map(
       productToGeneratedRecord
     );
+  // DESH_SOLAR_DJDC_IMAGE_OVERRIDES_V1_START
+  // DJDC: four reviewed, Dongjin-hosted photographs. Existing 12V 100Ah remains unchanged.
+  const djdcImageOverrides = new Map([
+    ["ext-djdc-djdc-24v-100ah-lithium-battery-2-56kwh-wall-mounted-high-capacity-solar-energy-storage-7f7d4a43", "/assets/products/djdc-24v100ah-wall-mounted.webp"],
+    ["ext-djdc-djdc-48v100ah-wall-mounted-lithium-battery-83ade922", "/assets/products/djdc-48v100ah-wall-mounted.webp"],
+    ["ext-djdc-djdc-48v200ah-wall-mounted-lithium-battery-7ee3a4c1", "/assets/products/djdc-48v200ah-wall-mounted.webp"],
+    ["ext-djdc-djdc-24v100ah-ips-lithium-battery-cbf1200f", "/assets/products/djdc-24v100ah-ips.webp"],
+  ]);
+  for (const record of generated) {
+    const image = djdcImageOverrides.get(String(record.id));
+    if (!image) continue;
+    record.image = image;
+    record.importedGallery = [image];
+  }
+  // DESH_SOLAR_DJDC_IMAGE_OVERRIDES_V1_END
+
   // DESH_SOLAR_EXIDE_IMAGE_OVERRIDES_V1_START
   // Approved representative images. Three home inverters share the GQP family image.
   const exideApprovedImageOverrides = new Map([
