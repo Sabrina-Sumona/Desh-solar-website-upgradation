@@ -4163,7 +4163,7 @@ async function main() {
       )
   );
 
-  
+
   // DESH_SOLAR_SMARTEN_NOVA_1100_TITLE_V1_START
   const smarten1100TitleRecords = unique.filter(
     item => item.id === "ext-smarten-smarten-ips-nova-1100va-machine-only-bes-bee91c46"
