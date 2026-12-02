@@ -4370,6 +4370,26 @@ const generated =
     unique.map(
       productToGeneratedRecord
     );
+
+  // DESH_SOLAR_AIKO_TRINA_PANEL_IMAGE_OVERRIDES_V1_START
+  // Approved manufacturer images for three exact AIKO panel models.
+  // The Trina 600W listing uses an approved representative Trina manufacturer image
+  // because the storefront listing still has model uncertainty. Preserve the current
+  // product ID, title, model state, prices, source URLs and all unrelated catalog data.
+  const aikoTrinaApprovedPanelImages = new Map([
+    ["ext-aiko-aiko-a650-grh66dw-bbe9d9a1", "/assets/products/aiko-a650-grh66dw-official.jpg"],
+    ["ext-aiko-aiko-a665-mde72dw-6389d543", "/assets/products/aiko-a665-mde72dw-official.jpg"],
+    ["ext-aiko-aiko-a770-grh78dw-5517be66", "/assets/products/aiko-a770-grh78dw-official.jpg"],
+    ["ext-trina-trina-vertex-n-bifacial-dual-glass-600w-788d1d58", "/assets/products/trina-vertex-n-600w-representative.png"],
+  ]);
+  for (const record of generated) {
+    const image = aikoTrinaApprovedPanelImages.get(String(record.id));
+    if (!image) continue;
+    record.image = image;
+    record.importedGallery = [image];
+  }
+  // DESH_SOLAR_AIKO_TRINA_PANEL_IMAGE_OVERRIDES_V1_END
+
   // DESH_SOLAR_JA_SOLAR_APPROVED_IMAGES_V1_START
   // Approved original JA Solar datasheet family artwork. 540W exact model is not established.
   const jaSolarFamilyImageOverrides = new Map([

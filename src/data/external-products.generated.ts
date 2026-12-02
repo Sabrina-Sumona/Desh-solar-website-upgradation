@@ -5158,7 +5158,9 @@ export const externalProducts = [
     "search": "solar charge controller 10a new pwm hc series srne components and protection charge controller 10a hc2410",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/srne-hc-pwm-family-approved.webp",
-    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
+    "importedGallery": [
+      "/assets/products/srne-hc-pwm-family-approved.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5197,7 +5199,9 @@ export const externalProducts = [
     "search": "solar charge controller 20a new pwm hc series srne components and protection charge controller 20a hc2420",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/srne-hc-pwm-family-approved.webp",
-    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
+    "importedGallery": [
+      "/assets/products/srne-hc-pwm-family-approved.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5236,7 +5240,9 @@ export const externalProducts = [
     "search": "solar charge controller 30a new pwm hc series srne components and protection charge controller 30a hc2430",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/srne-hc-pwm-family-approved.webp",
-    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
+    "importedGallery": [
+      "/assets/products/srne-hc-pwm-family-approved.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -5275,7 +5281,9 @@ export const externalProducts = [
     "search": "solar charge controller 40a new pwm hc series srne components and protection charge controller 40a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/srne-hc-pwm-family-approved.webp",
-    "importedGallery": ["/assets/products/srne-hc-pwm-family-approved.webp"],
+    "importedGallery": [
+      "/assets/products/srne-hc-pwm-family-approved.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Charge Controller",
@@ -14114,8 +14122,14 @@ export const externalProducts = [
       "System Integration"
     ],
     "featuredOrder": 10349,
-    "sourceSites": ["solar.com.bd","ipsbazarbd.com"],
-    "sourceUrls": ["https://solar.com.bd/product/suntec-newgen-2kva-1600w-12v-off-grid-hybrid-inverter/","https://ipsbazarbd.com/product/suntec-2kva-1600w-12v-off-grid-hybrid-inverter/"],
+    "sourceSites": [
+      "solar.com.bd",
+      "ipsbazarbd.com"
+    ],
+    "sourceUrls": [
+      "https://solar.com.bd/product/suntec-newgen-2kva-1600w-12v-off-grid-hybrid-inverter/",
+      "https://ipsbazarbd.com/product/suntec-2kva-1600w-12v-off-grid-hybrid-inverter/"
+    ],
     "sourcePriceText": "BDT 19500",
     "importStatus": "review"
   },
@@ -14148,8 +14162,14 @@ export const externalProducts = [
       "System Integration"
     ],
     "featuredOrder": 10350,
-    "sourceSites": ["solar.com.bd","ipsbazarbd.com"],
-    "sourceUrls": ["https://solar.com.bd/product/suntec-newgen-4kva-3200w-24v-off-grid-hybrid-inverter/","https://ipsbazarbd.com/product/suntec-4kva-3200w-24v-off-grid-hybrid-inverter/"],
+    "sourceSites": [
+      "solar.com.bd",
+      "ipsbazarbd.com"
+    ],
+    "sourceUrls": [
+      "https://solar.com.bd/product/suntec-newgen-4kva-3200w-24v-off-grid-hybrid-inverter/",
+      "https://ipsbazarbd.com/product/suntec-4kva-3200w-24v-off-grid-hybrid-inverter/"
+    ],
     "sourcePriceText": "BDT 26500",
     "importStatus": "review"
   },
@@ -17445,8 +17465,10 @@ export const externalProducts = [
     ],
     "search": "aiko 650w stellar 1n 66 aiko a650 grh66dw bifacial solar panel aiko aiko a650 grh66dw solar panel bifacial solar panel 650w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/aiko-a650-grh66dw-official.jpg",
+    "importedGallery": [
+      "/assets/products/aiko-a650-grh66dw-official.jpg"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -17484,8 +17506,10 @@ export const externalProducts = [
     ],
     "search": "aiko 665w bifacial solar panel aiko a665 mde72dw aiko aiko a665 mde72dw solar panel bifacial solar panel 665w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/aiko-a665-mde72dw-official.jpg",
+    "importedGallery": [
+      "/assets/products/aiko-a665-mde72dw-official.jpg"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -17525,8 +17549,10 @@ export const externalProducts = [
     ],
     "search": "aiko 770w bifacial solar panel aiko a770 grh78dw aiko aiko a770 grh78dw solar panel bifacial solar panel 770w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/aiko-a770-grh78dw-official.jpg",
+    "importedGallery": [
+      "/assets/products/aiko-a770-grh78dw-official.jpg"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -17566,7 +17592,9 @@ export const externalProducts = [
     "search": "bluetti pv200 200w portable solar panel bluetti solar panel portable solar panel 200w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/bluetti-pv200-official.jpg",
-    "importedGallery": ["/assets/products/bluetti-pv200-official.jpg"],
+    "importedGallery": [
+      "/assets/products/bluetti-pv200-official.jpg"
+    ],
     "role": "Generation",
     "bestFor": [
       "Portable Solar Panel",
@@ -17604,7 +17632,9 @@ export const externalProducts = [
     "search": "ja solar 540w mono solar panel ja solar solar panel solar panel 540w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/ja-solar-540w-family.webp",
-    "importedGallery": ["/assets/products/ja-solar-540w-family.webp"],
+    "importedGallery": [
+      "/assets/products/ja-solar-540w-family.webp"
+    ],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
@@ -17642,7 +17672,9 @@ export const externalProducts = [
     "search": "ja solar deep blue 4 0 pro 615w bifacial solar panel ja solar solar panel bifacial solar panel 615w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/ja-solar-deep-blue-4-pro-family.webp",
-    "importedGallery": ["/assets/products/ja-solar-deep-blue-4-pro-family.webp"],
+    "importedGallery": [
+      "/assets/products/ja-solar-deep-blue-4-pro-family.webp"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -17680,7 +17712,9 @@ export const externalProducts = [
     "search": "ja solar deep blue 4 0 pro 620w bifacial solar panel ja solar solar panel bifacial solar panel 620w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/ja-solar-deep-blue-4-pro-family.webp",
-    "importedGallery": ["/assets/products/ja-solar-deep-blue-4-pro-family.webp"],
+    "importedGallery": [
+      "/assets/products/ja-solar-deep-blue-4-pro-family.webp"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -19922,8 +19956,10 @@ export const externalProducts = [
     ],
     "search": "trina vertex n bifacial dual glass 600w trina solar panel bifacial solar panel 600w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/trina-vertex-n-600w-representative.png",
+    "importedGallery": [
+      "/assets/products/trina-vertex-n-600w-representative.png"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
@@ -19961,7 +19997,9 @@ export const externalProducts = [
     "search": "bluetti premium 100 v2 2000w portable power station bluetti portable power portable power station 2000w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/bluetti-premium-100-v2-uk-official.png",
-    "importedGallery": ["/assets/products/bluetti-premium-100-v2-uk-official.png"],
+    "importedGallery": [
+      "/assets/products/bluetti-premium-100-v2-uk-official.png"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
@@ -19999,7 +20037,9 @@ export const externalProducts = [
     "search": "bluetti premium 80 ac70p 1000w portable power station bluetti portable power portable power station 1000w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/bluetti-ac70p-230v-official.png",
-    "importedGallery": ["/assets/products/bluetti-ac70p-230v-official.png"],
+    "importedGallery": [
+      "/assets/products/bluetti-ac70p-230v-official.png"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
