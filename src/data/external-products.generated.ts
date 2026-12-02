@@ -17565,8 +17565,8 @@ export const externalProducts = [
     ],
     "search": "bluetti pv200 200w portable solar panel bluetti solar panel portable solar panel 200w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/bluetti-pv200-official.jpg",
+    "importedGallery": ["/assets/products/bluetti-pv200-official.jpg"],
     "role": "Generation",
     "bestFor": [
       "Portable Solar Panel",
@@ -19960,8 +19960,8 @@ export const externalProducts = [
     ],
     "search": "bluetti premium 100 v2 2000w portable power station bluetti portable power portable power station 2000w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/bluetti-premium-100-v2-uk-official.png",
+    "importedGallery": ["/assets/products/bluetti-premium-100-v2-uk-official.png"],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
@@ -19998,8 +19998,8 @@ export const externalProducts = [
     ],
     "search": "bluetti premium 80 ac70p 1000w portable power station bluetti portable power portable power station 1000w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/bluetti-ac70p-230v-official.png",
+    "importedGallery": ["/assets/products/bluetti-ac70p-230v-official.png"],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",

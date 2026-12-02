@@ -4393,6 +4393,30 @@ const generated =
   }
   // DESH_SOLAR_JA_SOLAR_APPROVED_IMAGES_V1_END
 
+  // DESH_SOLAR_BLUETTI_IMAGES_V1_START
+  // User-approved manufacturer-hosted representative images; AC socket versions vary by region.
+  const bluettiApprovedImages = new Map([
+    ["ext-bluetti-bluetti-pv200-200w-portable-solar-panel-c86cb313", "/assets/products/bluetti-pv200-official.jpg"],
+    ["ext-bluetti-bluetti-premium-80-ac70p-1000w-portable-power-station-a5a39fd4", "/assets/products/bluetti-ac70p-230v-official.png"],
+    ["ext-bluetti-bluetti-premium-100-v2-2000w-portable-power-station-48bbc602", "/assets/products/bluetti-premium-100-v2-uk-official.png"],
+  ]);
+  const bluettiImageSeen = new Set();
+  for (const record of generated) {
+    const approved = bluettiApprovedImages.get(String(record.id));
+    if (!approved) continue;
+    if (bluettiImageSeen.has(record.id) || !/bluetti/i.test(String(record.brandLabel || "")) ||
+        record.image !== "/assets/products/product-placeholder.svg") {
+      throw new Error("BLUETTI image override source mismatch: " + record.id);
+    }
+    record.image = approved;
+    record.importedGallery = [approved];
+    bluettiImageSeen.add(record.id);
+  }
+  if (bluettiImageSeen.size !== bluettiApprovedImages.size) {
+    throw new Error("BLUETTI image override: expected exactly three products");
+  }
+  // DESH_SOLAR_BLUETTI_IMAGES_V1_END
+
   // DESH_SOLAR_DJDC_IMAGE_OVERRIDES_V1_START
   // DJDC: four reviewed, Dongjin-hosted photographs. Existing 12V 100Ah remains unchanged.
   const djdcImageOverrides = new Map([
