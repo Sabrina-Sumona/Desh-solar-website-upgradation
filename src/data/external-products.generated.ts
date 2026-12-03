@@ -19918,8 +19918,8 @@ export const externalProducts = [
     ],
     "search": "trina solar panel 575 watt trina solar panel solar panel see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/trina-vertex-575w-representative.png",
+    "importedGallery": ["/assets/products/trina-vertex-575w-representative.png"],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",

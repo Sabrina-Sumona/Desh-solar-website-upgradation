@@ -4389,6 +4389,20 @@ const generated =
     record.importedGallery = [image];
   }
   // DESH_SOLAR_AIKO_TRINA_PANEL_IMAGE_OVERRIDES_V1_END
+  // DESH_SOLAR_TRINA_575_REPRESENTATIVE_IMAGE_V1_START
+  // Approved Trina-manufacturer TSM-DE19R family picture, REPRESENTATIVE ONLY.
+  // Supplier-listed 575W Vertex PERC panel has no confirmed manufacturer model/SKU.
+  // Do NOT imply that the supplied panel is exactly TSM-DE19R.
+  const trina575Representative = generated.filter(p => p.id === "ext-trina-trina-solar-panel-575-watt-best-price-at-22b7b9e8");
+  if (trina575Representative.length !== 1 ||
+      !/trina/i.test(String(trina575Representative[0].brandLabel || "")) ||
+      !/575/.test(String(trina575Representative[0].name || ""))) {
+    throw new Error("Trina 575W representative image target mismatch");
+  }
+  trina575Representative[0].image = "/assets/products/trina-vertex-575w-representative.png";
+  trina575Representative[0].importedGallery = ["/assets/products/trina-vertex-575w-representative.png"];
+  // DESH_SOLAR_TRINA_575_REPRESENTATIVE_IMAGE_V1_END
+
 
   // DESH_SOLAR_JA_SOLAR_APPROVED_IMAGES_V1_START
   // Approved original JA Solar datasheet family artwork. 540W exact model is not established.
