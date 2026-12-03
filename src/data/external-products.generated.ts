@@ -17196,8 +17196,10 @@ export const externalProducts = [
     ],
     "search": "sukam falcon 1050 pure sine wave ips sukam ips ups home ips see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sukam-falcon-plus-1050-manufacturer.jpg",
+    "importedGallery": [
+      "/assets/products/sukam-falcon-plus-1050-manufacturer.jpg"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",
@@ -17234,8 +17236,10 @@ export const externalProducts = [
     ],
     "search": "sunon pro 3 5kw off grid solar inverter sunon ips ups solar ips 3 5kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sako-sunon-pro-family-manufacturer.jpg",
+    "importedGallery": [
+      "/assets/products/sako-sunon-pro-family-manufacturer.jpg"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -17272,8 +17276,10 @@ export const externalProducts = [
     ],
     "search": "sunon pro 5 5kw off grid solar inverter sunon ips ups solar ips 5 5kw",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sako-sunon-pro-family-manufacturer.jpg",
+    "importedGallery": [
+      "/assets/products/sako-sunon-pro-family-manufacturer.jpg"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -21009,8 +21015,10 @@ export const externalProducts = [
     ],
     "search": "vestwood power 1000w 2kwh portable power station vestwood portable power portable power station 1000w 2kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/vestwoods-rescube-family-manufacturer.svg",
+    "importedGallery": [
+      "/assets/products/vestwoods-rescube-family-manufacturer.svg"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
@@ -21047,8 +21055,10 @@ export const externalProducts = [
     ],
     "search": "vestwood rescube 500w 1kwh portable power station vestwood portable power portable power station 500w 1kwh",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/vestwoods-rescube-family-manufacturer.svg",
+    "importedGallery": [
+      "/assets/products/vestwoods-rescube-family-manufacturer.svg"
+    ],
     "role": "Portable Storage",
     "bestFor": [
       "Portable Backup",
