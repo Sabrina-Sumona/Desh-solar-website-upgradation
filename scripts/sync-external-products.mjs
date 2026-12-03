@@ -4419,6 +4419,20 @@ const generated =
     matches[0].importedGallery = [liwattImage];
   }
   // DESH_SOLAR_LIWATT_APPROVED_IMAGES_V1_END
+  // DESH_SOLAR_HUAWEI_50KTL_M3_IMAGE_V1_START
+  // Approved exact-model Huawei SUN2000-50KTL-M3 official manufacturer image.
+  // Preserve all product metadata and previous overrides; EVE and KSTAR remain unchanged.
+  const huawei50ktlM3Images = generated.filter(record =>
+    record.id === "ext-huawei-sun2000-50ktl-m3-782836a4"
+  );
+  if (huawei50ktlM3Images.length !== 1 ||
+      String(huawei50ktlM3Images[0].model || "").toUpperCase() !== "SUN2000-50KTL-M3") {
+    throw new Error("Huawei SUN2000-50KTL-M3 manufacturer image source mismatch");
+  }
+  huawei50ktlM3Images[0].image = "/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png";
+  huawei50ktlM3Images[0].importedGallery = ["/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png"];
+  // DESH_SOLAR_HUAWEI_50KTL_M3_IMAGE_V1_END
+
 
 
 

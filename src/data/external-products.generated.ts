@@ -15197,8 +15197,8 @@ export const externalProducts = [
     ],
     "search": "huawei sun2000 50ktl m3 on grid inverter huawei sun2000 50ktl m3 ips ups solar ips see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png",
+    "importedGallery": ["/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png"],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
