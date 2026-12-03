@@ -2428,8 +2428,8 @@ export const externalProducts = [
     ],
     "search": "liwatt lithium 12 8v 200ah lithium battery liwatt battery lithium battery 12 8v 200ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/liwatt-200ah-manufacturer.jpg",
+    "importedGallery": ["/assets/products/liwatt-200ah-manufacturer.jpg"],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2466,8 +2466,8 @@ export const externalProducts = [
     ],
     "search": "liwatt lithium battery 12v 100ah lithium liwatt battery lithium battery 12v 100ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/liwatt-100ah-manufacturer.jpg",
+    "importedGallery": ["/assets/products/liwatt-100ah-manufacturer.jpg"],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2504,8 +2504,8 @@ export const externalProducts = [
     ],
     "search": "liwatt lithium battery 12v 160ah lithium liwatt battery lithium battery 12v 160ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/liwatt-160ah-manufacturer.jpg",
+    "importedGallery": ["/assets/products/liwatt-160ah-manufacturer.jpg"],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",

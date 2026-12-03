@@ -4402,6 +4402,24 @@ const generated =
   trina575Representative[0].image = "/assets/products/trina-vertex-575w-representative.png";
   trina575Representative[0].importedGallery = ["/assets/products/trina-vertex-575w-representative.png"];
   // DESH_SOLAR_TRINA_575_REPRESENTATIVE_IMAGE_V1_END
+  // DESH_SOLAR_LIWATT_APPROVED_IMAGES_V1_START
+  // Official LiWATT manufacturer image files: LW12100E, LW12160E, LW12200E.
+  // Storefront product IDs, model fields, titles, prices and all other overrides are preserved.
+  const liwattApprovedManufacturerImages = new Map([
+    ["ext-liwatt-liwatt-lithium-battery-12v-100ah-lithium-8cf8e085", "/assets/products/liwatt-100ah-manufacturer.jpg"],
+    ["ext-liwatt-liwatt-lithium-battery-12v-160ah-lithium-52fb48d8", "/assets/products/liwatt-160ah-manufacturer.jpg"],
+    ["ext-liwatt-liwatt-lithium-12-8v-200ah-lithium-battery-80318b3d", "/assets/products/liwatt-200ah-manufacturer.jpg"],
+  ]);
+  for (const [liwattId, liwattImage] of liwattApprovedManufacturerImages) {
+    const matches = generated.filter(record => record.id === liwattId);
+    if (matches.length !== 1 || !/liwatt/i.test(String(matches[0].brandLabel || ""))) {
+      throw new Error(`LiWATT manufacturer image source mismatch: ${liwattId}`);
+    }
+    matches[0].image = liwattImage;
+    matches[0].importedGallery = [liwattImage];
+  }
+  // DESH_SOLAR_LIWATT_APPROVED_IMAGES_V1_END
+
 
 
   // DESH_SOLAR_JA_SOLAR_APPROVED_IMAGES_V1_START
