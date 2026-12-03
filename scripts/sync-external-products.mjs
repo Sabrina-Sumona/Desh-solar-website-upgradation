@@ -4437,6 +4437,33 @@ const generated =
   }
   // DESH_SOLAR_BLUETTI_IMAGES_V1_END
 
+  // DESH_SOLAR_AE_SOLAR_MANUFACTURER_IMAGES_V1_START
+  // User-approved product illustrations extracted from official AE Solar manufacturer datasheets.
+  const aeSolarApprovedImages = new Map([
+    ["ext-ae-solar-md-144-056e91ca", "/assets/products/ae-solar-md-144-550w-manufacturer.png"],
+    ["ext-ae-solar-me-120bs-8686b853", "/assets/products/ae-solar-me-120bs-580w-manufacturer.png"],
+  ]);
+  const aeSolarImageSeen = new Set();
+  for (const record of generated) {
+    const approved = aeSolarApprovedImages.get(String(record.id));
+    if (!approved) continue;
+    if (aeSolarImageSeen.has(record.id) || !/ae[ -]?solar/i.test(String(record.brandLabel || "")) ||
+        record.image !== "/assets/products/product-placeholder.svg") {
+      throw new Error("AE SOLAR image override source mismatch: " + record.id);
+    }
+    const expectedModel = String(record.id) === 'ext-ae-solar-md-144-056e91ca' ? 'MD-144' : 'ME-120BS';
+    if (String(record.model || '').toLowerCase() !== expectedModel.toLowerCase()) {
+      throw new Error('AE SOLAR model mismatch: ' + record.id);
+    }
+    record.image = approved;
+    record.importedGallery = [approved];
+    aeSolarImageSeen.add(record.id);
+  }
+  if (aeSolarImageSeen.size !== aeSolarApprovedImages.size) {
+    throw new Error("AE SOLAR image override: expected exactly two products");
+  }
+  // DESH_SOLAR_AE_SOLAR_MANUFACTURER_IMAGES_V1_END
+
   // DESH_SOLAR_DJDC_IMAGE_OVERRIDES_V1_START
   // DJDC: four reviewed, Dongjin-hosted photographs. Existing 12V 100Ah remains unchanged.
   const djdcImageOverrides = new Map([

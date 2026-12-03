@@ -17387,8 +17387,8 @@ export const externalProducts = [
     ],
     "search": "ae solar 550w ae md 144 series ae solar md 144 solar panel solar panel 550w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/ae-solar-md-144-550w-manufacturer.png",
+    "importedGallery": ["/assets/products/ae-solar-md-144-550w-manufacturer.png"],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
@@ -17426,8 +17426,8 @@ export const externalProducts = [
     ],
     "search": "ae solar 580w ae me 120bs ae solar me 120bs solar panel solar panel 580w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/ae-solar-me-120bs-580w-manufacturer.png",
+    "importedGallery": ["/assets/products/ae-solar-me-120bs-580w-manufacturer.png"],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
