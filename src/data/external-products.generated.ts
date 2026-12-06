@@ -2354,8 +2354,10 @@ export const externalProducts = [
     ],
     "search": "li max 12 8v 100ah lifepo lithium battery battery li max battery lithium battery 12 8v 100ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sako-li-max-12-8v-100ah-manufacturer.jpg",
+    "importedGallery": [
+      "/assets/products/sako-li-max-12-8v-100ah-manufacturer.jpg"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2392,8 +2394,10 @@ export const externalProducts = [
     ],
     "search": "li max 25 6v 100ah lifepo lithium battery li max battery lithium battery 25 6v 100ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sako-li-max-25-6v-100ah-manufacturer.jpg",
+    "importedGallery": [
+      "/assets/products/sako-li-max-25-6v-100ah-manufacturer.jpg"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
