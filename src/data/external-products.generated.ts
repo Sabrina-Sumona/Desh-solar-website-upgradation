@@ -3465,8 +3465,10 @@ export const externalProducts = [
     ],
     "search": "saif power stb 200 tall tubular 12v battery saif power battery tubular battery 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/saif-stb200-manufacturer.png",
+    "importedGallery": [
+      "/assets/products/saif-stb200-manufacturer.png"
+    ],
     "role": "Storage",
     "bestFor": [
       "Tubular Battery",
