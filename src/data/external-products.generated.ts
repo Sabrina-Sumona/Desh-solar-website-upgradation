@@ -5874,8 +5874,10 @@ export const externalProducts = [
     ],
     "search": "secure 3 phase net meter saral 305 secure components and protection solar accessory see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/secure-saral-305-reviewed.webp",
+    "importedGallery": [
+      "/assets/products/secure-saral-305-reviewed.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Solar Accessory",
@@ -5912,8 +5914,10 @@ export const externalProducts = [
     ],
     "search": "secure saral single phase net meter secure components and protection solar accessory see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/secure-saral-single-phase-reviewed.webp",
+    "importedGallery": [
+      "/assets/products/secure-saral-single-phase-reviewed.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Solar Accessory",
@@ -18120,8 +18124,10 @@ export const externalProducts = [
     ],
     "search": "lesso 595w n type bifacial solar panel lesso solar panel bifacial solar panel 595w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/lesso-595w-bifacial-reviewed.webp",
+    "importedGallery": [
+      "/assets/products/lesso-595w-bifacial-reviewed.webp"
+    ],
     "role": "Generation",
     "bestFor": [
       "Bifacial Solar Panel",
