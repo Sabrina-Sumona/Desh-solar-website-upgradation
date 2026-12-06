@@ -4365,8 +4365,10 @@ export const externalProducts = [
     ],
     "search": "imported 4rm 4mm uv resistance tinned pure copper pv cable red black pair leader components and protection dc cable see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/leader-4mm-manufacturer-family.webp",
+    "importedGallery": [
+      "/assets/products/leader-4mm-manufacturer-family.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC Cable",
