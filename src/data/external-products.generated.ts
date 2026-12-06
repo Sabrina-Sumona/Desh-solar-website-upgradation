@@ -1179,8 +1179,10 @@ export const externalProducts = [
     ],
     "search": "eve 102ah m6 lf100la new a grade lithium iron phosphate lithium rechargeable battery 3 2v eve battery lithium battery 102ah 3 2v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/eve-lf100la-reviewed.jpg",
+    "importedGallery": [
+      "/assets/products/eve-lf100la-reviewed.jpg"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -14038,8 +14040,10 @@ export const externalProducts = [
     ],
     "search": "sosen 5 5kw 48v solar off grid hybrid inverter sosen solar inverter off grid hybrid inverter 5 5kw 48v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sosen-ssa-hl5k5-family-reviewed.webp",
+    "importedGallery": [
+      "/assets/products/sosen-ssa-hl5k5-family-reviewed.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
