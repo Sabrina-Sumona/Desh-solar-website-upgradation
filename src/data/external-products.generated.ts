@@ -17178,8 +17178,10 @@ export const externalProducts = [
     ],
     "search": "sukam falcon eco 1000va sine wave inverter sukam ips ups home ips 1000va",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/sukam-falcon-eco-1000va-manufacturer-family.png",
+    "importedGallery": [
+      "/assets/products/sukam-falcon-eco-1000va-manufacturer-family.png"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Home IPS",
