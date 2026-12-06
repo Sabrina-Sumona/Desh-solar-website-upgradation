@@ -4165,8 +4165,10 @@ export const externalProducts = [
     ],
     "search": "solar street light 30w smd dc ifada components and protection solar lighting 30w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/ifada-30w-smd-manufacturer.webp",
+    "importedGallery": [
+      "/assets/products/ifada-30w-smd-manufacturer.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Solar Lighting",
