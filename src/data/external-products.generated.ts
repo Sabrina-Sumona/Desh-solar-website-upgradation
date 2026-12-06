@@ -17366,8 +17366,10 @@ export const externalProducts = [
     ],
     "search": "utl gamma mppt solar inverter utl ips ups solar ips see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/utl-gamma-plus-1000va-12v-manufacturer.png",
+    "importedGallery": [
+      "/assets/products/utl-gamma-plus-1000va-12v-manufacturer.png"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
