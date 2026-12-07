@@ -4727,6 +4727,8 @@ const generated =
     if (String(easternV13Record.id) !== "ext-eastern-eastern-tubular-120ah-battery-7565d01b") continue;
     easternV13Matches++;
     easternV13Record.category = "battery";
+    easternV13Record.categoryLabel = "Battery";
+    easternV13Record.subcategory = "Tubular Battery";
   }
   if (easternV13Matches !== 1) {
     throw new Error("Eastern 120Ah category mapping expected exactly one product");
