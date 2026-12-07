@@ -15278,9 +15278,9 @@ export const externalProducts = [
   {
     "id": "ext-kstar-kstar-ups-battery-12-volt-7-5-amp-best-price-f70d5f0f",
     "name": "Kstar UPS Battery 12 Volt 7.5 Amp",
-    "category": "ips",
-    "categoryLabel": "IPS / UPS",
-    "subcategory": "UPS",
+    "category": "battery",
+    "categoryLabel": "Battery",
+    "subcategory": "UPS Battery",
     "brand": "kstar",
     "brandLabel": "KSTAR",
     "power": "See exact model specification",
@@ -15293,15 +15293,15 @@ export const externalProducts = [
       "business",
       "backup"
     ],
-    "search": "kstar ups battery 12 volt 7 5 amp kstar ips ups ups see exact model specification",
+    "search": "kstar ups battery 12 volt 7 5 amp kstar battery ups battery see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],
-    "role": "Backup Conversion + Control",
+    "role": "Storage",
     "bestFor": [
-      "UPS",
-      "Home / Office Backup",
-      "Power Continuity"
+      "UPS Battery",
+      "Energy Storage",
+      "Backup"
     ],
     "featuredOrder": 10378,
     "sourceSites": [
@@ -18616,7 +18616,7 @@ export const externalProducts = [
   },
   {
     "id": "ext-other-mono-solar-panel-150w-12v-high-efficiency-best-p-e6ddb6af",
-    "name": "Mono Solar Panel 150w 12v High Efficiency » Best P",
+    "name": "Mono Solar Panel 150W 12V High Efficiency",
     "category": "panel",
     "categoryLabel": "Solar Panel",
     "subcategory": "Solar Panel",
@@ -18632,7 +18632,7 @@ export const externalProducts = [
       "business",
       "industrial"
     ],
-    "search": "mono solar panel 150w 12v high efficiency best p other solar panel solar panel 150w 12v",
+    "search": "mono solar panel 150w 12v high efficiency other solar panel solar panel 150w 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],
@@ -21686,7 +21686,7 @@ export const externalProducts = [
   },
   {
     "id": "ext-other-safty-protection-device-combo-package-9c2d4291",
-    "name": "Safty Protection Device Combo Package",
+    "name": "Safety Protection Device Combo Package",
     "category": "system",
     "categoryLabel": "Complete System",
     "subcategory": "Solar Package",
@@ -21702,7 +21702,7 @@ export const externalProducts = [
       "business",
       "industrial"
     ],
-    "search": "safty protection device combo package other complete system solar package see exact model specification",
+    "search": "safety protection device combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/product-placeholder.svg",
     "importedGallery": [],
