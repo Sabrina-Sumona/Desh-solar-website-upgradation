@@ -14401,7 +14401,7 @@ export const externalProducts = [
   {
     "id": "ext-eastern-eastern-tubular-120ah-battery-7565d01b",
     "name": "Eastern Tubular 120Ah Battery",
-    "category": "ips",
+    "category": "battery",
     "categoryLabel": "IPS / UPS",
     "subcategory": "UPS",
     "brand": "eastern",
