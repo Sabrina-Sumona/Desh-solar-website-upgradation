@@ -21322,8 +21322,10 @@ export const externalProducts = [
     ],
     "search": "1500w full solar combo hybrid off grid package other complete system solar package 1500w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-01.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-01.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21360,8 +21362,10 @@ export const externalProducts = [
     ],
     "search": "1500w solar system with lithium battery other complete system solar package 1500w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-02.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-02.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21398,8 +21402,10 @@ export const externalProducts = [
     ],
     "search": "3000w full solar combo hybrid off grid package other complete system solar package 3000w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-03.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-03.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21436,8 +21442,10 @@ export const externalProducts = [
     ],
     "search": "4 fan 5 light router onu lithium ips combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-04.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-04.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21474,8 +21482,10 @@ export const externalProducts = [
     ],
     "search": "4 fan 5 light home ips combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-05.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-05.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21512,8 +21522,10 @@ export const externalProducts = [
     ],
     "search": "4 fan 5 light ips combo package with tall tubular battery other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-06.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-06.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21550,8 +21562,10 @@ export const externalProducts = [
     ],
     "search": "4 fan 5 light lithium ips combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-07.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-07.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21588,8 +21602,10 @@ export const externalProducts = [
     ],
     "search": "4 fan 5 light home ips combo package price other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-08.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-08.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21626,8 +21642,10 @@ export const externalProducts = [
     ],
     "search": "5 fan 5 light 1 tv lithium ips combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-09.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-09.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21665,8 +21683,10 @@ export const externalProducts = [
     ],
     "search": "7 fan 10 light lithium ips combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-10.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-10.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
@@ -21704,8 +21724,10 @@ export const externalProducts = [
     ],
     "search": "safety protection device combo package other complete system solar package see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-package-11.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-package-11.webp"
+    ],
     "role": "Complete Solar System",
     "bestFor": [
       "Solar Package",
