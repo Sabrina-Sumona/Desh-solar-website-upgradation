@@ -837,7 +837,7 @@ export const externalProducts = [
     ],
     "search": "dye artisans 314ah 51 2v lifep04 battery grade a new cells dye artisans battery lithium battery 314ah 51 2v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
+    "image": "/assets/products/dye-artisans-314ah-51-2v-16kwh-official-v13.jpg",
     "importedGallery": [],
     "role": "Storage",
     "bestFor": [
