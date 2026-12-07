@@ -2316,8 +2316,10 @@ export const externalProducts = [
     ],
     "search": "original jk bms 4s to 8 s 100a for lithium li ion lipo battery charger built in 1a active balancer with bluetooth jk battery lithium battery 100a 1a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/jkbms-100a-1a-manufacturer-family.webp",
+    "importedGallery": [
+      "/assets/products/jkbms-100a-1a-manufacturer-family.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
