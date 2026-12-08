@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -92,6 +94,7 @@ function dispatchCartChange(items: CartItem[]) {
 }
 
 export default function CartPageClient() {
+  const { t, locale } = useLocale();
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
@@ -197,19 +200,17 @@ export default function CartPageClient() {
 
   const estimatedTotalLabel =
     hasQuoteItems && subtotal === 0
-      ? "Quotation required"
-      : money(subtotal);
+      ? t("Quotation required")
+      : (locale === "bn" ? `৳ ${Math.round(subtotal).toLocaleString("bn-BD")}` : money(subtotal));
 
   if (!hydrated) {
     return (
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.shell}>
-            <span className={styles.eyebrow}>
-              SHOPPING CART
-            </span>
-            <h1>Your solar cart.</h1>
-            <p>Loading your selected products…</p>
+            <span className={styles.eyebrow}>{t("SHOPPING CART")}</span>
+            <h1>{t("Your solar cart.")}</h1>
+            <p>{t("Loading your selected products…")}</p>
           </div>
         </section>
       </main>
@@ -220,17 +221,12 @@ export default function CartPageClient() {
     <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.shell}>
-          <span className={styles.eyebrow}>
-            SHOPPING CART
-          </span>
+          <span className={styles.eyebrow}>{t("SHOPPING CART")}</span>
 
-          <h1>Your solar cart.</h1>
+          <h1>{t("Your solar cart.")}</h1>
 
           <p>
-            Review your selected products, adjust quantities and
-            continue when you are ready. Items that require a
-            quotation will be finalized after technical and
-            commercial review.
+            {locale === "bn" ? "আপনার নির্বাচিত পণ্যগুলো দেখুন, পরিমাণ পরিবর্তন করুন এবং প্রস্তুত হলে এগিয়ে যান। যেসব পণ্যের মূল্য জানতে হবে, সেগুলো প্রযুক্তিগত ও বাণিজ্যিক যাচাইয়ের পর চূড়ান্ত হবে।" : "Review your selected products, adjust quantities and continue when you are ready. Items that require a quotation will be finalized after technical and commercial review."}
           </p>
         </div>
       </section>
@@ -240,10 +236,10 @@ export default function CartPageClient() {
           <section className={styles.cartCard}>
             <header className={styles.cardHeader}>
               <div>
-                <small>CART ITEMS</small>
+                <small>{t("CART ITEMS")}</small>
                 <h2>
                   {itemCount}{" "}
-                  {itemCount === 1 ? "item" : "items"}
+                  {itemCount === 1 ? t("item") : t("items")}
                 </h2>
               </div>
 
@@ -253,14 +249,10 @@ export default function CartPageClient() {
                     type="button"
                     onClick={clearCart}
                     className={styles.clearButton}
-                  >
-                    Clear Cart
-                  </button>
+                  >{t("Clear Cart")}</button>
                 )}
 
-                <Link href="/products">
-                  Continue Shopping →
-                </Link>
+                <Link href="/products">{t("Continue Shopping →")}</Link>
               </div>
             </header>
 
@@ -270,16 +262,13 @@ export default function CartPageClient() {
                   <span>☀</span>
                 </div>
 
-                <h3>Your cart is empty.</h3>
+                <h3>{t("Your cart is empty.")}</h3>
 
                 <p>
-                  Browse the Desh Solar catalogue and add the
-                  products or complete systems you want to review.
+                  {locale === "bn" ? "দেশ সোলারের ক্যাটালগ থেকে পণ্য বা সম্পূর্ণ সিস্টেম নির্বাচন করে কার্টে যোগ করুন।" : "Browse the Desh Solar catalogue and add the products or complete systems you want to review."}
                 </p>
 
-                <Link href="/products">
-                  Browse Products →
-                </Link>
+                <Link href="/products">{t("Browse Products →")}</Link>
               </div>
             ) : (
               <div className={styles.itemList}>
@@ -301,7 +290,7 @@ export default function CartPageClient() {
                           sizes="(max-width: 700px) 92px, 120px"
                         />
                       ) : (
-                        <span>No image</span>
+                        <span>{t("No image")}</span>
                       )}
                     </Link>
 
@@ -310,7 +299,7 @@ export default function CartPageClient() {
                         <span>{item.category}</span>
 
                         {item.quoteOnly && (
-                          <b>Quote Required</b>
+                          <b>{t("Quote Required")}</b>
                         )}
                       </div>
 
@@ -324,7 +313,7 @@ export default function CartPageClient() {
 
                       <div className={styles.itemMetaRow}>
                         <div>
-                          <small>UNIT PRICE</small>
+                          <small>{t("UNIT PRICE")}</small>
                           <strong
                             className={
                               item.quoteOnly
@@ -333,13 +322,13 @@ export default function CartPageClient() {
                             }
                           >
                             {item.quoteOnly
-                              ? "Contact for price"
+                              ? t("Contact for price")
                               : item.priceText}
                           </strong>
                         </div>
 
                         <div>
-                          <small>QUANTITY</small>
+                          <small>{t("QUANTITY")}</small>
 
                           <div className={styles.quantity}>
                             <button
@@ -373,10 +362,10 @@ export default function CartPageClient() {
                         </div>
 
                         <div className={styles.lineTotal}>
-                          <small>ITEM TOTAL</small>
+                          <small>{t("ITEM TOTAL")}</small>
                           <strong>
                             {item.quoteOnly
-                              ? "Quote"
+                              ? t("Quote")
                               : money(
                                   item.price * item.qty
                                 )}
@@ -387,9 +376,7 @@ export default function CartPageClient() {
                       <div className={styles.itemBottom}>
                         <Link
                           href={`/products/${item.id}`}
-                        >
-                          View Product Details
-                        </Link>
+                        >{t("View Product Details")}</Link>
 
                         <button
                           type="button"
@@ -408,8 +395,8 @@ export default function CartPageClient() {
           </section>
 
           <aside className={styles.summary}>
-            <small>ORDER SUMMARY</small>
-            <h2>Cart total</h2>
+            <small>{t("ORDER SUMMARY")}</small>
+            <h2>{t("Cart total")}</h2>
 
             <div className={styles.summaryRow}>
               <span>Products</span>
@@ -417,45 +404,35 @@ export default function CartPageClient() {
             </div>
 
             <div className={styles.summaryRow}>
-              <span>Subtotal</span>
+              <span>{t("Subtotal")}</span>
               <strong>{estimatedTotalLabel}</strong>
             </div>
 
             {hasQuoteItems && (
               <div className={styles.quoteBanner}>
-                One or more items require a quotation.
-                Their final price is not included in the
-                current subtotal.
+                {locale === "bn" ? "এক বা একাধিক পণ্যের জন্য মূল্য জানতে হবে। বর্তমান উপমোটে সেই মূল্য যোগ করা হয়নি।" : "One or more items require a quotation. Their final price is not included in the current subtotal."}
               </div>
             )}
 
             <p className={styles.summaryNote}>
-              Shipping, installation, applicable taxes and
-              final technical compatibility will be confirmed
-              before the order is finalized.
+              {locale === "bn" ? "অর্ডার চূড়ান্ত করার আগে ডেলিভারি, ইনস্টলেশন, প্রযোজ্য কর এবং প্রযুক্তিগত সামঞ্জস্য নিশ্চিত করা হবে।" : "Shipping, installation, applicable taxes and final technical compatibility will be confirmed before the order is finalized."}
             </p>
 
             {items.length > 0 ? (
               <Link
                 className={styles.checkoutButton}
                 href="/checkout"
-              >
-                Continue to Checkout →
-              </Link>
+              >{t("Continue to Checkout →")}</Link>
             ) : (
               <span
                 className={`${styles.checkoutButton} ${styles.checkoutDisabled}`}
-              >
-                Continue to Checkout →
-              </span>
+              >{t("Continue to Checkout →")}</span>
             )}
 
             <Link
               className={styles.consultLink}
               href="/contact-us"
-            >
-              Need help with your system? Contact Desh Solar
-            </Link>
+            >{t("Need help with your system? Contact Desh Solar")}</Link>
           </aside>
         </div>
       </section>
@@ -463,21 +440,15 @@ export default function CartPageClient() {
       <section className={styles.supportBand}>
         <div className={styles.shell}>
           <div>
-            <small>NOT SURE ABOUT COMPATIBILITY?</small>
-            <h2>
-              We can review your cart before you order.
-            </h2>
+            <small>{t("NOT SURE ABOUT COMPATIBILITY?")}</small>
+            <h2>{t("We can review your cart before you order.")}</h2>
           </div>
 
           <p>
-            Solar products work as part of a complete system.
-            Desh Solar can review your selected products against
-            your load, backup target and installation conditions.
+            {locale === "bn" ? "সোলার পণ্য একটি পূর্ণাঙ্গ সিস্টেমের অংশ। আপনার লোড, ব্যাকআপের লক্ষ্য ও ইনস্টলেশনের অবস্থা অনুযায়ী আমরা পণ্যগুলো যাচাই করতে পারি।" : "Solar products work as part of a complete system. Desh Solar can review your selected products against your load, backup target and installation conditions."}
           </p>
 
-          <Link href="/build-your-system">
-            Build Your System →
-          </Link>
+          <Link href="/build-your-system">{t("Build Your System →")}</Link>
         </div>
       </section>
     </main>

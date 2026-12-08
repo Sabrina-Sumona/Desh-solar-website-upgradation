@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import { useCallback, useEffect, useState } from "react";
 import type { Product } from "@/data/products";
 
@@ -75,6 +77,7 @@ function writeCart(items: CartItem[]) {
 export default function ProductDetailsActions({
   product,
 }: ProductDetailsActionsProps) {
+  const { t } = useLocale();
   const [cartQuantity, setCartQuantity] =
     useState(0);
 
@@ -226,8 +229,8 @@ export default function ProductDetailsActions({
               <strong>{cartQuantity}</strong>
               <span>
                 {product.price === null
-                  ? "selected for quote"
-                  : "in cart"}
+                  ? t("selected for quote")
+                  : t("in cart")}
               </span>
             </div>
 
@@ -246,9 +249,7 @@ export default function ProductDetailsActions({
             type="button"
             className="pdRemoveCart"
             onClick={removeFromCart}
-          >
-            Remove from Cart
-          </button>
+          >{t("Remove from Cart")}</button>
         </div>
       ) : (
         <button
@@ -258,8 +259,8 @@ export default function ProductDetailsActions({
           aria-label={`Add ${product.name} to cart`}
         >
           {product.price === null
-            ? "Add for Quote +"
-            : "Add to Cart +"}
+            ? t("Add for Quote +")
+            : t("Add to Cart +")}
         </button>
       )}
     </div>

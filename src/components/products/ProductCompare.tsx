@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
@@ -272,6 +274,7 @@ export default function ProductCompare({
   onRemove,
   onClear,
 }: ProductCompareProps) {
+  const { t, locale } = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const rows = useMemo(() => {
@@ -312,11 +315,11 @@ export default function ProductCompare({
 
   return (
     <>
-      <aside className="pcTray" aria-label="Product comparison selection">
+      <aside className="pcTray" aria-label={t("Product comparison selection")}>
         <div className="pcTrayTitle">
-          <small>COMPARE {categoryLabel.toUpperCase()}</small>
+          <small>{t("Compare").toUpperCase()} {t(categoryLabel)}</small>
           <b>
-            {products.length}/4 selected
+            {products.length}/4 {t("selected")}
           </b>
         </div>
 
@@ -356,9 +359,7 @@ export default function ProductCompare({
             type="button"
             className="pcTrayClear"
             onClick={onClear}
-          >
-            Clear
-          </button>
+          >{t("Clear")}</button>
 
           <button
             type="button"
@@ -367,8 +368,8 @@ export default function ProductCompare({
             disabled={products.length < 2}
           >
             {products.length < 2
-              ? "Select 1 more"
-              : `Compare ${products.length} Products →`}
+              ? t("Select 1 more")
+              : `${t("Compare")} ${products.length} ${t("Products")} →`}
           </button>
         </div>
       </aside>
@@ -378,7 +379,7 @@ export default function ProductCompare({
           <button
             type="button"
             className="pcBackdrop"
-            aria-label="Close product comparison"
+            aria-label={t("Close product comparison")}
             onClick={onClose}
           />
 
@@ -390,28 +391,24 @@ export default function ProductCompare({
           >
             <header className="pcDialogHead">
               <div>
-                <small>PRODUCT COMPARISON</small>
+                <small>{t("PRODUCT COMPARISON")}</small>
                 <h2 id="pc-title">
-                  Compare {categoryLabel.toLowerCase()}.
+                  {t("Compare")} {t(categoryLabel)}.
                 </h2>
                 <p>
-                  Only catalogue-supported information is compared.
-                  Missing model-specific values are marked for
-                  confirmation instead of being guessed.
+                  {locale === "bn" ? "শুধু ক্যাটালগে থাকা তথ্য তুলনা করা হয়। নির্দিষ্ট মডেলের অনুপস্থিত তথ্য অনুমান না করে যাচাইয়ের জন্য চিহ্নিত করা হয়।" : "Only catalogue-supported information is compared. Missing model-specific values are marked for confirmation instead of being guessed."}
                 </p>
               </div>
 
               <div className="pcDialogHeadActions">
-                <button type="button" onClick={onClear}>
-                  Clear all
-                </button>
+                <button type="button" onClick={onClear}>{t("Clear all")}</button>
 
                 <button
                   ref={closeRef}
                   type="button"
                   className="pcDialogClose"
                   onClick={onClose}
-                  aria-label="Close comparison"
+                  aria-label={t("Close comparison")}
                 >
                   ×
                 </button>
@@ -427,7 +424,7 @@ export default function ProductCompare({
               }
             >
               <div className="pcProductHead pcRowLabel">
-                <small>SELECTED PRODUCTS</small>
+                <small>{t("SELECTED PRODUCTS")}</small>
               </div>
 
               {products.map((product) => (
@@ -459,16 +456,14 @@ export default function ProductCompare({
                   <Link
                     className="pcProductLink"
                     href={`/products/${product.id}`}
-                  >
-                    Full details →
-                  </Link>
+                  >{t("Full details →")}</Link>
                 </article>
               ))}
 
               {rows.map((row) => (
-                <div className="pcCompareRow" key={row.label}>
+                <div className="pcCompareRow" key={t(row.label)}>
                   <div className="pcRowLabel">
-                    <small>{row.label}</small>
+                    <small>{t(row.label)}</small>
                   </div>
 
                   {row.values.map((value, index) => (
@@ -476,7 +471,7 @@ export default function ProductCompare({
                       className={`pcValue${
                         row.emphasize ? " isEmphasized" : ""
                       }`}
-                      key={`${row.label}-${products[index].id}`}
+                      key={`${t(row.label)}-${products[index].id}`}
                     >
                       {value}
                     </div>
@@ -487,13 +482,10 @@ export default function ProductCompare({
 
             <footer className="pcDialogFoot">
               <p>
-                Final selection should still be checked against the exact
-                manufacturer datasheet and the real system requirement.
+                {locale === "bn" ? "চূড়ান্ত সিদ্ধান্তের আগে নির্মাতার ডেটাশিট ও প্রকৃত সিস্টেমের প্রয়োজনীয়তা যাচাই করুন।" : "Final selection should still be checked against the exact manufacturer datasheet and the real system requirement."}
               </p>
 
-              <button type="button" onClick={onClose}>
-                Back to Products
-              </button>
+              <button type="button" onClick={onClose}>{t("Back to Products")}</button>
             </footer>
           </section>
         </>

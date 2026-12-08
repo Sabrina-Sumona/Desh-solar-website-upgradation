@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -20,6 +22,7 @@ export default function ProductQuickView({
   product,
   onClose,
 }: ProductQuickViewProps) {
+  const { t } = useLocale();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -76,7 +79,7 @@ export default function ProductQuickView({
       <button
         type="button"
         className="pqvdBackdrop"
-        aria-label="Close product quick view"
+        aria-label={t("Close product quick view")}
         onClick={onClose}
       />
 
@@ -87,13 +90,13 @@ export default function ProductQuickView({
         aria-labelledby="pqvd-title"
       >
         <div className="pqvdHead">
-          <small>PRODUCT QUICK VIEW</small>
+          <small>{t("PRODUCT QUICK VIEW")}</small>
 
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Close quick view"
+            aria-label={t("Close quick view")}
           >
             ×
           </button>
@@ -111,19 +114,19 @@ export default function ProductQuickView({
             />
           </div>
 
-          <div className="pqvdEyebrow">{profile.role}</div>
+          <div className="pqvdEyebrow">{t(profile.role)}</div>
 
           <h2 id="pqvd-title">{product.name}</h2>
 
           <div
             className="pqvdAvailability"
-            aria-label="Availability: In Stock"
+            aria-label={t("Availability: In Stock")}
           >
             <span aria-hidden="true" />
-            <strong>In Stock</strong>
+            <strong>{t("In Stock")}</strong>
           </div>
 
-          <p className="pqvdLead">{profile.why}</p>
+          <p className="pqvdLead">{t(profile.why)}</p>
 
           <div className="pqvdTags">
             {product.bestFor.map((item) => (
@@ -132,12 +135,12 @@ export default function ProductQuickView({
           </div>
 
           <div className="pqvdSection">
-            <small>SYSTEM ROLE</small>
-            <h3>{profile.role}</h3>
+            <small>{t("SYSTEM ROLE")}</small>
+            <h3>{t(profile.role)}</h3>
 
             <div
               className="pqvdMiniFlow"
-              aria-label="Product role in solar system"
+              aria-label={t("Product role in solar system")}
             >
               {PRODUCT_FLOW_ITEMS.map((item, index) => (
                 <div className="pqvdFlowItem" key={item.key}>
@@ -164,9 +167,7 @@ export default function ProductQuickView({
           />
 
           <div className="pqvdActions">
-            <Link href={`/products/${product.id}`}>
-              View Product Details →
-            </Link>
+            <Link href={`/products/${product.id}`}>{t("View Product Details →")}</Link>
 
             {/*
               TEMPORARILY HIDDEN FOR INITIAL PRODUCTION RELEASE — PHASE 2 FEATURE
@@ -177,9 +178,7 @@ export default function ProductQuickView({
             </Link>
             */}
 
-            <Link className="secondary" href={askHref}>
-              Ask About Product →
-            </Link>
+            <Link className="secondary" href={askHref}>{t("Ask About Product →")}</Link>
           </div>
         </div>
       </aside>

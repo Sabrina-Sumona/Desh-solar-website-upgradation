@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -291,6 +293,7 @@ function buildWhatsAppMessage(
 }
 
 export default function CheckoutClient() {
+  const { t, locale } = useLocale();
   const [items, setItems] = useState<CartItem[]>([]);
   const [form, setForm] =
     useState<CheckoutForm>(INITIAL_FORM);
@@ -561,9 +564,7 @@ export default function CheckoutClient() {
   if (!hydrated) {
     return (
       <main className={styles.page}>
-        <div className={styles.loading}>
-          Loading checkout…
-        </div>
+        <div className={styles.loading}>{t("Loading checkout…")}</div>
       </main>
     );
   }
@@ -572,15 +573,12 @@ export default function CheckoutClient() {
     return (
       <main className={styles.page}>
         <section className={styles.empty}>
-          <span>CHECKOUT</span>
-          <h1>Your cart is empty.</h1>
+          <span>{t("CHECKOUT")}</span>
+          <h1>{t("Your cart is empty.")}</h1>
           <p>
-            Add products or a complete solar system
-            before continuing to checkout.
+            {locale === "bn" ? "চেকআউটে যাওয়ার আগে পণ্য বা সম্পূর্ণ সোলার সিস্টেম কার্টে যোগ করুন।" : "Add products or a complete solar system before continuing to checkout."}
           </p>
-          <Link href="/products">
-            Browse Products →
-          </Link>
+          <Link href="/products">{t("Browse Products →")}</Link>
         </section>
       </main>
     );
@@ -590,18 +588,12 @@ export default function CheckoutClient() {
     <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.shell}>
-          <span className={styles.eyebrow}>
-            CHECKOUT
-          </span>
+          <span className={styles.eyebrow}>{t("CHECKOUT")}</span>
 
-          <h1>Review your solar request.</h1>
+          <h1>{t("Review your solar request.")}</h1>
 
           <p>
-            Confirm your contact details, delivery or
-            installation location, and selected products.
-            Final stock, technical compatibility, delivery,
-            installation scope and quotation are confirmed
-            by Desh Solar before the order is finalized.
+            {locale === "bn" ? "যোগাযোগের তথ্য, ডেলিভারি বা ইনস্টলেশনের স্থান এবং নির্বাচিত পণ্য নিশ্চিত করুন। অর্ডার চূড়ান্ত করার আগে স্টক, প্রযুক্তিগত সামঞ্জস্য, ডেলিভারি, ইনস্টলেশন ও মূল্য নিশ্চিত করা হবে।" : "Confirm your contact details, delivery or installation location, and selected products. Final stock, technical compatibility, delivery, installation scope and quotation are confirmed by Desh Solar before the order is finalized."}
           </p>
         </div>
       </section>
@@ -648,8 +640,8 @@ export default function CheckoutClient() {
               <header className={styles.panelHeader}>
                 <span>01</span>
                 <div>
-                  <small>CONTACT DETAILS</small>
-                  <h2>Who should we contact?</h2>
+                  <small>{t("CONTACT DETAILS")}</small>
+                  <h2>{t("Who should we contact?")}</h2>
                 </div>
               </header>
 
@@ -667,7 +659,7 @@ export default function CheckoutClient() {
                         event.target.value
                       )
                     }
-                    placeholder="Your full name"
+                    placeholder={t("Your full name")}
                     autoComplete="name"
                   />
                   {errors.name && (
@@ -702,7 +694,7 @@ export default function CheckoutClient() {
                 </label>
 
                 <label className={styles.fullField}>
-                  <span>Email Address</span>
+                  <span>{t("Email Address")}</span>
                   <input
                     type="email"
                     value={form.email}
@@ -712,7 +704,7 @@ export default function CheckoutClient() {
                         event.target.value
                       )
                     }
-                    placeholder="Optional"
+                    placeholder={t("Optional")}
                     autoComplete="email"
                   />
                   {errors.email && (
@@ -728,10 +720,8 @@ export default function CheckoutClient() {
               <header className={styles.panelHeader}>
                 <span>02</span>
                 <div>
-                  <small>LOCATION</small>
-                  <h2>
-                    Where will the system be delivered?
-                  </h2>
+                  <small>{t("LOCATION")}</small>
+                  <h2>{t("Where will the system be delivered?")}</h2>
                 </div>
               </header>
 
@@ -749,7 +739,7 @@ export default function CheckoutClient() {
                         event.target.value
                       )
                     }
-                    placeholder="e.g. Dhaka"
+                    placeholder={t("e.g. Dhaka")}
                     autoComplete="address-level2"
                   />
                   {errors.district && (
@@ -761,7 +751,7 @@ export default function CheckoutClient() {
 
                 <label className={styles.fullField}>
                   <span>
-                    Full Address <small>(Optional)</small>
+                    Full Address <small>{t("(Optional)")}</small>
                   </span>
                   <textarea
                     value={form.address}
@@ -771,7 +761,7 @@ export default function CheckoutClient() {
                         event.target.value
                       )
                     }
-                    placeholder="House, road, area"
+                    placeholder={t("House, road, area")}
                     rows={3}
                     autoComplete="street-address"
                   />
@@ -783,8 +773,8 @@ export default function CheckoutClient() {
               <header className={styles.panelHeader}>
                 <span>03</span>
                 <div>
-                  <small>SERVICE PREFERENCE</small>
-                  <h2>How can Desh Solar help?</h2>
+                  <small>{t("SERVICE PREFERENCE")}</small>
+                  <h2>{t("How can Desh Solar help?")}</h2>
                 </div>
               </header>
 
@@ -831,14 +821,14 @@ export default function CheckoutClient() {
                         )
                       }
                     />
-                    <strong>{option.title}</strong>
-                    <span>{option.text}</span>
+                    <strong>{t(option.title)}</strong>
+                    <span>{t(option.text)}</span>
                   </label>
                 ))}
               </div>
 
               <label className={styles.notes}>
-                <span>Additional Notes</span>
+                <span>{t("Additional Notes")}</span>
                 <textarea
                   value={form.notes}
                   onChange={(event) =>
@@ -847,7 +837,7 @@ export default function CheckoutClient() {
                       event.target.value
                     )
                   }
-                  placeholder="Backup requirement, preferred installation time, site condition, or anything else we should know."
+                  placeholder={t("Backup requirement, preferred installation time, site condition, or anything else we should know.")}
                   rows={4}
                 />
               </label>
@@ -858,14 +848,12 @@ export default function CheckoutClient() {
           <div className={styles.sideColumn}>
             <aside className={styles.summary}>
             <header>
-              <small>ORDER SUMMARY</small>
+              <small>{t("ORDER SUMMARY")}</small>
               <h2>
                 {itemCount}{" "}
-                {itemCount === 1 ? "item" : "items"}
+                {itemCount === 1 ? t("item") : t("items")}
               </h2>
-              <Link href="/cart">
-                Edit Cart →
-              </Link>
+              <Link href="/cart">{t("Edit Cart →")}</Link>
             </header>
 
             <div className={styles.productList}>
@@ -898,7 +886,7 @@ export default function CheckoutClient() {
 
                   <strong>
                     {item.quoteOnly
-                      ? "Quote"
+                      ? t("Quote")
                       : money(
                           item.price * item.qty
                         )}
@@ -916,8 +904,8 @@ export default function CheckoutClient() {
               <div>
                 <span>
                   {hasQuoteItems
-                    ? "Fixed-price subtotal"
-                    : "Subtotal"}
+                    ? t("Fixed-price subtotal")
+                    : t("Subtotal")}
                 </span>
                 <strong>{money(subtotal)}</strong>
               </div>
@@ -925,19 +913,14 @@ export default function CheckoutClient() {
 
             {hasQuoteItems && (
               <div className={styles.quoteNotice}>
-                One or more products require a final
-                quotation. Those prices are not included
-                in the subtotal shown above.
+                {locale === "bn" ? "এক বা একাধিক পণ্যের চূড়ান্ত মূল্য জানতে হবে। উপরের উপমোটে সেই মূল্য অন্তর্ভুক্ত নয়।" : "One or more products require a final quotation. Those prices are not included in the subtotal shown above."}
               </div>
             )}
 
             <div className={styles.finalNotice}>
-              <b>No payment is taken on this page.</b>
+              <b>{t("No payment is taken on this page.")}</b>
               <p>
-                Final price, stock, transport,
-                installation and system compatibility
-                will be confirmed with you before order
-                processing.
+                {locale === "bn" ? "অর্ডার প্রক্রিয়ার আগে চূড়ান্ত মূল্য, স্টক, পরিবহন, ইনস্টলেশন ও সামঞ্জস্য নিশ্চিত করা হবে।" : "Final price, stock, transport, installation and system compatibility will be confirmed with you before order processing."}
               </p>
             </div>
           </aside>
@@ -955,13 +938,7 @@ export default function CheckoutClient() {
                   }
                 />
                 <span>
-                  I understand that online catalogue
-                  prices and product availability may
-                  change. I also agree that Desh Solar may
-                  store and use the contact details I
-                  provide to follow up about this order
-                  request and confirm the final commercial
-                  and technical details.
+                  {locale === "bn" ? "আমি বুঝতে পারছি অনলাইনের মূল্য ও পণ্যের প্রাপ্যতা পরিবর্তন হতে পারে। অর্ডার অনুরোধের বিষয়ে যোগাযোগ এবং চূড়ান্ত বাণিজ্যিক ও প্রযুক্তিগত তথ্য নিশ্চিত করতে দেশ সোলার আমার দেওয়া যোগাযোগের তথ্য সংরক্ষণ ও ব্যবহার করতে পারবে—এতে আমি সম্মত।" : "I understand that online catalogue prices and product availability may change. I also agree that Desh Solar may store and use the contact details I provide to follow up about this order request and confirm the final commercial and technical details."}
                 </span>
               </label>
 
@@ -978,8 +955,8 @@ export default function CheckoutClient() {
                 disabled={savingLead}
               >
                 {savingLead
-                  ? "Saving Contact..."
-                  : "Confirm Order →"}
+                  ? t("Saving Contact...")
+                  : t("Confirm Order →")}
               </button>
 
               {leadSaveError && (
@@ -989,11 +966,7 @@ export default function CheckoutClient() {
               )}
 
               <p>
-                Your submitted contact details are used
-                for this order follow-up. Confirming then
-                opens WhatsApp with your checkout details
-                prepared for Desh Solar. Your cart is not
-                cleared automatically.
+                {locale === "bn" ? "আপনার যোগাযোগের তথ্য শুধু এই অর্ডারের ফলো-আপে ব্যবহৃত হবে। নিশ্চিত করলে হোয়াটসঅ্যাপে অর্ডারের বিবরণ প্রস্তুত হবে। কার্ট স্বয়ংক্রিয়ভাবে খালি হবে না।" : "Your submitted contact details are used for this order follow-up. Confirming then opens WhatsApp with your checkout details prepared for Desh Solar. Your cart is not cleared automatically."}
               </p>
 
               {submitted && (
@@ -1002,17 +975,12 @@ export default function CheckoutClient() {
                   role="status"
                   aria-live="polite"
                 >
-                  <strong>
-                    Contact information saved.
-                  </strong>
+                  <strong>{t("Contact information saved.")}</strong>
 
                   {whatsAppFallbackUrl ? (
                     <>
                       <span>
-                        Your browser did not open WhatsApp
-                        automatically. Use the button below
-                        to continue with your prepared order
-                        message.
+                        {locale === "bn" ? "হোয়াটসঅ্যাপ স্বয়ংক্রিয়ভাবে খোলেনি। প্রস্তুত অর্ডার বার্তাসহ এগিয়ে যেতে নিচের বোতাম ব্যবহার করুন।" : "Your browser did not open WhatsApp automatically. Use the button below to continue with your prepared order message."}
                       </span>
 
                       <a
@@ -1020,15 +988,11 @@ export default function CheckoutClient() {
                         href={whatsAppFallbackUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                      >
-                        Open WhatsApp →
-                      </a>
+                      >{t("Open WhatsApp →")}</a>
                     </>
                   ) : (
                     <span>
-                      WhatsApp opened with your prepared
-                      order request. Review the message and
-                      tap Send to contact Desh Solar.
+                      {locale === "bn" ? "আপনার অর্ডার অনুরোধসহ হোয়াটসঅ্যাপ খোলা হয়েছে। বার্তাটি যাচাই করে পাঠান।" : "WhatsApp opened with your prepared order request. Review the message and tap Send to contact Desh Solar."}
                     </span>
                   )}
                 </div>
