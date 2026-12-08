@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import ProductQuickView from "@/components/products/ProductQuickView";
 import ProductCompare from "@/components/products/ProductCompare";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
   Suspense,
   useCallback,
@@ -301,6 +302,8 @@ function ProductCard({
   onCompare: (product: Product) => void;
   catalogMode: "products" | "packages";
 }) {
+  const { locale, t } = useLocale();
+  const priceDisplay = (value: string) => locale === "bn" ? value.replace(/\bTk\s*/g, "৳ ").replace(/[0-9]/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : value;
   const getCartQuantitySnapshot = useCallback(() => {
     const item = readCart().find(
       (cartItem) => String(cartItem.id) === product.id
@@ -401,14 +404,14 @@ function ProductCard({
           sizes="(max-width: 639px) 145px, (max-width: 899px) 50vw, (max-width: 1279px) 33vw, 25vw"
         />
         <span className="realProductBadge">
-          {product.categoryLabel || categoryLabels[product.category]}
+          {t(product.categoryLabel || categoryLabels[product.category])}
         </span>
       </Link>
 
       <div className="realProductBody">
         <div className="plProductHeader">
           <div>
-            <span>{product.categoryLabel || categoryLabels[product.category]}</span>
+            <span>{t(product.categoryLabel || categoryLabels[product.category])}</span>
             <b>{product.brandLabel}</b>
           </div>
 
@@ -423,9 +426,9 @@ function ProductCard({
 
         <div className="realProductPrice">
           <div>
-            <span className="plPriceLabel">{product.priceText.startsWith("Tk ") ? "CURRENT PRICE" : "CURRENT PRICE"}</span>
-            <strong>{product.priceText}</strong>
-            {product.oldPriceText && <del>{product.oldPriceText}</del>}
+            <span className="plPriceLabel">{t("CURRENT PRICE")}</span>
+            <strong>{priceDisplay(product.priceText)}</strong>
+            {product.oldPriceText && <del>{priceDisplay(product.oldPriceText)}</del>}
           </div>
         </div>
 
@@ -436,7 +439,7 @@ function ProductCard({
             onClick={() => onQuickView(product)}
             aria-label={`Quick view ${product.name}`}
           >
-            Quick View
+            {t("Quick View")}
           </button>
           <button
             type="button"
@@ -444,14 +447,14 @@ function ProductCard({
             onClick={() => onCompare(product)}
             aria-pressed={isCompared}
           >
-            {isCompared ? "Selected ✓" : "Compare"}
+            {isCompared ? t("Selected ✓") : t("Compare")}
           </button>
         </div>
 
         <Link className="piDetailsPrimary" href={`/products/${product.id}`}>
           {catalogMode === "packages"
-            ? "View Package Details →"
-            : "View Product Details →"}
+            ? t("View Package Details →")
+            : t("View Product Details →")}
         </Link>
 
         {cartQuantity > 0 ? (
@@ -471,8 +474,8 @@ function ProductCard({
                 <strong>{cartQuantity}</strong>
                 <span>
                   {product.price === null
-                    ? "selected for quote"
-                    : "in cart"}
+                    ? t("selected for quote")
+                    : t("in cart")}
                 </span>
               </div>
 
@@ -491,7 +494,7 @@ function ProductCard({
               className="piCartRemoveAction"
               onClick={removeFromCart}
             >
-              Remove
+              {t("Remove")}
             </button>
           </div>
         ) : (
@@ -502,8 +505,8 @@ function ProductCard({
             aria-label={`Add ${product.name} to cart`}
           >
             {product.price === null
-              ? "Add for Quote +"
-              : "Add to Cart +"}
+              ? t("Add for Quote +")
+              : t("Add to Cart +")}
           </button>
         )}
       </div>
@@ -516,6 +519,8 @@ export default function ProductsCatalog({
 }: ProductsCatalogProps) {
   const isPackageCatalog =
     catalogMode === "packages";
+  const { locale, t } = useLocale();
+  const displayNumber = (value: number) => locale === "bn" ? String(value).replace(/[0-9]/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : String(value);
   const usesFiveColumnGrid = useSyncExternalStore(
     subscribeToFiveColumnGrid,
     getFiveColumnGridSnapshot,
@@ -1051,20 +1056,20 @@ export default function ProductsCatalog({
         <div className="plCompactHeroCopy">
           <div className="demoEyebrow">
             {isPackageCatalog
-              ? "Desh Solar Packages"
-              : "Desh Solar Products"}
+              ? t("Desh Solar Packages")
+              : t("Desh Solar Products")}
           </div>
 
           <h1>
             {isPackageCatalog
-              ? "Complete solar packages."
-              : "Solar products."}
+              ? t("Complete solar packages.")
+              : t("Solar products.")}
           </h1>
 
           <p>
             {isPackageCatalog
-              ? "Complete solar systems and solar pump packages — browse ready-made configurations for different energy requirements."
-              : "Panels, inverters, batteries, IPS / UPS, portable power, controllers, cables and protection devices — browse individual solar products below."}
+              ? t("Complete solar systems and solar pump packages — browse ready-made configurations for different energy requirements.")
+              : t("Panels, inverters, batteries, IPS / UPS, portable power, controllers, cables and protection devices — browse individual solar products below.")}
           </p>
         </div>
 
@@ -1097,7 +1102,7 @@ export default function ProductsCatalog({
                       )
                     }
                   >
-                    {item.label}
+                    {t(item.label)}
                   </button>
                 )
               )}
@@ -1119,20 +1124,20 @@ export default function ProductsCatalog({
           <div>
             <div className="demoEyebrow">
               {isPackageCatalog
-                ? "Package Catalogue"
-                : "Product Catalogue"}
+                ? t("Package Catalogue")
+                : t("Product Catalogue")}
             </div>
             <h2>
               {isPackageCatalog
-                ? "Browse packages."
-                : "Browse products."}
+                ? t("Browse packages.")
+                : t("Browse products.")}
             </h2>
           </div>
 
           <p className="demoSectionLead">
             {isPackageCatalog
-              ? "Browse complete configurations. Open a package for its system details."
-              : "Browse quickly. Open a product for full specifications and system details."}
+              ? t("Browse complete configurations. Open a package for its system details.")
+              : t("Browse quickly. Open a product for full specifications and system details.")}
           </p>
         </div>
 
@@ -1141,7 +1146,7 @@ export default function ProductsCatalog({
           className="piMobileFiltersButton"
           onClick={() => setFiltersOpen(true)}
         >
-          Filters
+          {t("Filters")}
         </button>
 
         {filtersOpen && (
@@ -1163,8 +1168,8 @@ export default function ProductsCatalog({
           <div className="piMobileFilterHead">
             <b>
               {isPackageCatalog
-                ? "Package Filters"
-                : "Product Filters"}
+                ? t("Package Filters")
+                : t("Product Filters")}
             </b>
             <button type="button" onClick={() => setFiltersOpen(false)}>
               ×
@@ -1184,8 +1189,8 @@ export default function ProductsCatalog({
             }}
             placeholder={
               isPackageCatalog
-                ? "Search packages, system size or application…"
-                : "Search products, brands or capacity…"
+                ? t("Search packages, system size or application…")
+                : t("Search products, brands or capacity…")
             }
             aria-label={
               isPackageCatalog
@@ -1209,7 +1214,7 @@ export default function ProductsCatalog({
             >
               {PRODUCT_CATEGORY_OPTIONS.map((item) => (
                 <option key={item.value} value={item.value}>
-                  {item.label}
+                  {t(item.label)}
                 </option>
               ))}
             </select>
@@ -1227,10 +1232,10 @@ export default function ProductsCatalog({
             }}
             aria-label="Product brand"
           >
-            <option value="all">All brands</option>
+            <option value="all">{t("All brands")}</option>
             {brands.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
@@ -1250,7 +1255,7 @@ export default function ProductsCatalog({
           >
             {productApplications.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
@@ -1268,16 +1273,16 @@ export default function ProductsCatalog({
             }}
             aria-label="Sort products"
           >
-            <option value="featured">Featured</option>
-            <option value="price-low">Price: low to high</option>
-            <option value="price-high">Price: high to low</option>
-            <option value="power-high">Capacity / power high first</option>
+            <option value="featured">{t("Featured")}</option>
+            <option value="price-low">{t("Price: low to high")}</option>
+            <option value="price-high">{t("Price: high to low")}</option>
+            <option value="power-high">{t("Capacity / power high first")}</option>
           </select>
 
           <div className="catalogCount">
             {isPackageCatalog
-              ? `${visibleProducts.length} shown`
-              : `Showing ${rangeStart}–${rangeEnd} of ${visibleProducts.length} products`}
+              ? `${displayNumber(visibleProducts.length)} ${t("shown")}`
+              : `${t("Showing")} ${displayNumber(rangeStart)}–${displayNumber(rangeEnd)} ${t("of")} ${displayNumber(visibleProducts.length)} ${t("products_count")}`}
           </div>
         </div>
 
@@ -1298,11 +1303,11 @@ export default function ProductsCatalog({
           </div>
         ) : (
           <div className="productsEmptyState">
-            <span>NO MATCH</span>
+            <span>{t("NO MATCH")}</span>
             <h3>
               {isPackageCatalog
-                ? "No packages match these filters."
-                : "No products match these filters."}
+                ? t("No packages match these filters.")
+                : t("No products match these filters.")}
             </h3>
             <button
               type="button"
@@ -1321,7 +1326,7 @@ export default function ProductsCatalog({
                 });
               }}
             >
-              Reset filters
+              {t("Reset filters")}
             </button>
           </div>
         )}
@@ -1334,8 +1339,8 @@ export default function ProductsCatalog({
               aria-label="Product catalogue pages"
             >
               <div className="productsPaginationSummary">
-                Showing {rangeStart}–{rangeEnd} of{" "}
-                {visibleProducts.length} products
+                {t("Showing")} {displayNumber(rangeStart)}–{displayNumber(rangeEnd)} {t("of")}{" "}
+                {displayNumber(visibleProducts.length)} {t("products_count")}
               </div>
 
               <div className="productsPaginationControls">
@@ -1354,7 +1359,7 @@ export default function ProductsCatalog({
                   <span aria-hidden="true">
                     ←
                   </span>
-                  <span>Previous</span>
+                  <span>{t("Previous")}</span>
                 </button>
 
                 <div
@@ -1411,7 +1416,7 @@ export default function ProductsCatalog({
                     totalPages
                   }
                 >
-                  <span>Next</span>
+                  <span>{t("Next")}</span>
                   <span aria-hidden="true">
                     →
                   </span>
