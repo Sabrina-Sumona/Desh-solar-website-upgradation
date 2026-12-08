@@ -32,7 +32,7 @@ export default function Footer() {
                       className="brandLogoImage"
                     />
                   </span>
-                  <span className="deshBengaliBrandName">দেশ সোলার</span>
+                  <span className="deshBengaliBrandName"><span className="deshBengaliBrandWordDesh">দেশ</span><span className="deshBengaliBrandWordSolar">সোলার</span></span>
                 </span>
               ) : (
                 <Image

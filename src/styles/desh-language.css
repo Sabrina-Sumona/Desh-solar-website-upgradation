@@ -16,3 +16,8 @@
 .deshBengaliBrandFooter .deshBengaliBrandIcon .brandLogoImage{width:230px!important}
 .deshBengaliBrandFooter .deshBengaliBrandName{font-size:32px}
 @media(max-width:720px){.deshBengaliBrandHeader .deshBengaliBrandIcon{flex-basis:30px;width:30px;height:36px}.deshBengaliBrandHeader .deshBengaliBrandIcon .brandLogoImage{width:170px!important}.deshBengaliBrandHeader .deshBengaliBrandName{font-size:23px}.deshBengaliBrandFooter .deshBengaliBrandName{font-size:27px}}
+
+/* Desh Solar Bangla wordmark two-color fix */
+.deshBengaliBrandName { display: inline-flex; align-items: baseline; gap: .28em; }
+.deshBengaliBrandName .deshBengaliBrandWordDesh { color: #335f9e; }
+.deshBengaliBrandName .deshBengaliBrandWordSolar { color: #2f9a4a; }
