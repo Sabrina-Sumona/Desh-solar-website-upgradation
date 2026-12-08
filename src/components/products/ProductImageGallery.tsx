@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { Product } from "@/data/products";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getProductGalleryImages } from "@/lib/products/productGallery";
 
 import styles from "./ProductImageGallery.module.css";
@@ -15,6 +16,7 @@ type ProductImageGalleryProps = {
 function ProductImageGalleryContent({
   product,
 }: ProductImageGalleryProps) {
+  const { t, locale } = useLocale();
   const images = useMemo(
     () => getProductGalleryImages(product),
     [product]
@@ -98,12 +100,12 @@ function ProductImageGalleryContent({
           />
 
           <span className={styles.categoryBadge}>
-            {product.categoryLabel}
+            {t(product.categoryLabel)}
           </span>
 
           <span className={styles.zoomHint}>
             <span aria-hidden="true">⌕</span>
-            Click to enlarge
+            {t("Click to enlarge")}
           </span>
 
           {hasMultipleImages && (
@@ -146,16 +148,16 @@ function ProductImageGalleryContent({
         <div className={styles.galleryMeta}>
           <span>
             {hasMultipleImages
-              ? `${images.length} approved product images`
+              ? `${locale === "bn" ? String(images.length).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]) : images.length} ${t("approved product images")}`
               : product.image.startsWith('/assets/products/desh-solar-brand-concept-')
-                  ? 'AI-generated illustration; actual model appearance may differ'
-                  : "Real product / system image"}
+                  ? t("AI-generated illustration; actual model appearance may differ")
+                  : t("Real product / system image")}
           </span>
 
           <small>
             {hasMultipleImages
-              ? "Select a thumbnail or open the image for a closer look."
-              : "Open the image for a closer look."}
+              ? t("Select a thumbnail or open the image for a closer look.")
+              : t("Open the image for a closer look.")}
           </small>
         </div>
       </div>

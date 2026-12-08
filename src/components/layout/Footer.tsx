@@ -6,7 +6,7 @@ import Link from "next/link";
 import FloatingActions from "./FloatingActions";
 
 export default function Footer() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <>
       <footer className="footer">
@@ -79,8 +79,7 @@ export default function Footer() {
           <h4>{t("Head Office")}</h4>
 
           <p>
-            28, Kazi Nazrul Islam Avenue, Navana Zohura Square,
-            Abasik Gate, Ground Floor, Bangla Motor, Dhaka-1205
+            {t("28, Kazi Nazrul Islam Avenue, Navana Zohura Square, Abasik Gate, Ground Floor, Bangla Motor, Dhaka-1205")}
           </p>
 
           <div className="footerMap">
@@ -107,7 +106,7 @@ export default function Footer() {
               </svg>
 
               <span>
-                0255-168220
+                {locale === "bn" ? "০২৫৫-১৬৮২২০" : "0255-168220"}
               </span>
             </a>
 
@@ -137,7 +136,7 @@ export default function Footer() {
               </svg>
 
               <span>
-                01754-477488
+                {locale === "bn" ? "০১৭৫৪-৪৭৭৪৮৮" : "01754-477488"}
               </span>
             </a>
 

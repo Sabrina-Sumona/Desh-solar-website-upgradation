@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import LocalizedProductText from "@/components/i18n/LocalizedProductText";
 import ProductDetailsActions from "@/components/products/ProductDetailsActions";
 import ProductImageGallery from "@/components/products/ProductImageGallery";
 import ProductTechnicalDetails from "@/components/products/ProductTechnicalDetails";
@@ -477,9 +478,9 @@ export default async function ProductDetailsPage({
       <section className="pdHero">
         <div className="pdShell">
           <nav className="pdBreadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/"><LocalizedProductText value="Homepage" /></Link>
             <span>→</span>
-            <Link href="/products">Products</Link>
+            <Link href="/products"><LocalizedProductText value="Products" /></Link>
             <span>→</span>
             <b>{product.name}</b>
           </nav>
@@ -497,40 +498,38 @@ export default async function ProductDetailsPage({
               <h1>{product.name}</h1>
               {product.image.startsWith('/assets/products/desh-solar-brand-concept-') && (
                 <p style={{color: '#986600', fontSize: '0.85rem', margin: '0.5rem 0'}}>
-                  AI-generated illustration for reference only. This is not a manufacturer photograph or an exact-model depiction.
+                  <LocalizedProductText value="AI-generated illustration for reference only. This is not a manufacturer photograph or an exact-model depiction." />
                 </p>
               )}
 
-              <p className="pdWhy">
-                {categoryDescriptions[product.category]}
-              </p>
+              <p className="pdWhy"><LocalizedProductText value={categoryDescriptions[product.category]} /></p>
 
               <div className="pdBestFor">
-                <small>BEST FOR</small>
+                <small><LocalizedProductText value="BEST FOR" /></small>
 
                 <div>
                   {product.bestFor.map((item) => (
-                    <span key={item}>{item}</span>
+                    <span key={item}><LocalizedProductText value={item} /></span>
                   ))}
                 </div>
               </div>
 
               <div className="pdPriceBlock">
                 <div>
-                  <small>{product.priceText.startsWith("Tk ") ? "CURRENT PRICE" : "CURRENT CATALOGUE PRICE"}</small>
+                  <small><LocalizedProductText value={product.priceText.startsWith("Tk ") ? "CURRENT PRICE" : "CURRENT CATALOGUE PRICE"} /></small>
 
                   <div className="pdPriceLine">
-                    <strong>{product.priceText}</strong>
+                    <strong><LocalizedProductText value={product.priceText} price /></strong>
 
                     {product.oldPriceText && (
-                      <del>{product.oldPriceText}</del>
+                      <del><LocalizedProductText value={product.oldPriceText} price /></del>
                     )}
                   </div>
                 </div>
 
                 <div className="pdAvailability">
-                  <small>AVAILABILITY</small>
-                  <b>{product.priceText.startsWith("Tk ") ? "Confirm availability" : "In Stock"}</b>
+                  <small><LocalizedProductText value="AVAILABILITY" /></small>
+                  <b><LocalizedProductText value={product.priceText.startsWith("Tk ") ? "Confirm availability" : "In Stock"} /></b>
                 </div>
               </div>
 
@@ -541,23 +540,21 @@ export default async function ProductDetailsPage({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  WhatsApp About Product
+                  <LocalizedProductText value="WhatsApp About Product" />
                 </a>
 
                 <a
                   className="pdSecondaryAction"
                   href="tel:01754477488"
                 >
-                  Call 01754-477488
+                  <LocalizedProductText value="Call 01754-477488" />
                 </a>
               </div>
 
               <ProductDetailsActions product={product} />
 
               <p className="pdSnapshotNote">
-                Price, stock, warranty and specifications can change.
-                Confirm final commercial and technical details before
-                purchase or installation.
+                <LocalizedProductText value="Price, stock, warranty and specifications can change. Confirm final commercial and technical details before purchase or installation." />
               </p>
             </div>
           </div>
@@ -586,13 +583,12 @@ export default async function ProductDetailsPage({
         <div className="pdShell">
           <div className="pdSectionHead">
             <div>
-              <div className="pdEyebrow">SYSTEM ROLE</div>
-              <h2>Where does this product belong?</h2>
+              <div className="pdEyebrow"><LocalizedProductText value="SYSTEM ROLE" /></div>
+              <h2><LocalizedProductText value="Where does this product belong?" /></h2>
             </div>
 
             <p>
-              Solar equipment should be evaluated as part of the whole
-              energy path rather than as an isolated product.
+              <LocalizedProductText value="Solar equipment should be evaluated as part of the whole energy path rather than as an isolated product." />
             </p>
           </div>
 
@@ -611,7 +607,7 @@ export default async function ProductDetailsPage({
                     }`}
                   >
                     <span>0{index + 1}</span>
-                    <b>{node.label}</b>
+                    <b><LocalizedProductText value={node.label} /></b>
                   </div>
 
                   {index < roleNodes.length - 1 && (
@@ -624,13 +620,13 @@ export default async function ProductDetailsPage({
             </div>
 
             <article className="pdRoleInfo">
-              <small>PRODUCT ROLE</small>
-              <h3>{product.role}</h3>
-              <p>{categoryRoleDescriptions[product.category]}</p>
+              <small><LocalizedProductText value="PRODUCT ROLE" /></small>
+              <h3><LocalizedProductText value={product.role} /></h3>
+              <p><LocalizedProductText value={categoryRoleDescriptions[product.category]} /></p>
 
               <div className="pdRoleTags">
                 {product.apps.map((app) => (
-                  <span key={app}>{app}</span>
+                  <span key={app}><LocalizedProductText value={app} /></span>
                 ))}
               </div>
             </article>
@@ -642,37 +638,34 @@ export default async function ProductDetailsPage({
         <div className="pdShell">
           <div className="pdSectionHead">
             <div>
-              <div className="pdEyebrow">PLANNING GUIDANCE</div>
-              <h2>Check it against your requirement.</h2>
+              <div className="pdEyebrow"><LocalizedProductText value="PLANNING GUIDANCE" /></div>
+              <h2><LocalizedProductText value="Check it against your requirement." /></h2>
             </div>
 
             <p>
-              Product selection should start from the actual load,
-              installation conditions and required energy outcome.
+              <LocalizedProductText value="Product selection should start from the actual load, installation conditions and required energy outcome." />
             </p>
           </div>
 
           <div className="pdGuidanceGrid">
             <article>
-              <small>WHY CONSIDER IT?</small>
-              <h3>{product.bestFor.join(" · ")}</h3>
+              <small><LocalizedProductText value="WHY CONSIDER IT?" /></small>
+              <h3>{product.bestFor.map((item, i) => <span key={i}><LocalizedProductText value={item} />{i < product.bestFor.length - 1 ? " · " : ""}</span>)}</h3>
               <p>
-                The catalogue positions this product for the use cases
-                above. Match those use cases with your actual project
-                requirement before final selection.
+                <LocalizedProductText value="The catalogue positions this product for the use cases above. Match those use cases with your actual project requirement before final selection." />
               </p>
             </article>
 
             <article>
-              <small>PLANNING CHECK</small>
-              <h3>Size the system, not just the product.</h3>
-              <p>{getPlanningNote(product)}</p>
+              <small><LocalizedProductText value="PLANNING CHECK" /></small>
+              <h3><LocalizedProductText value="Size the system, not just the product." /></h3>
+              <p><LocalizedProductText value={getPlanningNote(product)} /></p>
             </article>
 
             <article>
-              <small>TECHNICAL REVIEW</small>
-              <h3>Confirm the exact model before installation.</h3>
-              <p>{getTechnicalReview(product)}</p>
+              <small><LocalizedProductText value="TECHNICAL REVIEW" /></small>
+              <h3><LocalizedProductText value="Confirm the exact model before installation." /></h3>
+              <p><LocalizedProductText value={getTechnicalReview(product)} /></p>
             </article>
           </div>
         </div>
@@ -681,12 +674,10 @@ export default async function ProductDetailsPage({
       <section className="pdBuilderBand">
         <div className="pdShell pdBuilderBandInner">
           <div>
-            <small>DESIGN AROUND YOUR LOAD</small>
-            <h2>Use this product as a starting point.</h2>
+            <small><LocalizedProductText value="DESIGN AROUND YOUR LOAD" /></small>
+            <h2><LocalizedProductText value="Use this product as a starting point." /></h2>
             <p>
-              Continue into Build Your System with this product already
-              identified, then size the rest of the solution around your
-              real appliances, load and backup target.
+              <LocalizedProductText value="Continue into Build Your System with this product already identified, then size the rest of the solution around your real appliances, load and backup target." />
             </p>
           </div>
 
@@ -701,12 +692,12 @@ export default async function ProductDetailsPage({
           <div className="pdShell">
             <div className="pdSectionHead">
               <div>
-                <div className="pdEyebrow">SIMILAR CAPACITY</div>
-                <h2>Similar capacity products.</h2>
+                <div className="pdEyebrow"><LocalizedProductText value="SIMILAR CAPACITY" /></div>
+                <h2><LocalizedProductText value="Similar capacity products." /></h2>
               </div>
 
               <Link className="pdViewAll" href="/products">
-                Browse all products →
+                <LocalizedProductText value="Browse all products →" />
               </Link>
             </div>
 
@@ -724,7 +715,7 @@ export default async function ProductDetailsPage({
                       height={460}
                       sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 23vw"
                     />
-                    <span>{related.categoryLabel}</span>
+                    <span><LocalizedProductText value={related.categoryLabel} /></span>
                   </Link>
 
                   <div className="pdRelatedBody">
@@ -737,7 +728,7 @@ export default async function ProductDetailsPage({
                     </h3>
 
                     <div className="pdRelatedMeta">
-                      <b>{related.priceText}</b>
+                      <b><LocalizedProductText value={related.priceText} price /></b>
                       <span>{related.power}</span>
                     </div>
 
@@ -745,7 +736,7 @@ export default async function ProductDetailsPage({
                       className="pdRelatedLink"
                       href={`/products/${related.id}`}
                     >
-                      View Product Details →
+                      <LocalizedProductText value="View Product Details →" />
                     </Link>
                   </div>
                 </article>
@@ -757,23 +748,21 @@ export default async function ProductDetailsPage({
 
       <section className="pdFinalCta">
         <div>
-          <small>NEED HELP BEFORE YOU BUY?</small>
-          <h2>Confirm fit, stock and final configuration.</h2>
+          <small><LocalizedProductText value="NEED HELP BEFORE YOU BUY?" /></small>
+          <h2><LocalizedProductText value="Confirm fit, stock and final configuration." /></h2>
           <p>
-            Desh Solar can review the product against your load, backup
-            requirement and installation conditions before you finalize the
-            system.
+            <LocalizedProductText value="Desh Solar can review the product against your load, backup requirement and installation conditions before you finalize the system." />
           </p>
         </div>
 
         <div>
-          <a href="tel:01754477488">Call Desh Solar →</a>
+          <a href="tel:01754477488"><LocalizedProductText value="Call Desh Solar →" /></a>
           <a
             href={`https://wa.me/8801754477488?text=${whatsappText}`}
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp →
+            <LocalizedProductText value="WhatsApp →" />
           </a>
         </div>
       </section>
