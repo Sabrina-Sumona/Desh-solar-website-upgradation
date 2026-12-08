@@ -108,6 +108,51 @@ function localDigits(text: string, isBangla: boolean) {
   return isBangla ? text.replace(/\d/g, (d) => bengaliNumerals[Number(d)]) : text;
 }
 
+function AboutLocalizedLogo({ isBangla, small = false, priority = false }: { isBangla: boolean; small?: boolean; priority?: boolean }) {
+  if (!isBangla) {
+    return (
+      <Image
+        alt="Desh Solar"
+        src="/assets/desh-solar-logo.png"
+        width={small ? 360 : 520}
+        height={small ? 120 : 180}
+        priority={priority}
+      />
+    );
+  }
+
+  // Keep the ORIGINAL image's symbol (left side) and localize only its wordmark.
+  // The clipping element hides the embedded English text in Bangla mode.
+  const iconHeight = small ? 36 : 56;
+  const iconWidth = small ? 32 : 46;
+  return (
+    <span
+      aria-label="দেশ সোলার"
+      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: small ? 5 : 9, maxWidth: "100%", verticalAlign: "middle" }}
+    >
+      <span
+        aria-hidden="true"
+        style={{ position: "relative", display: "inline-block", flex: "0 0 auto", width: iconWidth, height: iconHeight, overflow: "hidden" }}
+      >
+        <Image
+          alt=""
+          src="/assets/desh-solar-logo.png"
+          width={520}
+          height={180}
+          priority={priority}
+          style={{ display: "block", width: "auto", maxWidth: "none", height: "100%", objectFit: "contain" }}
+        />
+      </span>
+      <span
+        style={{ display: "inline-flex", alignItems: "baseline", gap: "0.22em", whiteSpace: "nowrap", fontFamily: '"Noto Sans Bengali", "Hind Siliguri", sans-serif', fontWeight: 800, fontSize: small ? "clamp(0.96rem, 1.55vw, 1.35rem)" : "clamp(1.25rem, 2.5vw, 2.35rem)", lineHeight: 1.45, letterSpacing: 0 }}
+      >
+        <span style={{ color: "#56a4de" }}>দেশ</span>
+        <span style={{ color: "#24a36e" }}>সোলার</span>
+      </span>
+    </span>
+  );
+}
+
 export default function AboutPageClient() {
   const [activeCapability, setActiveCapability] =
     useState<CapabilityKey>("products");
@@ -129,13 +174,7 @@ export default function AboutPageClient() {
           </div>
 
           <div className="aboutHeroMark">
-            <Image
-              alt={isBangla ? "দেশ সোলার" : "Desh Solar"}
-              src="/assets/desh-solar-logo.png"
-              width={520}
-              height={180}
-              priority
-            />
+            <AboutLocalizedLogo isBangla={isBangla} priority />
             <small>{t("PRODUCTS → ENGINEERING → SYSTEMS → SUPPORT")}</small>
           </div>
         </section>
@@ -350,12 +389,7 @@ export default function AboutPageClient() {
 
           <div className="ecosystem">
             <div className="ecoCore">
-              <Image
-                alt={isBangla ? "দেশ সোলার" : "Desh Solar"}
-                src="/assets/desh-solar-logo.png"
-                width={360}
-                height={120}
-              />
+              <AboutLocalizedLogo isBangla={isBangla} small />
               <b>{t("DESH SOLAR")}</b>
               <small>{t("Complete solar-energy journey")}</small>
             </div>
