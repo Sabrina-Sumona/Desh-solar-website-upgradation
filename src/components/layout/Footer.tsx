@@ -1,8 +1,12 @@
+"use client";
+
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Image from "next/image";
 import Link from "next/link";
 import FloatingActions from "./FloatingActions";
 
 export default function Footer() {
+  const { t } = useLocale();
   return (
     <>
       <footer className="footer">
@@ -28,16 +32,14 @@ export default function Footer() {
             </Link>
 
             <p>
-              Reliable solar products and complete energy
-              solutions for homes, businesses, industries and
-              projects across Bangladesh.
+              {t("Reliable solar products and complete energy solutions for homes, businesses, industries and projects across Bangladesh.")}
             </p>
 
             <div className="footerServicePromise">
               <span aria-hidden="true" />
 
               <strong>
-                For us, reliable service comes before business.
+                {t("For us, reliable service comes before business.")}
               </strong>
             </div>
           </div>
@@ -48,23 +50,23 @@ export default function Footer() {
             ================================================ */}
 
         <div className="footerQuickLinks">
-          <h4>Quick Links</h4>
+          <h4>{t("Quick Links")}</h4>
 
           <div className="footerQuickLinksList">
             <Link href="/about">
-              About Us
+              {t("About Us")}
             </Link>
 
             <Link href="/contact">
-              Contact Us
+              {t("Contact Us")}
             </Link>
 
             <Link href="/faq">
-              FAQ
+              {t("FAQ")}
             </Link>
 
             <Link href="/customer-support">
-              Customer Support
+              {t("Customer Support")}
             </Link>
           </div>
         </div>
@@ -74,7 +76,7 @@ export default function Footer() {
             ================================================ */}
 
         <div className="footerContact">
-          <h4>Head Office</h4>
+          <h4>{t("Head Office")}</h4>
 
           <p>
             28, Kazi Nazrul Islam Avenue, Navana Zohura Square,
@@ -289,8 +291,7 @@ export default function Footer() {
             ================================================ */}
 
         <div className="copyright">
-          © 2026 Desh Solar. All rights reserved. Website by
-          GAMEViZ.
+          {t("© 2026 Desh Solar. All rights reserved. Website by GAMEViZ.")}
         </div>
       </footer>
 

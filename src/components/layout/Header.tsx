@@ -12,6 +12,8 @@ import {
   useRef,
   useState,
 } from "react";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import CartQuickDrawer from "@/components/cart/CartQuickDrawer";
 import { products } from "@/data/products";
 
@@ -169,6 +171,7 @@ function CartIcon() {
 }
 
 export default function Header() {
+  const { t } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -563,7 +566,7 @@ export default function Header() {
                     setSearchSuggestionsOpen(true);
                   }
                 }}
-                placeholder="Search products..."
+                placeholder={t("Search products...")}
                 autoComplete="off"
                 aria-label="Search products"
                 tabIndex={searchOpen ? 0 : -1}
@@ -671,17 +674,17 @@ export default function Header() {
                       className="navSearchViewAll"
                       onClick={performSearch}
                     >
-                      <span>View all matching products</span>
+                      <span>{t("View all matching products")}</span>
 
                       <b aria-hidden="true">→</b>
                     </button>
                   </>
                 ) : (
                   <div className="navSearchNoResults">
-                    <strong>No matching products</strong>
+                    <strong>{t("No matching products")}</strong>
 
                     <span>
-                      Try a product name, brand, category or capacity.
+                      {t("Try a product name, brand, category or capacity.")}
                     </span>
                   </div>
                 )}
@@ -706,7 +709,7 @@ export default function Header() {
             >
               <span className="navItemGlow" />
 
-              <span className="navItemText">Products</span>
+              <span className="navItemText">{t("Products")}</span>
             </Link>
 
             <div className={`navMegaPanel ${productsMenuOpen ? "isOpen" : ""}`}>
@@ -714,18 +717,18 @@ export default function Header() {
 
               <div className="megaGrid">
                 <div className="megaGroup">
-                  <div className="megaLabel">Solar Products</div>
+                  <div className="megaLabel">{t("Solar Products")}</div>
 
                   <div className="megaLinks">
                     {PRODUCT_LINKS.map((item) => (
                       <Link
                         href={item.href}
-                        key={item.label}
+                        key={t(item.label)}
                         onClick={() => setProductsMenuOpen(false)}
                       >
                         <i>{item.icon}</i>
 
-                        <span>{item.label}</span>
+                        <span>{t(item.label)}</span>
 
                         <b>→</b>
                       </Link>
@@ -767,7 +770,7 @@ export default function Header() {
               >
                 <span className="navItemGlow" />
 
-                <span className="navItemText">{item.label}</span>
+                <span className="navItemText">{t(item.label)}</span>
               </Link>
             );
           })}
@@ -798,7 +801,7 @@ export default function Header() {
                     {item.icon}
                   </span>
 
-                  <span className="navFeatureText">{item.label}</span>
+                  <span className="navFeatureText">{t(item.label)}</span>
                 </Link>
               );
             })}
@@ -823,7 +826,7 @@ export default function Header() {
               <CartIcon />
             </span>
 
-            <span className="navCartLabel">Cart</span>
+            <span className="navCartLabel">{t("Cart")}</span>
 
             <span className="cartCount" aria-hidden="true">
               {cartCount}
@@ -832,6 +835,8 @@ export default function Header() {
         </div>
 
         {/* MOBILE / TABLET TOOLS */}
+
+        <div className="navLanguageMount"><LanguageSwitcher /></div>
 
         <div className="navMobileTools">
           <form
@@ -871,7 +876,7 @@ export default function Header() {
                   setSearchSuggestionsOpen(true);
                 }
               }}
-              placeholder="Search products..."
+              placeholder={t("Search products...")}
               autoComplete="off"
               aria-label="Search products"
               tabIndex={searchOpen ? 0 : -1}
@@ -948,17 +953,17 @@ export default function Header() {
                       className="navSearchViewAll"
                       onClick={performSearch}
                     >
-                      <span>View all matching products</span>
+                      <span>{t("View all matching products")}</span>
 
                       <b aria-hidden="true">→</b>
                     </button>
                   </>
                 ) : (
                   <div className="navSearchNoResults">
-                    <strong>No matching products</strong>
+                    <strong>{t("No matching products")}</strong>
 
                     <span>
-                      Try a product name, brand, category or capacity.
+                      {t("Try a product name, brand, category or capacity.")}
                     </span>
                   </div>
                 )}
@@ -1039,7 +1044,7 @@ export default function Header() {
             >
               <span className="mobilePrimaryGlow" />
 
-              <span className="mobilePrimaryText">Products</span>
+              <span className="mobilePrimaryText">{t("Products")}</span>
 
               <b>→</b>
             </Link>
@@ -1059,7 +1064,7 @@ export default function Header() {
                 >
                   <span className="mobilePrimaryGlow" />
 
-                  <span className="mobilePrimaryText">{item.label}</span>
+                  <span className="mobilePrimaryText">{t(item.label)}</span>
 
                   <b>→</b>
                 </Link>
@@ -1072,7 +1077,7 @@ export default function Header() {
 
             <span className="mobileFeatureSweep" aria-hidden="true" />
 
-            <div className="mobileFeatureLabel">Upgraded Solar Features</div>
+            <div className="mobileFeatureLabel">{t("Upgraded Solar Features")}</div>
 
             {FEATURE_LINKS.map((item) => {
               const active = isActive(item.href);
@@ -1092,7 +1097,7 @@ export default function Header() {
                   <span>
                     <i>{item.icon}</i>
 
-                    <span className="mobileFeatureText">{item.label}</span>
+                    <span className="mobileFeatureText">{t(item.label)}</span>
                   </span>
 
                   <b>→</b>
@@ -1115,10 +1120,10 @@ export default function Header() {
         >
           <span className="headerCartToastPointer" aria-hidden="true" />
 
-          <small>CART</small>
+          <small>{t("CART")}</small>
 
           <strong>
-            {cartToast.type === "added" ? "Added to Cart" : "Removed from Cart"}
+            {cartToast.type === "added" ? t("Added to Cart") : t("Removed from Cart")}
           </strong>
 
           <span className="headerCartToastProduct">

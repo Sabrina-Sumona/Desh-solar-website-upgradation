@@ -1,0 +1,8 @@
+/* Desh Solar bilingual foundation: small, accessible desktop/mobile toggle. */
+.deshLanguageSwitcher{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap;font-size:12px;font-weight:700;color:inherit}
+.deshLanguageSwitcher button{background:transparent;color:inherit;border:1px solid transparent;border-radius:6px;padding:5px 6px;cursor:pointer;font:inherit;line-height:1.5}
+.deshLanguageSwitcher button[aria-pressed="true"]{border-color:currentColor;background:rgba(110,130,110,.1)}
+.deshLanguageSwitcher button:focus-visible{outline:2px solid #168d4d;outline-offset:2px}
+.deshLanguageSwitcher span{opacity:.55}
+.navLanguageMount{display:flex;align-items:center;padding:0 5px}
+@media(max-width:640px){.navLanguageMount{padding:0 2px}.deshLanguageSwitcher{font-size:11px;gap:1px}.deshLanguageSwitcher button{padding:3px}}

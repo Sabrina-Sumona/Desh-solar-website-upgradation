@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 import "./globals.css";
+import "@/styles/desh-language.css";
 import "@/styles/site-shell.css";
 import "@/styles/site-backgrounds.css";
 
@@ -28,11 +30,11 @@ export default function RootLayout({
         data-scroll-behavior="smooth"
     >
       <body>
-        <Header />
-
-        <main>{children}</main>
-
-        <Footer />
+        <LocaleProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </LocaleProvider>
       </body>
     </html>
   );
