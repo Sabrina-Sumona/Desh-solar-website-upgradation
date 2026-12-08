@@ -1,0 +1,21 @@
+/* Phase 4B: Bengali font metrics; original English designs are unchanged. */
+.bangladeshMission.home4BBangla .bangladeshMissionTitle,
+.engineeringLabPreview.home4BBangla .engineeringLabHeader h2,
+.featuredProjects.home4BBangla .featuredProjectsHeader h2 {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  line-height: 1.3 !important;
+  font-size: clamp(2.2rem, 4.4vw, 4.6rem) !important;
+  overflow-wrap: anywhere;
+  letter-spacing: normal !important;
+}
+.bangladeshMission.home4BBangla .bangladeshMissionTitle > span {
+  line-height: 1.32 !important;
+}
+@media (max-width: 680px) {
+  .bangladeshMission.home4BBangla .bangladeshMissionTitle,
+  .engineeringLabPreview.home4BBangla .engineeringLabHeader h2,
+  .featuredProjects.home4BBangla .featuredProjectsHeader h2 {
+    font-size: clamp(2rem, 8vw, 3.2rem) !important;
+    line-height: 1.35 !important;
+  }
+}

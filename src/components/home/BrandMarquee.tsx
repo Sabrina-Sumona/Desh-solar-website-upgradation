@@ -1,5 +1,8 @@
 "use client";
 
+import { useHome4BText } from "@/components/i18n/Phase4BHomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import {
   type PointerEvent as ReactPointerEvent,
@@ -119,6 +122,7 @@ function BrandGroup({
 }
 
 export default function BrandMarquee() {
+  const t = useHome4BText();
   const viewportRef =
     useRef<HTMLDivElement>(null);
 
@@ -432,13 +436,13 @@ export default function BrandMarquee() {
   return (
     <section
       className="brandMarquee"
-      aria-label="Solar technology brands"
+      aria-label={t("Solar technology brands")}
     >
       <div className="brandMarqueeTop">
         <span className="brandMarqueeLine" />
 
         <div className="brandMarqueeEyebrow">
-          Solar Technology Brands
+          {t("Solar Technology Brands")}
         </div>
 
         <span className="brandMarqueeLine" />

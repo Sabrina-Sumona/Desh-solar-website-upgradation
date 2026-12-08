@@ -1,5 +1,8 @@
 "use client";
 
+import { useHome4BText } from "@/components/i18n/Phase4BHomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -81,6 +84,7 @@ function ProjectCard({
   project: ProjectItem;
   duplicate?: boolean;
 }) {
+  const t = useHome4BText();
   return (
     <article className="featuredProjectCard">
       <Link
@@ -91,7 +95,7 @@ function ProjectCard({
       >
         <Image
           src={project.image}
-          alt={duplicate ? "" : project.title}
+          alt={duplicate ? "" : t(project.title)}
           fill
           draggable={false}
           className="featuredProjectImageAsset"
@@ -101,14 +105,14 @@ function ProjectCard({
         <div className="featuredProjectOverlay" />
 
         <span className="featuredProjectCategory">
-          {project.category}
+          {t(project.category)}
         </span>
       </Link>
 
       <div className="featuredProjectContent">
-        <h3>{project.title}</h3>
+        <h3>{t(project.title)}</h3>
 
-        <p>{project.text}</p>
+        <p>{t(project.text)}</p>
 
         <Link
           href={project.href}
@@ -116,7 +120,7 @@ function ProjectCard({
           tabIndex={duplicate ? -1 : undefined}
           aria-hidden={duplicate ? "true" : undefined}
         >
-          View Project
+          {t("View Project")}
           <span>→</span>
         </Link>
       </div>
@@ -125,6 +129,8 @@ function ProjectCard({
 }
 
 export default function FeaturedProjects() {
+  const t = useHome4BText();
+  const {locale} = useLocale();
   const viewportRef =
     useRef<HTMLDivElement>(null);
 
@@ -468,7 +474,7 @@ export default function FeaturedProjects() {
 
   return (
     <section
-      className="featuredProjects"
+      className={`featuredProjects ${locale === "bn" ? "home4BBangla" : ""}`}
       id="featured-projects"
     >
       <div className="featuredProjectsGlow featuredProjectsGlowOne" />
@@ -478,23 +484,21 @@ export default function FeaturedProjects() {
         <div className="featuredProjectsHeader">
           <div>
             <div className="featuredProjectsEyebrow">
-              Featured Projects
+              {t("Featured Projects")}
             </div>
 
             <h2>
-              Solar in <span>action.</span>
+              {t("Solar in")} <span>{t("action.")}</span>
             </h2>
           </div>
 
           <div className="featuredProjectsHeaderRight">
             <p>
-              Explore solar applications across residential,
-              commercial, industrial, agricultural, filling-station
-              and off-grid environments.
+              {t("Explore solar applications across residential, commercial, industrial, agricultural, filling-station and off-grid environments.")}
             </p>
 
             <Link href="/projects">
-              View All Projects →
+              {t("View All Projects")} →
             </Link>
           </div>
         </div>
@@ -506,7 +510,7 @@ export default function FeaturedProjects() {
               ? "isDragging"
               : ""
           }`}
-          aria-label="Featured solar project categories. The showcase moves automatically. Click and drag, or swipe, to explore manually."
+          aria-label={t("Featured solar project categories. The showcase moves automatically. Click and drag, or swipe, to explore manually.")}
           onPointerDown={
             handlePointerDown
           }
@@ -581,14 +585,13 @@ export default function FeaturedProjects() {
           <div className="featuredProjectsDataNote">
             <span />
 
-            Project details will be updated with verified
-            Desh Solar project information.
+            {t("Project details will be updated with verified Desh Solar project information.")}
           </div>
 
           <div className="featuredProjectsMotionHint">
             <span className="featuredProjectsMotionDot" />
 
-            Auto-moving · drag or swipe anytime
+            {t("Auto-moving · drag or swipe anytime")}
           </div>
         </div>
       </div>

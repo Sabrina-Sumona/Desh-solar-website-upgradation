@@ -1,5 +1,8 @@
 "use client";
 
+import { useHome4BText } from "@/components/i18n/Phase4BHomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Link from "next/link";
 import {
   useMemo,
@@ -7,6 +10,8 @@ import {
 } from "react";
 
 export default function EngineeringLabPreview() {
+  const t = useHome4BText();
+  const {locale} = useLocale();
   const [systemSize, setSystemSize] =
     useState(5);
 
@@ -37,7 +42,7 @@ export default function EngineeringLabPreview() {
 
   return (
     <section
-      className="engineeringLabPreview"
+      className={`engineeringLabPreview ${locale === "bn" ? "home4BBangla" : ""}`}
       id="engineering-lab-preview"
     >
       <div className="engineeringLabGlow" />
@@ -50,29 +55,26 @@ export default function EngineeringLabPreview() {
         <div className="engineeringLabHeader">
           <div>
             <div className="engineeringLabEyebrow">
-              Engineering Lab
+              {t("Engineering Lab")}
             </div>
 
             <h2>
-              Explore the numbers
+              {t("Explore the numbers")}
               <br />
 
               <span>
-                behind solar.
+                {t("behind solar.")}
               </span>
             </h2>
           </div>
 
           <div className="engineeringLabHeaderCopy">
             <p>
-              Try a quick solar generation
-              preview, then continue to the
-              full engineering tools for
-              detailed planning.
+              {t("Try a quick solar generation preview, then continue to the full engineering tools for detailed planning.")}
             </p>
 
             <Link href="/engineering-lab">
-              Open Engineering Lab
+              {t("Open Engineering Lab")}
 
               <span aria-hidden="true">
                 →
@@ -94,11 +96,11 @@ export default function EngineeringLabPreview() {
             <div className="engineeringLabControlTop">
               <div>
                 <small>
-                  SOLAR SYSTEM SIZE
+                  {t("SOLAR SYSTEM SIZE")}
                 </small>
 
                 <strong>
-                  {systemSize}
+                  {locale === "bn" ? systemSize.toLocaleString("bn-BD") : systemSize}
 
                   <span>
                     {" "}kW
@@ -120,7 +122,7 @@ export default function EngineeringLabPreview() {
               max="50"
               step="1"
               value={systemSize}
-              aria-label="Solar system size"
+              aria-label={t("Solar system size")}
               onChange={(event) =>
                 setSystemSize(
                   Number(
@@ -145,11 +147,11 @@ export default function EngineeringLabPreview() {
           <div className="engineeringLabResults">
             <div>
               <small>
-                EST. DAILY GENERATION
+                {t("EST. DAILY GENERATION")}
               </small>
 
               <strong>
-                {estimate.daily}
+                  {locale === "bn" ? estimate.daily.toLocaleString("bn-BD") : estimate.daily}
 
                 <span>
                   {" "}kWh
@@ -159,11 +161,11 @@ export default function EngineeringLabPreview() {
 
             <div>
               <small>
-                EST. MONTHLY GENERATION
+                {t("EST. MONTHLY GENERATION")}
               </small>
 
               <strong>
-                {estimate.monthly}
+                  {locale === "bn" ? estimate.monthly.toLocaleString("bn-BD") : estimate.monthly}
 
                 <span>
                   {" "}kWh
@@ -184,13 +186,13 @@ export default function EngineeringLabPreview() {
             <b>×</b>
 
             <span>
-              4.5 Sun Hours
+              {t("4.5 Sun Hours")}
             </span>
 
             <b>×</b>
 
             <span>
-              82% Efficiency
+              {t("82% Efficiency")}
             </span>
 
             <b>→</b>
@@ -206,15 +208,11 @@ export default function EngineeringLabPreview() {
 
           <div className="engineeringLabFooter">
             <p>
-              Simplified planning estimate
-              only. Actual generation varies
-              with location, shading,
-              orientation, weather,
-              equipment and system design.
+              {t("Simplified planning estimate only. Actual generation varies with location, shading, orientation, weather, equipment and system design.")}
             </p>
 
             <Link href="/tools-and-technology">
-              Explore Engineering Tools
+              {t("Explore Engineering Tools")}
 
               <span aria-hidden="true">
                 →

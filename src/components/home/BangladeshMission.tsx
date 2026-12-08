@@ -1,3 +1,8 @@
+"use client";
+
+import { useHome4BText } from "@/components/i18n/Phase4BHomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -91,9 +96,11 @@ const PROJECT_SPOTS: ProjectSpot[] = [
 ];
 
 export default function BangladeshMission() {
+  const t = useHome4BText();
+  const {locale} = useLocale();
   return (
     <section
-      className="bangladeshMission"
+      className={`bangladeshMission ${locale === "bn" ? "home4BBangla" : ""}`}
       id="powering-bangladesh"
     >
       {/* ================================================
@@ -111,34 +118,32 @@ export default function BangladeshMission() {
 
         <div className="bangladeshMissionContent">
           <div className="bangladeshMissionEyebrow">
-            The Bigger Picture
+            {t("The Bigger Picture")}
           </div>
 
           <h2 className="bangladeshMissionTitle">
             <span className="bangladeshMissionTitleWhite">
-              POWERING
+              {t("POWERING")}
             </span>
 
             <span className="bangladeshMissionTitleGreen">
-              BANGLADESH
+              {t("BANGLADESH")}
             </span>
 
             <span className="bangladeshMissionTitleWhite">
-              FORWARD.
+              {t("FORWARD.")}
             </span>
           </h2>
 
           <p className="bangladeshMissionDescription">
-            Our clean-energy footprint reaches all
-            over Bangladesh. The highlighted spots
-            are our project regions.
+            {t("Our clean-energy footprint reaches all over Bangladesh. The highlighted spots are our project regions.")}
           </p>
 
           <Link
             href="/projects"
             className="bangladeshMissionAction"
           >
-            Explore Project Regions
+            {t("Explore Project Regions")}
 
             <span aria-hidden="true">
               →
@@ -170,7 +175,7 @@ export default function BangladeshMission() {
 
             <Image
               src="/assets/maps/bangladesh.svg"
-              alt="Bangladesh map with highlighted Desh Solar project regions"
+              alt={t("Bangladesh map with highlighted Desh Solar project regions")}
               fill
               unoptimized
               className="bangladeshMissionMapImage"
@@ -211,11 +216,11 @@ export default function BangladeshMission() {
             <span className="bangladeshMissionRegionLine" />
 
             <span className="bangladeshMissionRegionLabel">
-              Project Regions
+              {t("Project Regions")}
             </span>
 
             <span className="bangladeshMissionRegionText">
-              Highlighted across Bangladesh
+              {t("Highlighted across Bangladesh")}
             </span>
           </div>
         </div>

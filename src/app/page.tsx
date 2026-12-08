@@ -25,6 +25,7 @@ import "@/styles/home-customer-journey.css";
 import "@/styles/home-bangladesh-mission.css";
 import "@/styles/home-final-cta.css";
 import "@/styles/home-brand-marquee.css";
+import "@/styles/home-phase4b-bangla.css";
 
 export default function Home() {
   return (
