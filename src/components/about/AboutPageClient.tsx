@@ -108,16 +108,6 @@ function localDigits(text: string, isBangla: boolean) {
   return isBangla ? text.replace(/\d/g, (d) => bengaliNumerals[Number(d)]) : text;
 }
 
-function AboutBrandMark({ small = false }: { small?: boolean }) {
-  return (
-    <div className={`aboutBanglaBrand${small ? " aboutBanglaBrandSmall" : ""}`} aria-label="দেশ সোলার">
-      <span className="aboutBanglaBrandIcon" aria-hidden="true">☀</span>
-      <span className="aboutBanglaBrandBlue">দেশ</span>{" "}
-      <span className="aboutBanglaBrandGreen">সোলার</span>
-    </div>
-  );
-}
-
 export default function AboutPageClient() {
   const [activeCapability, setActiveCapability] =
     useState<CapabilityKey>("products");
@@ -139,15 +129,13 @@ export default function AboutPageClient() {
           </div>
 
           <div className="aboutHeroMark">
-            {isBangla ? <AboutBrandMark /> : (
-              <Image
-                alt="Desh Solar"
-                src="/assets/desh-solar-logo.png"
-                width={520}
-                height={180}
-                priority
-              />
-            )}
+            <Image
+              alt={isBangla ? "দেশ সোলার" : "Desh Solar"}
+              src="/assets/desh-solar-logo.png"
+              width={520}
+              height={180}
+              priority
+            />
             <small>{t("PRODUCTS → ENGINEERING → SYSTEMS → SUPPORT")}</small>
           </div>
         </section>
@@ -362,14 +350,12 @@ export default function AboutPageClient() {
 
           <div className="ecosystem">
             <div className="ecoCore">
-              {isBangla ? <AboutBrandMark small /> : (
-                <Image
-                  alt="Desh Solar"
-                  src="/assets/desh-solar-logo.png"
-                  width={360}
-                  height={120}
-                />
-              )}
+              <Image
+                alt={isBangla ? "দেশ সোলার" : "Desh Solar"}
+                src="/assets/desh-solar-logo.png"
+                width={360}
+                height={120}
+              />
               <b>{t("DESH SOLAR")}</b>
               <small>{t("Complete solar-energy journey")}</small>
             </div>
