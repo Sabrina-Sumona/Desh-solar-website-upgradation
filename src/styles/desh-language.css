@@ -21,3 +21,62 @@
 .deshBengaliBrandName { display: inline-flex; align-items: baseline; gap: .28em; }
 .deshBengaliBrandName .deshBengaliBrandWordDesh { color: #335f9e; }
 .deshBengaliBrandName .deshBengaliBrandWordSolar { color: #2f9a4a; }
+
+/* DESH SOLAR PHASE4A BANGLA TYPOGRAPHY FIX V2 */
+/* Bengali glyphs require considerably more vertical space than Latin display text.
+   These rules apply only when the selected locale sets <html lang="bn">. */
+html[lang="bn"] .homeGatewayTitle,
+html[lang="bn"] .technologyStackHeader h2,
+html[lang="bn"] .whyDeshSolarHeader h2,
+html[lang="bn"] .customerJourneyHeader h2,
+html[lang="bn"] .finalHomeCTA h2 {
+  font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.32 !important;
+  letter-spacing: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+  max-width: 100%;
+  height: auto;
+}
+
+html[lang="bn"] .homeGatewayTitle {
+  font-size: clamp(2.5rem, 5.1vw, 5.5rem) !important;
+}
+html[lang="bn"] .technologyStackHeader h2,
+html[lang="bn"] .whyDeshSolarHeader h2,
+html[lang="bn"] .customerJourneyHeader h2 {
+  font-size: clamp(2.25rem, 4.25vw, 4.9rem) !important;
+}
+html[lang="bn"] .finalHomeCTA h2 {
+  font-size: clamp(2.5rem, 5.5vw, 5.6rem) !important;
+  row-gap: 0.1em;
+}
+
+/* Allow translated headings and descriptions to grow naturally. */
+html[lang="bn"] .homeGatewayContent,
+html[lang="bn"] .technologyStackHeader > div,
+html[lang="bn"] .whyDeshSolarHeader > div,
+html[lang="bn"] .customerJourneyHeader > div,
+html[lang="bn"] .finalHomeCTAInner {
+  min-width: 0;
+  height: auto;
+}
+
+html[lang="bn"] .technologyStackHeader h2 span,
+html[lang="bn"] .whyDeshSolarHeader h2 span,
+html[lang="bn"] .customerJourneyHeader h2 span,
+html[lang="bn"] .finalHomeCTA h2 span,
+html[lang="bn"] .homeGatewayTitle span {
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+@media (max-width: 768px) {
+  html[lang="bn"] .homeGatewayTitle { font-size: clamp(2.2rem, 7.8vw, 3.8rem) !important; }
+  html[lang="bn"] .technologyStackHeader h2,
+  html[lang="bn"] .whyDeshSolarHeader h2,
+  html[lang="bn"] .customerJourneyHeader h2 { font-size: clamp(2rem, 6.6vw, 3.3rem) !important; }
+  html[lang="bn"] .finalHomeCTA h2 { font-size: clamp(2.1rem, 7.2vw, 3.6rem) !important; }
+}
