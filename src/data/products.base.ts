@@ -1339,7 +1339,7 @@ export const products: Product[] = [
     "brand": "combo-package",
     "brandLabel": "Combo Package",
     "power": "12 kW / 24kWh / 17.2kW PV",
-    "priceText": "Est. Tk 1,050,000–1,500,000",
+    "priceText": "Tk 1,050,000–1,500,000",
     "price": null,
     "oldPriceText": null,
     "oldPrice": null,
