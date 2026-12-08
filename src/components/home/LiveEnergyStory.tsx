@@ -334,6 +334,27 @@ function getDayPhase(hour: number) {
   return "night";
 }
 
+// UI-only localization: simulation continues to use numeric time and energy values.
+function localizeDigits(value: string | number): string {
+  return String(value).replace(/[0-9]/g, (digit) =>
+    "০১২৩৪৫৬৭৮৯"[Number(digit)]
+  );
+}
+
+function formatDisplayTime(value: number, locale: string): string {
+  if (locale !== "bn") return formatTime(value);
+  const totalMinutes = ((Math.round(value * 60) % 1440) + 1440) % 1440;
+  const hour24 = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const hour12 = hour24 % 12 || 12;
+  const period = hour24 < 5 ? "রাত"
+    : hour24 < 12 ? "সকাল"
+    : hour24 < 16 ? "দুপুর"
+    : hour24 < 18 ? "বিকেল"
+    : hour24 < 20 ? "সন্ধ্যা" : "রাত";
+  return `${period} ${localizeDigits(hour12)}:${localizeDigits(String(minutes).padStart(2, "0"))}`;
+}
+
 export default function LiveEnergyStory() {
   const t = usePhase4CText();
   const { locale } = useLocale();
@@ -934,7 +955,7 @@ export default function LiveEnergyStory() {
                   y="90"
                   textAnchor="middle"
                 >
-                  {simulation.batterySoc}%
+                  {locale === "bn" ? localizeDigits(simulation.batterySoc) : simulation.batterySoc}%
                 </text>
               </g>
 
@@ -1086,7 +1107,7 @@ export default function LiveEnergyStory() {
                   <small>{t("SIMULATED TIME")}</small>
 
                   <strong>
-                    {locale === "bn" ? formatTime(hour).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : formatTime(hour)}
+                    {formatDisplayTime(hour, locale)}
                   </strong>
                 </div>
 
@@ -1115,11 +1136,11 @@ export default function LiveEnergyStory() {
               />
 
               <div className="liveEnergyTicks">
-                <span>5:00 AM</span>
-                <span>9:00 AM</span>
-                <span>1:00 PM</span>
-                <span>6:00 PM</span>
-                <span>12:00 AM</span>
+                <span>{locale === "bn" ? "সকাল ৫:০০" : "5:00 AM"}</span>
+                <span>{locale === "bn" ? "সকাল ৯:০০" : "9:00 AM"}</span>
+                <span>{locale === "bn" ? "দুপুর ১:০০" : "1:00 PM"}</span>
+                <span>{locale === "bn" ? "সন্ধ্যা ৬:০০" : "6:00 PM"}</span>
+                <span>{locale === "bn" ? "রাত ১২:০০" : "12:00 AM"}</span>
               </div>
 
               <div className="liveEnergyDisclaimer">
@@ -1143,7 +1164,7 @@ export default function LiveEnergyStory() {
                 </span>
 
                 <strong>
-                  {locale === "bn" ? formatTime(hour).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : formatTime(hour)}
+                  {formatDisplayTime(hour, locale)}
                 </strong>
               </div>
             </div>
