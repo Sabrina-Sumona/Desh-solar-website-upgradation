@@ -3315,8 +3315,10 @@ export const externalProducts = [
     ],
     "search": "lithium battery 51 2v100ah lithium other battery lithium battery see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-01.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-01.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -4527,8 +4529,10 @@ export const externalProducts = [
     ],
     "search": "2 in 1 mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-02.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-02.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -4565,8 +4569,10 @@ export const externalProducts = [
     ],
     "search": "2 in 1 t type mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-03.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-03.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -4603,8 +4609,10 @@ export const externalProducts = [
     ],
     "search": "3 in 1 mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-04.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-04.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -4641,8 +4649,10 @@ export const externalProducts = [
     ],
     "search": "3 in 1 t type mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-05.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-05.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -4679,8 +4689,10 @@ export const externalProducts = [
     ],
     "search": "4 in 1 mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-06.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-06.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -4717,8 +4729,10 @@ export const externalProducts = [
     ],
     "search": "4 in 1 t type mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-07.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-07.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -4755,8 +4769,10 @@ export const externalProducts = [
     ],
     "search": "6 mm ultraviolet uv protection solar dc cable per meter other components and protection dc cable see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-08.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-08.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC Cable",
@@ -4793,8 +4809,10 @@ export const externalProducts = [
     ],
     "search": "8mm magnetic nut screw bit driver socket for drill machine heavy duty tool other components and protection solar tools see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-09.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-09.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Solar Tools",
@@ -4831,8 +4849,10 @@ export const externalProducts = [
     ],
     "search": "dc circuit breaker 63ah other components and protection dc circuit breaker 63ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-10.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-10.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC Circuit Breaker",
@@ -4869,8 +4889,10 @@ export const externalProducts = [
     ],
     "search": "dc surge protection device other components and protection dc spd see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-11.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-11.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC SPD",
@@ -4907,8 +4929,10 @@ export const externalProducts = [
     ],
     "search": "dual power automatic transfer switch 2p 63a single phase other components and protection ats 63a",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-12.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-12.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "ATS",
@@ -4945,8 +4969,10 @@ export const externalProducts = [
     ],
     "search": "electric cable casing tray 2 x 1 pvc other components and protection cable management see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-13.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-13.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Cable Management",
@@ -4983,8 +5009,10 @@ export const externalProducts = [
     ],
     "search": "heavy duty 16 rm 16mm pure copper dc flexible battery cable red black pair other components and protection dc cable see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-14.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-14.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC Cable",
@@ -5021,8 +5049,10 @@ export const externalProducts = [
     ],
     "search": "heavy duty 25 rm 25mm pure copper dc flexible battery cable red black pair other components and protection dc cable see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-15.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-15.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC Cable",
@@ -5059,8 +5089,10 @@ export const externalProducts = [
     ],
     "search": "heavy duty 35 rm 35mm pure copper dc flexible battery cable red black pair other components and protection dc cable see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-16.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-16.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "DC Cable",
@@ -5097,8 +5129,10 @@ export const externalProducts = [
     ],
     "search": "heavy duty corrosion resistant pure copper lightning arrester other components and protection lightning protection see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-17.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-17.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Lightning Protection",
@@ -5135,8 +5169,10 @@ export const externalProducts = [
     ],
     "search": "single mc4 connector other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-18.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-18.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -5336,8 +5372,10 @@ export const externalProducts = [
     ],
     "search": "solar panel mounting kit with self drilling roofing screws aluminum other components and protection mounting structure see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-19.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-19.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Mounting Structure",
@@ -5374,8 +5412,10 @@ export const externalProducts = [
     ],
     "search": "solar roof mounting l foot clamp other components and protection mounting structure see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-20.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-20.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Mounting Structure",
@@ -5412,8 +5452,10 @@ export const externalProducts = [
     ],
     "search": "solar street light 30 watt with battery other components and protection solar lighting see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-21.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-21.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Solar Lighting",
@@ -5450,8 +5492,10 @@ export const externalProducts = [
     ],
     "search": "wifi voltage protection current protection other components and protection va voltage protector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-22.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-22.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "VA / Voltage Protector",
@@ -5488,8 +5532,10 @@ export const externalProducts = [
     ],
     "search": "xt60i to mc4 12awg heavy duty power cable other components and protection connector see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-23.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-23.webp"
+    ],
     "role": "Balance of System",
     "bestFor": [
       "Connector",
@@ -18596,8 +18642,10 @@ export const externalProducts = [
     ],
     "search": "100 watt 12 volt monocrystalline solar panel other solar panel solar panel see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-24.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-24.webp"
+    ],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
@@ -18634,8 +18682,10 @@ export const externalProducts = [
     ],
     "search": "mono solar panel 150w 12v high efficiency other solar panel solar panel 150w 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-generic-25.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-generic-25.webp"
+    ],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
