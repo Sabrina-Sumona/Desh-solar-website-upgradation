@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
 
 export default function FinalHomeCTA() {
+  const t = usePhase4HomeText();
   return (
     <section
       className="finalHomeCTA"
@@ -10,26 +14,15 @@ export default function FinalHomeCTA() {
       <div className="finalHomeCTAGlow finalHomeCTAGlowTwo" />
 
       <div className="finalHomeCTAInner">
-        <div className="finalHomeCTAEyebrow">
-          Ready To Start?
-        </div>
+        <div className="finalHomeCTAEyebrow">{t("Ready To Start?")}</div>
 
         <h2>
-          <span>
-            PLAN YOUR
-          </span>
+          <span>{t("PLAN YOUR")}</span>
 
-          <span className="finalHomeCTAGreen">
-            SOLAR SYSTEM.
-          </span>
+          <span className="finalHomeCTAGreen">{t("SOLAR SYSTEM.")}</span>
         </h2>
 
-        <p>
-          Start with a few simple choices,
-          explore your requirements and
-          continue toward a complete solar
-          energy solution.
-        </p>
+        <p>{t("Start with a few simple choices, explore your requirements and continue toward a complete solar energy solution.")}</p>
 
         <div className="finalHomeCTAActions">
           {/*
@@ -39,10 +32,7 @@ export default function FinalHomeCTA() {
           <Link
             href="/build-your-system"
             className="finalHomeCTAPrimary"
-          >
-            Build Your System
-
-            <span aria-hidden="true">
+          >{t("Build Your System")}<span aria-hidden="true">
               →
             </span>
           </Link>
@@ -51,10 +41,7 @@ export default function FinalHomeCTA() {
           <Link
             href="/contact"
             className="finalHomeCTASecondary"
-          >
-            Talk to Desh Solar
-
-            <span aria-hidden="true">
+          >{t("Talk to Desh Solar")}<span aria-hidden="true">
               ↗
             </span>
           </Link>
@@ -62,15 +49,11 @@ export default function FinalHomeCTA() {
       </div>
 
       <div className="finalHomeCTABottomLine">
-        <span>
-          DESH SOLAR
-        </span>
+        <span>{t("DESH SOLAR")}</span>
 
         <i aria-hidden="true" />
 
-        <span>
-          Complete Solar Energy Solutions
-        </span>
+        <span>{t("Complete Solar Energy Solutions")}</span>
       </div>
     </section>
   );

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
 
 type Reason = {
   icon: string;
@@ -38,6 +41,7 @@ const REASONS: Reason[] = [
 ];
 
 export default function WhyDeshSolar() {
+  const t = usePhase4HomeText();
   return (
     <section
       className="whyDeshSolar"
@@ -53,34 +57,21 @@ export default function WhyDeshSolar() {
 
         <div className="whyDeshSolarHeader">
           <div>
-            <div className="whyDeshSolarEyebrow">
-              Why Desh Solar
-            </div>
+            <div className="whyDeshSolarEyebrow">{t("Why Desh Solar")}</div>
 
-            <h2>
-              More than choosing
-              <br />
+            <h2>{t("More than choosing")}<br />
 
-              <span>
-                solar equipment.
-              </span>
+              <span>{t("solar equipment.")}</span>
             </h2>
           </div>
 
           <div className="whyDeshSolarHeaderCopy">
-            <p>
-              A solar system works best when
-              products, energy requirements and
-              system planning are considered
-              together.
-            </p>
+            <p>{t("A solar system works best when products, energy requirements and system planning are considered together.")}</p>
 
             <div className="whyDeshSolarTrustLine">
               <span aria-hidden="true" />
 
-              <strong>
-                For us, reliable service comes before business.
-              </strong>
+              <strong>{t("For us, reliable service comes before business.")}</strong>
             </div>
           </div>
         </div>
@@ -93,7 +84,7 @@ export default function WhyDeshSolar() {
           {REASONS.map((reason) => (
             <article
               className="whyDeshSolarCard"
-              key={reason.title}
+              key={t(reason.title)}
             >
               <span
                 className="whyDeshSolarIcon"
@@ -103,11 +94,11 @@ export default function WhyDeshSolar() {
               </span>
 
               <h3>
-                {reason.title}
+                {t(reason.title)}
               </h3>
 
               <p>
-                {reason.description}
+                {t(reason.description)}
               </p>
             </article>
           ))}
@@ -119,24 +110,16 @@ export default function WhyDeshSolar() {
 
         <div className="whyDeshSolarFooter">
           <div>
-            <small>
-              READY TO CONTINUE?
-            </small>
+            <small>{t("READY TO CONTINUE?")}</small>
 
-            <strong>
-              Explore Desh Solar or start
-              planning your system.
-            </strong>
+            <strong>{t("Explore Desh Solar or start planning your system.")}</strong>
           </div>
 
           <div className="whyDeshSolarActions">
             <Link
               href="/about"
               className="whyDeshSolarSecondary"
-            >
-              About Desh Solar
-
-              <span aria-hidden="true">
+            >{t("About Desh Solar")}<span aria-hidden="true">
                 ↗
               </span>
             </Link>
@@ -148,10 +131,7 @@ export default function WhyDeshSolar() {
             <Link
               href="/build-your-system"
               className="whyDeshSolarPrimary"
-            >
-              Build Your System
-
-              <span aria-hidden="true">
+            >{t("Build Your System")}<span aria-hidden="true">
                 →
               </span>
             </Link>

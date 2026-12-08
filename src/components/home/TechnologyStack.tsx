@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
 
 type TechnologyItem = {
   title: string;
@@ -64,6 +67,7 @@ const TECHNOLOGY_ITEMS: TechnologyItem[] = [
 ];
 
 export default function TechnologyStack() {
+  const t = usePhase4HomeText();
   return (
     <section
       className="technologyStack"
@@ -79,28 +83,16 @@ export default function TechnologyStack() {
 
         <div className="technologyStackHeader">
           <div>
-            <div className="technologyStackEyebrow">
-              System Technology
-            </div>
+            <div className="technologyStackEyebrow">{t("System Technology")}</div>
 
-            <h2>
-              The technology behind
-              <br />
+            <h2>{t("The technology behind")}<br />
 
-              <span>
-                your solar system.
-              </span>
+              <span>{t("your solar system.")}</span>
             </h2>
           </div>
 
           <div className="technologyStackHeaderCopy">
-            <p>
-              A complete solar energy
-              system works through several
-              technologies working
-              together from generation to
-              safe electricity delivery.
-            </p>
+            <p>{t("A complete solar energy system works through several technologies working together from generation to safe electricity delivery.")}</p>
           </div>
         </div>
 
@@ -113,7 +105,7 @@ export default function TechnologyStack() {
             (item, index) => (
               <div
                 className="technologyStackFlowItem"
-                key={item.title}
+                key={t(item.title)}
               >
                 <article className="technologyCard">
                   {/* IMAGE */}
@@ -145,15 +137,15 @@ export default function TechnologyStack() {
 
                   <div className="technologyCardBody">
                     <small>
-                      {item.role}
+                      {t(item.role)}
                     </small>
 
                     <h3>
-                      {item.title}
+                      {t(item.title)}
                     </h3>
 
                     <p>
-                      {item.description}
+                      {t(item.description)}
                     </p>
                   </div>
                 </article>
@@ -184,54 +176,40 @@ export default function TechnologyStack() {
             ================================================ */}
 
         <div className="technologySystemPath">
-          <small>
-            COMPLETE SYSTEM PATH
-          </small>
+          <small>{t("COMPLETE SYSTEM PATH")}</small>
 
           <div>
-            <span>
-              Sunlight
-            </span>
+            <span>{t("Sunlight")}</span>
 
             <b>
               →
             </b>
 
-            <span>
-              Generation
-            </span>
+            <span>{t("Generation")}</span>
 
             <b>
               →
             </b>
 
-            <span>
-              Conversion
-            </span>
+            <span>{t("Conversion")}</span>
 
             <b>
               ↕
             </b>
 
-            <span>
-              Storage
-            </span>
+            <span>{t("Storage")}</span>
 
             <b>
               →
             </b>
 
-            <span>
-              Distribution
-            </span>
+            <span>{t("Distribution")}</span>
 
             <b>
               →
             </b>
 
-            <span>
-              Loads
-            </span>
+            <span>{t("Loads")}</span>
           </div>
         </div>
 
@@ -241,32 +219,20 @@ export default function TechnologyStack() {
 
         <div className="technologyStackFooter">
           <div>
-            <small>
-              WANT TO GO DEEPER?
-            </small>
+            <small>{t("WANT TO GO DEEPER?")}</small>
 
             {/*
               PHASE 2 COPY — restore when Engineering Lab is re-enabled.
-            <strong>
-              Explore products or use
-              Desh Solar&apos;s
-              engineering tools.
-            </strong>
+            <strong>{t("Explore products or use Desh Solar&apos;s engineering tools.")}</strong>
             */}
-            <strong>
-              Explore Desh Solar&apos;s solar
-              technology and product catalogue.
-            </strong>
+            <strong>{t("Explore Desh Solar&apos;s solar technology and product catalogue.")}</strong>
           </div>
 
           <div className="technologyStackActions">
             <Link
               href="/products"
               className="technologyPrimaryAction"
-            >
-              Explore Products
-
-              <span aria-hidden="true">
+            >{t("Explore Products")}<span aria-hidden="true">
                 →
               </span>
             </Link>
@@ -278,10 +244,7 @@ export default function TechnologyStack() {
             <Link
               href="/engineering-lab"
               className="technologySecondaryAction"
-            >
-              Engineering Tools
-
-              <span aria-hidden="true">
+            >{t("Engineering Tools")}<span aria-hidden="true">
                 ↗
               </span>
             </Link>

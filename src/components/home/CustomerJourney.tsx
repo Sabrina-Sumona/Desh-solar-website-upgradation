@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
 
 type JourneyStep = {
   id: string;
@@ -46,6 +49,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
 ];
 
 export default function CustomerJourney() {
+  const t = usePhase4HomeText();
   return (
     <section
       className="customerJourney"
@@ -58,25 +62,15 @@ export default function CustomerJourney() {
 
         <div className="customerJourneyHeader">
           <div>
-            <div className="customerJourneyEyebrow">
-              Your Solar Journey
-            </div>
+            <div className="customerJourneyEyebrow">{t("Your Solar Journey")}</div>
 
-            <h2>
-              From first idea to
-              <br />
+            <h2>{t("From first idea to")}<br />
 
-              <span>
-                long-term support.
-              </span>
+              <span>{t("long-term support.")}</span>
             </h2>
           </div>
 
-          <p>
-            A clear path from understanding your
-            requirement to planning, implementation
-            and ongoing support.
-          </p>
+          <p>{t("A clear path from understanding your requirement to planning, implementation and ongoing support.")}</p>
         </div>
 
         {/* ================================================
@@ -96,11 +90,11 @@ export default function CustomerJourney() {
                   </span>
 
                   <h3>
-                    {step.title}
+                    {t(step.title)}
                   </h3>
 
                   <p>
-                    {step.description}
+                    {t(step.description)}
                   </p>
                 </article>
 
@@ -129,24 +123,16 @@ export default function CustomerJourney() {
 
         <div className="customerJourneyFooter">
           <div>
-            <small>
-              START WHERE YOU ARE
-            </small>
+            <small>{t("START WHERE YOU ARE")}</small>
 
-            <strong>
-              Explore first, or begin planning
-              your system now.
-            </strong>
+            <strong>{t("Explore first, or begin planning your system now.")}</strong>
           </div>
 
           <div className="customerJourneyActions">
             <Link
               href="/products"
               className="customerJourneySecondary"
-            >
-              Explore Products
-
-              <span aria-hidden="true">
+            >{t("Explore Products")}<span aria-hidden="true">
                 ↗
               </span>
             </Link>
@@ -158,10 +144,7 @@ export default function CustomerJourney() {
             <Link
               href="/build-your-system"
               className="customerJourneyPrimary"
-            >
-              Build Your System
-
-              <span aria-hidden="true">
+            >{t("Build Your System")}<span aria-hidden="true">
                 →
               </span>
             </Link>

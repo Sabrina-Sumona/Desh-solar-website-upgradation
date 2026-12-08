@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
 
 export default function HomeGateway() {
+  const t = usePhase4HomeText();
   return (
     <section
       className="homeGateway"
@@ -45,11 +49,7 @@ export default function HomeGateway() {
               TOP LABEL
               ------------------------------------------------- */}
 
-          <div className="homeGatewayEyebrow">
-            DESH SOLAR
-            <span aria-hidden="true">•</span>
-            COMPLETE SOLAR ENERGY SOLUTIONS
-          </div>
+          <div className="homeGatewayEyebrow">{t("DESH SOLAR")}<span aria-hidden="true">•</span>{t("COMPLETE SOLAR ENERGY SOLUTIONS")}</div>
 
           {/* -------------------------------------------------
               MAIN TITLE
@@ -59,9 +59,7 @@ export default function HomeGateway() {
             id="home-gateway-title"
             className="homeGatewayTitle"
           >
-            <span className="homeGatewayTitleWhite">
-              Energy designed
-            </span>
+            <span className="homeGatewayTitleWhite">{t("Energy designed")}</span>
 
             <br />
 
@@ -69,26 +67,18 @@ export default function HomeGateway() {
               around{" "}
             </span>
 
-            <span className="homeGatewayTitleGreen">
-              the way
-            </span>
+            <span className="homeGatewayTitleGreen">{t("the way")}</span>
 
             <br />
 
-            <span className="homeGatewayTitleGreen">
-              you live and work.
-            </span>
+            <span className="homeGatewayTitleGreen">{t("you live and work.")}</span>
           </h1>
 
           {/* -------------------------------------------------
               DESCRIPTION
               ------------------------------------------------- */}
 
-          <p className="homeGatewayDescription">
-            Explore solar products, understand the technology,
-            plan a system and move from energy requirement to
-            complete solar solution.
-          </p>
+          <p className="homeGatewayDescription">{t("Explore solar products, understand the technology, plan a system and move from energy requirement to complete solar solution.")}</p>
 
           {/* -------------------------------------------------
               PRIMARY ACTIONS
@@ -106,7 +96,7 @@ export default function HomeGateway() {
               href="/build-your-system"
               className="homeGatewayButton homeGatewayButtonPrimary"
             >
-              <span>Build Your System</span>
+              <span>{t("Build Your System")}</span>
 
               <span
                 className="homeGatewayButtonArrow"
@@ -121,7 +111,7 @@ export default function HomeGateway() {
               href="/products"
               className="homeGatewayButton"
             >
-              <span>Explore Products</span>
+              <span>{t("Explore Products")}</span>
 
               <span
                 className="homeGatewayButtonArrow"
@@ -135,7 +125,7 @@ export default function HomeGateway() {
               href="/projects"
               className="homeGatewayButton"
             >
-              <span>View Projects</span>
+              <span>{t("View Projects")}</span>
 
               <span
                 className="homeGatewayButtonArrow"
@@ -160,19 +150,9 @@ export default function HomeGateway() {
               href="/products"
               className="homeGatewayCapability"
             >
-              <div className="homeGatewayCapabilityLabel">
-                PRODUCTS
-              </div>
+              <div className="homeGatewayCapabilityLabel">{t("PRODUCTS")}</div>
 
-              <div className="homeGatewayCapabilityValue">
-                Panels
-                <span aria-hidden="true"> • </span>
-                Inverters
-                <span aria-hidden="true"> • </span>
-                Batteries
-                <span aria-hidden="true"> • </span>
-                Systems
-              </div>
+              <div className="homeGatewayCapabilityValue">{t("Panels")}<span aria-hidden="true"> • </span>{t("Inverters")}<span aria-hidden="true"> • </span>{t("Batteries")}<span aria-hidden="true"> • </span>{t("Systems")}</div>
             </Link>
 
             {/* ENGINEERING */}
@@ -185,19 +165,11 @@ export default function HomeGateway() {
               href="/engineering-lab"
               className="homeGatewayCapability"
             >
-              <div className="homeGatewayCapabilityLabel">
-                ENGINEERING
-              </div>
+              <div className="homeGatewayCapabilityLabel">{t("ENGINEERING")}</div>
 
-              <div className="homeGatewayCapabilityValue">
-                Load
-                <span aria-hidden="true"> • </span>
-                Backup
-                <span aria-hidden="true"> • </span>
+              <div className="homeGatewayCapabilityValue">{t("Load")}<span aria-hidden="true"> • </span>{t("Backup")}<span aria-hidden="true"> • </span>
                 PV
-                <span aria-hidden="true"> • </span>
-                Compatibility
-              </div>
+                <span aria-hidden="true"> • </span>{t("Compatibility")}</div>
             </Link>
             */}
 
@@ -207,19 +179,9 @@ export default function HomeGateway() {
               href="/customer-support"
               className="homeGatewayCapability"
             >
-              <div className="homeGatewayCapabilityLabel">
-                SUPPORT
-              </div>
+              <div className="homeGatewayCapabilityLabel">{t("SUPPORT")}</div>
 
-              <div className="homeGatewayCapabilityValue">
-                Products
-                <span aria-hidden="true"> • </span>
-                Systems
-                <span aria-hidden="true"> • </span>
-                Warranty
-                <span aria-hidden="true"> • </span>
-                Installation
-              </div>
+              <div className="homeGatewayCapabilityValue">{t("Products")}<span aria-hidden="true"> • </span>{t("Systems")}<span aria-hidden="true"> • </span>{t("Warranty")}<span aria-hidden="true"> • </span>{t("Installation")}</div>
             </Link>
           </div>
         </div>
@@ -234,9 +196,7 @@ export default function HomeGateway() {
             aria-hidden="true"
           />
 
-          <span className="homeGatewayJourneyText">
-            EXPLORE THE ENERGY JOURNEY
-          </span>
+          <span className="homeGatewayJourneyText">{t("EXPLORE THE ENERGY JOURNEY")}</span>
 
           <span
             className="homeGatewayJourneyArrow"
