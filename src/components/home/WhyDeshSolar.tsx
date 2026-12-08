@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type Reason = {
   icon: string;
@@ -42,6 +43,8 @@ const REASONS: Reason[] = [
 
 export default function WhyDeshSolar() {
   const t = usePhase4HomeText();
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   return (
     <section
       className="whyDeshSolar"
@@ -59,10 +62,24 @@ export default function WhyDeshSolar() {
           <div>
             <div className="whyDeshSolarEyebrow">{t("Why Desh Solar")}</div>
 
-            <h2>{t("More than choosing")}<br />
+            {isBn ? (
+              <h2 style={{ fontSize: "clamp(2.9rem, 6.7vw, 5.9rem)", lineHeight: 0.94, letterSpacing: "-0.03em" }}>
+                শুধু বেছে নেওয়ার
 
-              <span>{t("solar equipment.")}</span>
-            </h2>
+                <br />
+
+                চেয়েও বেশি
+
+                <br />
+
+                <span>সোলার সমাধান।</span>
+              </h2>
+            ) : (
+              <h2>{t("More than choosing")}<br />
+
+                <span>{t("solar equipment.")}</span>
+              </h2>
+            )}
           </div>
 
           <div className="whyDeshSolarHeaderCopy">

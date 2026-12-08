@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function FinalHomeCTA() {
   const t = usePhase4HomeText();
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   return (
     <section
       className="finalHomeCTA"
@@ -16,11 +19,19 @@ export default function FinalHomeCTA() {
       <div className="finalHomeCTAInner">
         <div className="finalHomeCTAEyebrow">{t("Ready To Start?")}</div>
 
-        <h2>
-          <span>{t("PLAN YOUR")}</span>
+        {isBn ? (
+          <h2 style={{ fontSize: "clamp(3rem, 7.4vw, 6.4rem)", lineHeight: 0.92, letterSpacing: "-0.035em" }}>
+            <span>পরিকল্পনা করুন আপনার</span>
 
-          <span className="finalHomeCTAGreen">{t("SOLAR SYSTEM.")}</span>
-        </h2>
+            <span className="finalHomeCTAGreen">সোলার সিস্টেম।</span>
+          </h2>
+        ) : (
+          <h2>
+            <span>{t("PLAN YOUR")}</span>
+
+            <span className="finalHomeCTAGreen">{t("SOLAR SYSTEM.")}</span>
+          </h2>
+        )}
 
         <p>{t("Start with a few simple choices, explore your requirements and continue toward a complete solar energy solution.")}</p>
 

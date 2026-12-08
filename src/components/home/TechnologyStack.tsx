@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type TechnologyItem = {
   title: string;
@@ -68,6 +69,8 @@ const TECHNOLOGY_ITEMS: TechnologyItem[] = [
 
 export default function TechnologyStack() {
   const t = usePhase4HomeText();
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   return (
     <section
       className="technologyStack"
@@ -85,10 +88,20 @@ export default function TechnologyStack() {
           <div>
             <div className="technologyStackEyebrow">{t("System Technology")}</div>
 
-            <h2>{t("The technology behind")}<br />
+            {isBn ? (
+              <h2 style={{ fontSize: "clamp(2.8rem, 6.3vw, 5.6rem)", lineHeight: 0.96, letterSpacing: "-0.03em" }}>
+                প্রযুক্তি যা চালায়
 
-              <span>{t("your solar system.")}</span>
-            </h2>
+                <br />
+
+                <span>আপনার সোলার সিস্টেম।</span>
+              </h2>
+            ) : (
+              <h2>{t("The technology behind")}<br />
+
+                <span>{t("your solar system.")}</span>
+              </h2>
+            )}
           </div>
 
           <div className="technologyStackHeaderCopy">

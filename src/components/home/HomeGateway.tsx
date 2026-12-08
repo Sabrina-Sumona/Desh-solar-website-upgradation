@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function HomeGateway() {
   const t = usePhase4HomeText();
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   return (
     <section
       className="homeGateway"
@@ -55,24 +58,44 @@ export default function HomeGateway() {
               MAIN TITLE
               ------------------------------------------------- */}
 
-          <h1
-            id="home-gateway-title"
-            className="homeGatewayTitle"
-          >
-            <span className="homeGatewayTitleWhite">{t("Energy designed")}</span>
+          {isBn ? (
+            <h1
+              id="home-gateway-title"
+              className="homeGatewayTitle"
+              style={{ fontSize: "clamp(3.4rem, 8vw, 6.8rem)", lineHeight: 0.9, letterSpacing: "-0.035em" }}
+            >
+              <span className="homeGatewayTitleWhite">বিদ্যুৎ সমাধান</span>
 
-            <br />
+              <br />
 
-            <span className="homeGatewayTitleWhite">
-              around{" "}
-            </span>
+              <span className="homeGatewayTitleGreen">আপনার</span>
 
-            <span className="homeGatewayTitleGreen">{t("the way")}</span>
+              <br />
 
-            <br />
+              <span className="homeGatewayTitleGreen">জীবন ও কাজের</span>
 
-            <span className="homeGatewayTitleGreen">{t("you live and work.")}</span>
-          </h1>
+              <br />
+
+              <span className="homeGatewayTitleGreen">উপযোগী।</span>
+            </h1>
+          ) : (
+            <h1
+              id="home-gateway-title"
+              className="homeGatewayTitle"
+            >
+              <span className="homeGatewayTitleWhite">{t("Energy designed")}</span>
+
+              <br />
+
+              <span className="homeGatewayTitleWhite">around</span>
+
+              <span className="homeGatewayTitleGreen"> {t("the way")}</span>
+
+              <br />
+
+              <span className="homeGatewayTitleGreen">{t("you live and work.")}</span>
+            </h1>
+          )}
 
           {/* -------------------------------------------------
               DESCRIPTION

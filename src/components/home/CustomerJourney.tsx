@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePhase4HomeText } from "@/components/i18n/Phase4HomeText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type JourneyStep = {
   id: string;
@@ -50,6 +51,8 @@ const JOURNEY_STEPS: JourneyStep[] = [
 
 export default function CustomerJourney() {
   const t = usePhase4HomeText();
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   return (
     <section
       className="customerJourney"
@@ -64,10 +67,20 @@ export default function CustomerJourney() {
           <div>
             <div className="customerJourneyEyebrow">{t("Your Solar Journey")}</div>
 
-            <h2>{t("From first idea to")}<br />
+            {isBn ? (
+              <h2 style={{ fontSize: "clamp(2.9rem, 6.8vw, 5.8rem)", lineHeight: 0.95, letterSpacing: "-0.03em" }}>
+                প্রথম ভাবনা থেকে
 
-              <span>{t("long-term support.")}</span>
-            </h2>
+                <br />
+
+                <span>দীর্ঘমেয়াদি সহায়তা।</span>
+              </h2>
+            ) : (
+              <h2>{t("From first idea to")}<br />
+
+                <span>{t("long-term support.")}</span>
+              </h2>
+            )}
           </div>
 
           <p>{t("A clear path from understanding your requirement to planning, implementation and ongoing support.")}</p>
