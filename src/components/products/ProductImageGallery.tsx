@@ -147,7 +147,9 @@ function ProductImageGalleryContent({
           <span>
             {hasMultipleImages
               ? `${images.length} approved product images`
-              : "Real product / system image"}
+              : product.image.startsWith('/assets/products/desh-solar-brand-concept-')
+                  ? 'AI-generated illustration; actual model appearance may differ'
+                  : "Real product / system image"}
           </span>
 
           <small>

@@ -495,6 +495,11 @@ export default async function ProductDetailsPage({
               </div>
 
               <h1>{product.name}</h1>
+              {product.image.startsWith('/assets/products/desh-solar-brand-concept-') && (
+                <p style={{color: '#986600', fontSize: '0.85rem', margin: '0.5rem 0'}}>
+                  AI-generated illustration for reference only. This is not a manufacturer photograph or an exact-model depiction.
+                </p>
+              )}
 
               <p className="pdWhy">
                 {categoryDescriptions[product.category]}

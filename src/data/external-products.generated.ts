@@ -799,8 +799,10 @@ export const externalProducts = [
     ],
     "search": "dye artisans 100ah 24v lithium battery dye artisans battery lithium battery 100ah 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-01.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-01.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -875,8 +877,10 @@ export const externalProducts = [
     ],
     "search": "dye artisans 48v 100ah lithium battery dye artisans battery lithium battery 48v 100ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-02.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-02.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -913,8 +917,10 @@ export const externalProducts = [
     ],
     "search": "eastern e max 6ett 230t tubular battery eastern battery tubular battery see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-03.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-03.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Tubular Battery",
@@ -951,8 +957,10 @@ export const externalProducts = [
     ],
     "search": "eastern tubular 200ah battery eastern battery tubular battery 200ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-04.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-04.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Tubular Battery",
@@ -2437,7 +2445,9 @@ export const externalProducts = [
     "search": "liwatt lithium 12 8v 200ah lithium battery liwatt battery lithium battery 12 8v 200ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/liwatt-200ah-manufacturer.jpg",
-    "importedGallery": ["/assets/products/liwatt-200ah-manufacturer.jpg"],
+    "importedGallery": [
+      "/assets/products/liwatt-200ah-manufacturer.jpg"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2475,7 +2485,9 @@ export const externalProducts = [
     "search": "liwatt lithium battery 12v 100ah lithium liwatt battery lithium battery 12v 100ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/liwatt-100ah-manufacturer.jpg",
-    "importedGallery": ["/assets/products/liwatt-100ah-manufacturer.jpg"],
+    "importedGallery": [
+      "/assets/products/liwatt-100ah-manufacturer.jpg"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -2513,7 +2525,9 @@ export const externalProducts = [
     "search": "liwatt lithium battery 12v 160ah lithium liwatt battery lithium battery 12v 160ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/liwatt-160ah-manufacturer.jpg",
-    "importedGallery": ["/assets/products/liwatt-160ah-manufacturer.jpg"],
+    "importedGallery": [
+      "/assets/products/liwatt-160ah-manufacturer.jpg"
+    ],
     "role": "Storage",
     "bestFor": [
       "Lithium Battery",
@@ -3355,8 +3369,10 @@ export const externalProducts = [
     ],
     "search": "rahimafrooz 200ah tall tubular battery rahimafrooz battery tubular battery 200ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-06.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-06.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Tubular Battery",
@@ -3393,8 +3409,10 @@ export const externalProducts = [
     ],
     "search": "rimso 150ah tubular battery rimso battery tubular battery 150ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-07.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-07.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Tubular Battery",
@@ -3431,8 +3449,10 @@ export const externalProducts = [
     ],
     "search": "rimso 200ah tubular battery rimso battery tubular battery 200ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-08.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-08.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "Tubular Battery",
@@ -14181,8 +14201,10 @@ export const externalProducts = [
     ],
     "search": "suntec newgen 2kva 1600w 12v off grid hybrid inverter suntec solar inverter off grid hybrid inverter 2kva 1600w 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-09.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-09.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -14221,8 +14243,10 @@ export const externalProducts = [
     ],
     "search": "suntec newgen 4kva 3200w 24v off grid hybrid inverter suntec solar inverter off grid hybrid inverter 4kva 3200w 24v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-10.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-10.webp"
+    ],
     "role": "Conversion + Control",
     "bestFor": [
       "Off-Grid Hybrid Inverter",
@@ -14464,8 +14488,10 @@ export const externalProducts = [
     ],
     "search": "eastern tubular 120ah battery eastern ips ups ups 120ah",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-05.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-05.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "UPS",
@@ -15266,7 +15292,9 @@ export const externalProducts = [
     "search": "huawei sun2000 50ktl m3 on grid inverter huawei sun2000 50ktl m3 ips ups solar ips see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png",
-    "importedGallery": ["/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png"],
+    "importedGallery": [
+      "/assets/products/huawei-sun2000-50ktl-m3-manufacturer.png"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Solar IPS",
@@ -17466,7 +17494,9 @@ export const externalProducts = [
     "search": "ae solar 550w ae md 144 series ae solar md 144 solar panel solar panel 550w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/ae-solar-md-144-550w-manufacturer.png",
-    "importedGallery": ["/assets/products/ae-solar-md-144-550w-manufacturer.png"],
+    "importedGallery": [
+      "/assets/products/ae-solar-md-144-550w-manufacturer.png"
+    ],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
@@ -17505,7 +17535,9 @@ export const externalProducts = [
     "search": "ae solar 580w ae me 120bs ae solar me 120bs solar panel solar panel 580w",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/ae-solar-me-120bs-580w-manufacturer.png",
-    "importedGallery": ["/assets/products/ae-solar-me-120bs-580w-manufacturer.png"],
+    "importedGallery": [
+      "/assets/products/ae-solar-me-120bs-580w-manufacturer.png"
+    ],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",
@@ -20003,7 +20035,9 @@ export const externalProducts = [
     "search": "trina solar panel 575 watt trina solar panel solar panel see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
     "image": "/assets/products/trina-vertex-575w-representative.png",
-    "importedGallery": ["/assets/products/trina-vertex-575w-representative.png"],
+    "importedGallery": [
+      "/assets/products/trina-vertex-575w-representative.png"
+    ],
     "role": "Generation",
     "bestFor": [
       "Solar Panel",

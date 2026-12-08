@@ -420,6 +420,11 @@ function ProductCard({
         <h3>
           <Link href={`/products/${product.id}`}>{product.name}</Link>
         </h3>
+        {product.image.startsWith('/assets/products/desh-solar-brand-concept-') && (
+          <p style={{fontSize: '0.74rem', color: '#b57b13', margin: '4px 0 8px'}}>
+            AI-generated illustration — not an actual manufacturer product photo.
+          </p>
+        )}
 
         <div className="realProductPrice">
           <div>
