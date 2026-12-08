@@ -13,3 +13,33 @@
 @media (max-width: 640px) {
   [data-home-locale="bn"] :is(.heroCopy h1,.sceneCopy h2,.bridge h2,.systemTechTitle,.liveEnergyHeader h2,.miniSystemBuilderHeader h2) {font-size: clamp(1.65rem, 8vw, 3rem) !important;line-height: 1.42 !important;}
 }
+
+/* Phase 4C hotfix: Bengali Live Energy Story status headline.
+   The default English line-height of .96 collides with Bengali glyphs. */
+[data-home-locale="bn"] .liveEnergyDashboardHeader {
+  align-items: flex-start;
+}
+[data-home-locale="bn"] .liveEnergyDashboardHeader > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+[data-home-locale="bn"] .liveEnergyDashboardHeader h3 {
+  max-width: 100%;
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem) !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+  font-weight: 700;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  margin-top: 12px;
+}
+[data-home-locale="bn"] .liveEnergyDashboardHeader .liveEnergyTime {
+  flex: 0 0 auto;
+}
+@media (max-width: 720px) {
+  [data-home-locale="bn"] .liveEnergyDashboardHeader h3 {
+    font-size: clamp(1.2rem, 5vw, 1.5rem) !important;
+    line-height: 1.6 !important;
+  }
+}
