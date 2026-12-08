@@ -6,3 +6,13 @@
 .deshLanguageSwitcher span{opacity:.55}
 .navLanguageMount{display:flex;align-items:center;padding:0 5px}
 @media(max-width:640px){.navLanguageMount{padding:0 2px}.deshLanguageSwitcher{font-size:11px;gap:1px}.deshLanguageSwitcher button{padding:3px}}
+
+/* Bengali wordmark: reuse the existing logo icon (leftmost part of logo), without changing the source asset. */
+.deshBengaliBrand{display:inline-flex;align-items:center;gap:7px;max-width:100%;white-space:nowrap;line-height:1}
+.deshBengaliBrandIcon{display:block;position:relative;flex:0 0 39px;width:39px;height:45px;overflow:hidden}
+.deshBengaliBrandIcon .brandLogoImage{display:block!important;max-width:none!important;width:210px!important;height:auto!important;object-fit:contain;transform:none!important}
+.deshBengaliBrandName{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:29px;font-weight:850;letter-spacing:-.025em;color:#18915b;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.deshBengaliBrandFooter .deshBengaliBrandIcon{flex-basis:43px;width:43px;height:49px}
+.deshBengaliBrandFooter .deshBengaliBrandIcon .brandLogoImage{width:230px!important}
+.deshBengaliBrandFooter .deshBengaliBrandName{font-size:32px}
+@media(max-width:720px){.deshBengaliBrandHeader .deshBengaliBrandIcon{flex-basis:30px;width:30px;height:36px}.deshBengaliBrandHeader .deshBengaliBrandIcon .brandLogoImage{width:170px!important}.deshBengaliBrandHeader .deshBengaliBrandName{font-size:23px}.deshBengaliBrandFooter .deshBengaliBrandName{font-size:27px}}

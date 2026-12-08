@@ -1364,7 +1364,7 @@ export default function ProductsCatalog({
 
                 <div
                   className="productsPaginationPages"
-                  aria-label={`Page ${safeCurrentPage} of ${totalPages}`}
+                  aria-label={locale === "bn" ? `পৃষ্ঠা ${displayNumber(safeCurrentPage)} / ${displayNumber(totalPages)}` : `Page ${safeCurrentPage} of ${totalPages}`}
                 >
                   {paginationItems.map(
                     (item, index) =>
@@ -1386,7 +1386,7 @@ export default function ProductsCatalog({
                               ? " isActive"
                               : ""
                           }`}
-                          aria-label={`Go to page ${item}`}
+                          aria-label={locale === "bn" ? `পৃষ্ঠা ${displayNumber(item)}-এ যান` : `Go to page ${item}`}
                           aria-current={
                             item ===
                             safeCurrentPage
@@ -1397,7 +1397,7 @@ export default function ProductsCatalog({
                             goToPage(item)
                           }
                         >
-                          {item}
+                          {displayNumber(item)}
                         </button>
                       )
                   )}

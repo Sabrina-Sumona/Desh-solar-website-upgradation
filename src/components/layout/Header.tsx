@@ -171,7 +171,7 @@ function CartIcon() {
 }
 
 export default function Header() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -522,17 +522,33 @@ export default function Header() {
         <Link
           href="/"
           className="brand"
-          aria-label="Desh Solar Home"
+          aria-label={locale === "bn" ? "দেশ সোলার হোমপেজ" : "Desh Solar Home"}
           onClick={closeMobileMenu}
         >
-          <Image
-            src="/assets/desh-solar-logo.png"
-            alt="Desh Solar"
-            width={220}
-            height={54}
-            priority
-            className="brandLogoImage"
-          />
+          {locale === "bn" ? (
+            <span className="deshBengaliBrand deshBengaliBrandHeader">
+              <span className="deshBengaliBrandIcon" aria-hidden="true">
+                <Image
+                  src="/assets/desh-solar-logo.png"
+                  alt=""
+                  width={220}
+                  height={54}
+                  priority
+                  className="brandLogoImage"
+                />
+              </span>
+              <span className="deshBengaliBrandName">দেশ সোলার</span>
+            </span>
+          ) : (
+            <Image
+              src="/assets/desh-solar-logo.png"
+              alt="Desh Solar"
+              width={220}
+              height={54}
+              priority
+              className="brandLogoImage"
+            />
+          )}
         </Link>
 
         {/* DESKTOP NAVIGATION */}

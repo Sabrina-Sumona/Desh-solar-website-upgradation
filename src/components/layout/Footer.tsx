@@ -19,16 +19,31 @@ export default function Footer() {
             <Link
               href="/"
               className="footerLogo"
-              aria-label="Desh Solar home"
+              aria-label={locale === "bn" ? "দেশ সোলার হোমপেজ" : "Desh Solar home"}
             >
-              <Image
-                src="/assets/desh-solar-logo.png"
-                alt="Desh Solar"
-                width={1195}
-                height={236}
-                className="brandLogoImage"
-                sizes="(max-width: 420px) 205px, (max-width: 720px) 220px, 260px"
-              />
+              {locale === "bn" ? (
+                <span className="deshBengaliBrand deshBengaliBrandFooter">
+                  <span className="deshBengaliBrandIcon" aria-hidden="true">
+                    <Image
+                      src="/assets/desh-solar-logo.png"
+                      alt=""
+                      width={1195}
+                      height={236}
+                      className="brandLogoImage"
+                    />
+                  </span>
+                  <span className="deshBengaliBrandName">দেশ সোলার</span>
+                </span>
+              ) : (
+                <Image
+                  src="/assets/desh-solar-logo.png"
+                  alt="Desh Solar"
+                  width={1195}
+                  height={236}
+                  className="brandLogoImage"
+                  sizes="(max-width: 420px) 205px, (max-width: 720px) 220px, 260px"
+                />
+              )}
             </Link>
 
             <p>
