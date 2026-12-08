@@ -517,7 +517,7 @@ export default async function ProductDetailsPage({
 
               <div className="pdPriceBlock">
                 <div>
-                  <small>CURRENT CATALOGUE PRICE</small>
+                  <small>{product.priceText.startsWith("Est. Tk ") ? "ESTIMATED MARKET PRICE" : "CURRENT CATALOGUE PRICE"}</small>
 
                   <div className="pdPriceLine">
                     <strong>{product.priceText}</strong>
@@ -530,7 +530,7 @@ export default async function ProductDetailsPage({
 
                 <div className="pdAvailability">
                   <small>AVAILABILITY</small>
-                  <b>In Stock</b>
+                  <b>{product.priceText.startsWith("Est. Tk ") ? "Confirm availability" : "In Stock"}</b>
                 </div>
               </div>
 

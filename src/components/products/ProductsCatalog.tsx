@@ -423,7 +423,7 @@ function ProductCard({
 
         <div className="realProductPrice">
           <div>
-            <span className="plPriceLabel">CURRENT PRICE</span>
+            <span className="plPriceLabel">{product.priceText.startsWith("Est. Tk ") ? "ESTIMATED MARKET PRICE" : "CURRENT PRICE"}</span>
             <strong>{product.priceText}</strong>
             {product.oldPriceText && <del>{product.oldPriceText}</del>}
           </div>

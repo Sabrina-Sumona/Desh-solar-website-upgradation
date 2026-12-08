@@ -114,7 +114,7 @@ export const products: Product[] = [
         "width": 309,
         "depth": 45
       },
-      "weightKg": 2.0
+      "weightKg": 2
     },
     "featuredOrder": 1
   },
@@ -1339,7 +1339,7 @@ export const products: Product[] = [
     "brand": "combo-package",
     "brandLabel": "Combo Package",
     "power": "12 kW / 24kWh / 17.2kW PV",
-    "priceText": "Contact for price",
+    "priceText": "Est. Tk 1,050,000–1,500,000",
     "price": null,
     "oldPriceText": null,
     "oldPrice": null,
