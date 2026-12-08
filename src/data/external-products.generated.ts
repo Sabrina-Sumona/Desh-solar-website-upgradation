@@ -15331,8 +15331,10 @@ export const externalProducts = [
     ],
     "search": "kstar online ups kstar ips ups online ups see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-11.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-11.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "Online UPS",
@@ -15369,8 +15371,10 @@ export const externalProducts = [
     ],
     "search": "kstar ups battery 12 volt 7 5 amp kstar battery ups battery see exact model specification",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-12.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-12.webp"
+    ],
     "role": "Storage",
     "bestFor": [
       "UPS Battery",
@@ -17414,8 +17418,10 @@ export const externalProducts = [
     ],
     "search": "true power 1200va 12v ups true power ips ups ups 1200va 12v",
     "warranty": "Confirm current manufacturer / Desh Solar warranty",
-    "image": "/assets/products/product-placeholder.svg",
-    "importedGallery": [],
+    "image": "/assets/products/desh-solar-brand-concept-13.webp",
+    "importedGallery": [
+      "/assets/products/desh-solar-brand-concept-13.webp"
+    ],
     "role": "Backup Conversion + Control",
     "bestFor": [
       "UPS",
