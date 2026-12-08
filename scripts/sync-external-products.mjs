@@ -4915,6 +4915,58 @@ const generated =
   // DESH_SOLAR_V15_FINAL3_AI_CONCEPTS_END
 
 
+  // DESH_SOLAR_V16_RESEARCHED_MARKET_PRICE_OVERRIDES_START
+  // Dated third-party market-price references (NOT verified Desh Solar sell prices).
+  // Recheck prices and stock before accepting customer orders.
+  // Values override ONLY products whose source pages supplied no numeric price.
+  const deshV16MarketPrices = new Map([
+    ["ext-dye-artisans-dye-artisans-314ah-51-2v-lifep04-battery-grade-a-new-cells-ab9cd6c2", {"price":255000,"url":"https://www.zenerbd.com/batteries/dye-artisans-51-2v-314ah-16kwh-lifepo4-battery","checkedAt":"2026-12-08"}],
+    ["ext-goodwe-45-60v-fa1c56b3", {"price":360000,"url":"https://bdshop.com/products?page=169","checkedAt":"2026-12-08"}],
+    ["ext-growatt-5l-a1-e918a69e", {"price":125000,"url":"https://www.startech.com.bd/growatt-hope-55l-a1-55kwh-solar-battery","checkedAt":"2026-12-08"}],
+    ["ext-sako-sk-25-6v100ah-8a223d4d", {"price":56900,"url":"https://www.bdshop.com/product/sako-li-sun-256v-100ah-lithium-battery","checkedAt":"2026-12-08"}],
+    ["ext-powmr-powmr-40a-mppt-solar-charge-controller-5661d30a", {"price":6800,"url":"https://www.muthobd.com/product/pow-mr-40-a-mppt-solar-charge-controller-for-12-v-24-v-battery-systems","checkedAt":"2026-12-08"}],
+    ["ext-crown-micro-vmgi-10kw-e2fa70eb", {"price":112000,"url":"https://solarsystembd.com/product/crown-microvoltmore-10kw-on-grid-three-phase/","checkedAt":"2026-12-08"}],
+    ["ext-goodwe-gw8000-es-c10-a682bcf0", {"price":150000,"url":"https://solar24.bd/en/inverters/goodwe-gw8000-es-c10-8-kw-hybrid-on-grid-inverter","checkedAt":"2026-12-08"}],
+    ["ext-solis-s6-eh1p3k-l-plus-45026d31", {"price":95000,"url":"https://www.shamimtraders.net/products/solis-3kw-hybrid","checkedAt":"2026-12-08"}],
+    ["ext-growatt-growatt-spe-12000-es-solar-inverter-for-hybrid-official-228afdd2", {"price":110000,"url":"https://gptechbd.com/product/growatt-12000w-single-phase-hybrid-solar-inverter/","checkedAt":"2026-12-08"}],
+    ["ext-growatt-15k-hu-719f05e1", {"price":250000,"url":"https://ipsbari.com/product/growatt-wit-15k-hu-15kw-48v-three-phase-hybrid-inverter/","checkedAt":"2026-12-08"}],
+    ["ext-huawei-sun2000-50ktl-m3-782836a4", {"price":685000,"url":"https://gptechbd.com/product/huawei-50kw-three-phase-on-grid-solar-inverter/","checkedAt":"2026-12-08"}],
+    ["ext-ja-solar-ja-solar-deep-blue-4-0-pro-620w-bifacial-solar-panel-be1d523c", {"price":13020,"url":"https://www.bptlbd.com/product-details.php?slug=ja-solar-deep-blue-4-0-pro-620w-bifacial-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-longi-lr4-60hpb-350m-be1bccac", {"price":5950,"url":"https://www.bptlbd.com/product-details.php?slug=longi-lr4-60hpb-350m-350w-half-cut-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-longi-lr4-60hpb-355m-e2c9af93", {"price":6035,"url":"https://bptlbd.com/product-details.php?slug=longi-lr4-60hpb-355m-355w-half-cut-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-longi-lr4-72hbd-445m-d4385b5d", {"price":7342,"url":"https://www.bptlbd.com/product-details.php?slug=longi-lr4-72hbd-445m-445w-bifacial-half-cut-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-longi-lr5-54hth-430m-4d91b986", {"price":7310,"url":"https://www.bptlbd.com/product-details.php?slug=longi-lr5-54hth-430m-430w-half-cut-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-longi-lr5-72hbd-545m-f1b9492d", {"price":9265,"url":"https://bptlbd.com/product-details.php?slug=longi-lr5-72hbd-545m-545w-bifacial-half-cut-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-longi-lr8-66hgd-610m-e14b50e9", {"price":13730,"url":"https://bptlbd.com/product-details.php?slug=longi-lr8-66hgd-610m-610w-bifacial-half-cut-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-rec-rec-alpha-pro-m-600w-heterojunction-mono-solar-panel-ee169e55", {"price":14700,"url":"https://www.bptlbd.com/product-details.php?slug=rec-alpha-pro-m-600w-heterojunction-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-rec-rec-alpha-pro-m-610w-heterojunction-mono-solar-panel-3a116381", {"price":14945,"url":"https://www.bptlbd.com/product-details.php?slug=rec-alpha-pro-m-610w-heterojunction-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-rec-rec-alpha-pure-r-410w-heterojunction-mono-solar-panel-21e34301", {"price":10045,"url":"https://www.bptlbd.com/product-details.php?slug=rec-alpha-pure-r-410w-heterojunction-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-rec-rec-twinpeak-4-series-375w-half-cut-mono-solar-panel-dc467f96", {"price":9200,"url":"https://solar24.bd/en/solar-panels/rec","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-100w-germany-cell-12v-mono-solar-panel-a8635f06", {"price":2500,"url":"https://www.muthobd.com/product/sunshine-100-w-12-v-monocrystalline-solar-panel-ss-100-w-m","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-130w-germany-cell-12v-mono-solar-panel-6b03b7ee", {"price":3250,"url":"https://www.muthobd.com/product/sunshine-130-w-12-v-monocrystalline-solar-panel-ss-130-w-m","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-150w-germany-cell-12v-mono-solar-panel-c10a9718", {"price":3750,"url":"https://www.muthobd.com/product/sunshine-150-w-12-v-monocrystalline-solar-panel-ss-150-w-m","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-170w-germany-cell-12v-mono-solar-panel-281a53ae", {"price":4250,"url":"https://www.muthobd.com/product/sunshine-170-w-12-v-monocrystalline-solar-panel-ss-170-w-m","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-200w-germany-cell-12v-mono-solar-panel-2243e430", {"price":5000,"url":"https://www.muthobd.com/product/sunshine-200-w-12-v-monocrystalline-solar-panel-ss-200-w-m","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-220w-germany-cell-12v-mono-bifacial-solar-panel-113a70f0", {"price":5940,"url":"https://www.muthobd.com/category/solar-panel/shop","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-220w-germany-cell-12v-mono-solar-panel-e2ffe457", {"price":5500,"url":"https://www.muthobd.com/product/sunshine-220-w-12-v-monocrystalline-solar-panel-ss-220-w-m","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-250w-germany-cell-24v-mono-solar-panel-530fe05a", {"price":6125,"url":"https://www.bptlbd.com/product-details.php?slug=sunshine-250w-germany-cell-24v-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-55w-germany-cell-12v-mono-solar-panel-aacebe13", {"price":1460,"url":"https://www.bptlbd.com/product-details.php?slug=sunshine-55w-germany-cell-12v-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-65w-germany-cell-12v-mono-solar-panel-12de7624", {"price":1595,"url":"https://www.bptlbd.com/product-details.php?slug=sunshine-65w-germany-cell-12v-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-80w-germany-cell-12v-mono-solar-panel-b7ee3fef", {"price":1960,"url":"https://www.bptlbd.com/product-details.php?slug=sunshine-80w-germany-cell-12v-mono-solar-panel","checkedAt":"2026-12-08"}],
+    ["ext-sunshine-sunshine-85w-germany-cell-12v-mono-solar-panel-060d540a", {"price":2125,"url":"https://www.muthobd.com/product/sunshine-85-w-12-v-monocrystalline-solar-panel-ss-85-w-m","checkedAt":"2026-12-08"}]
+  ]);
+  const deshV16Matched = new Set();
+  for (const record of generated) {
+    const candidate = deshV16MarketPrices.get(String(record.id));
+    if (!candidate) continue;
+    deshV16Matched.add(String(record.id));
+    if (record.price !== null) continue; // newer valid source price takes priority
+    record.price = candidate.price;
+    record.priceText = 'Tk ' + candidate.price.toLocaleString('en-US');
+  }
+  if (deshV16Matched.size !== deshV16MarketPrices.size) throw new Error('Desh Solar V16 market-price match count failed');
+  // DESH_SOLAR_V16_RESEARCHED_MARKET_PRICE_OVERRIDES_END
+
   const ts =
     `/* AUTO-GENERATED by scripts/sync-external-products.mjs.\n` +
     ` * Generated: ${new Date().toISOString()}\n` +
