@@ -3,6 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useAboutPageText } from "@/components/i18n/AboutPageText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import "@/styles/about-bangla.css";
+import "@/styles/about-bangla-details.css";
 
 type CapabilityKey =
   | "products"
@@ -99,36 +103,52 @@ const capabilityCards: Array<[CapabilityKey, string, string, string]> = [
   ["support", "06", "Technical Support", "After-sales assistance"],
 ];
 
+const bengaliNumerals = "০১২৩৪৫৬৭৮৯";
+function localDigits(text: string, isBangla: boolean) {
+  return isBangla ? text.replace(/\d/g, (d) => bengaliNumerals[Number(d)]) : text;
+}
+
+function AboutBrandMark({ small = false }: { small?: boolean }) {
+  return (
+    <div className={`aboutBanglaBrand${small ? " aboutBanglaBrandSmall" : ""}`} aria-label="দেশ সোলার">
+      <span className="aboutBanglaBrandIcon" aria-hidden="true">☀</span>
+      <span className="aboutBanglaBrandBlue">দেশ</span>{" "}
+      <span className="aboutBanglaBrandGreen">সোলার</span>
+    </div>
+  );
+}
+
 export default function AboutPageClient() {
   const [activeCapability, setActiveCapability] =
     useState<CapabilityKey>("products");
   const active = capabilities[activeCapability];
+  const t = useAboutPageText();
+  const { locale } = useLocale();
+  const isBangla = locale === "bn";
+  const digits = (value: string) => localDigits(value, isBangla);
 
   return (
     <div className="aboutPrototype">
       <main className="demoPage aboutAdvancedPage">
         <section className="aboutCompactHero">
           <div className="aboutHeroCopy">
-            <div className="demoEyebrow">About Desh Solar</div>
-            <h1>
-              Powering better <span>energy decisions.</span>
+            <div className="demoEyebrow">{t("About Desh Solar")}</div>
+            <h1>{t("Powering better")}{" "}<span>{t("energy decisions.")}</span>
             </h1>
-            <p>
-              Desh Solar connects solar products, system planning, installation,
-              commissioning and customer support into one complete solar-energy
-              journey.
-            </p>
+            <p>{t("Desh Solar connects solar products, system planning, installation, commissioning and customer support into one complete solar-energy journey.")}</p>
           </div>
 
           <div className="aboutHeroMark">
-            <Image
-              alt="Desh Solar"
-              src="/assets/desh-solar-logo.png"
-              width={520}
-              height={180}
-              priority
-            />
-            <small>PRODUCTS → ENGINEERING → SYSTEMS → SUPPORT</small>
+            {isBangla ? <AboutBrandMark /> : (
+              <Image
+                alt="Desh Solar"
+                src="/assets/desh-solar-logo.png"
+                width={520}
+                height={180}
+                priority
+              />
+            )}
+            <small>{t("PRODUCTS → ENGINEERING → SYSTEMS → SUPPORT")}</small>
           </div>
         </section>
 
@@ -137,24 +157,24 @@ export default function AboutPageClient() {
           className="aboutPillars"
         >
           <Link href="/products">
-            <span>01</span>
-            <b>Solar Products</b>
-            <small>Panels, inverters, batteries and complete systems.</small>
+            <span>{digits("01")}</span>
+            <b>{t("Solar Products")}</b>
+            <small>{t("Panels, inverters, batteries and complete systems.")}</small>
           </Link>
           <Link href="/engineering-lab">
-            <span>02</span>
-            <b>System Engineering</b>
-            <small>Load, backup, roof and architecture planning.</small>
+            <span>{digits("02")}</span>
+            <b>{t("System Engineering")}</b>
+            <small>{t("Load, backup, roof and architecture planning.")}</small>
           </Link>
           <Link href="/projects">
-            <span>03</span>
-            <b>Installation &amp; Commissioning</b>
-            <small>Project thinking from site study to handover.</small>
+            <span>{digits("03")}</span>
+            <b>{t("Installation & Commissioning")}</b>
+            <small>{t("Project thinking from site study to handover.")}</small>
           </Link>
           <Link href="/customer-support">
-            <span>04</span>
-            <b>After-Sales Support</b>
-            <small>Product, system and warranty assistance.</small>
+            <span>{digits("04")}</span>
+            <b>{t("After-Sales Support")}</b>
+            <small>{t("Product, system and warranty assistance.")}</small>
           </Link>
         </section>
 
@@ -168,7 +188,7 @@ export default function AboutPageClient() {
                   width={500}
                   height={420}
                 />
-                <span>Generation</span>
+                <span>{t("Generation")}</span>
               </div>
               <div className="whoSystemCard inverter">
                 <Image
@@ -177,7 +197,7 @@ export default function AboutPageClient() {
                   width={500}
                   height={420}
                 />
-                <span>Control</span>
+                <span>{t("Control")}</span>
               </div>
               <div className="whoSystemCard battery">
                 <Image
@@ -186,37 +206,30 @@ export default function AboutPageClient() {
                   width={500}
                   height={420}
                 />
-                <span>Storage</span>
+                <span>{t("Storage")}</span>
               </div>
             </div>
           </div>
 
           <div className="whoCopy">
-            <div className="demoEyebrow">Who We Are</div>
-            <h2>More than a solar equipment seller.</h2>
-            <p>
-              Desh Solar’s public positioning covers solar products and complete
-              solar-power solutions—from design and supply through installation
-              and commissioning. The upgraded website reflects that full-system
-              approach instead of treating every product as an isolated purchase.
-            </p>
+            <div className="demoEyebrow">{t("Who We Are")}</div>
+            <h2>{t("More than a solar equipment seller.")}</h2>
+            <p>{t("Desh Solar’s public positioning covers solar products and complete solar-power solutions—from design and supply through installation and commissioning. The upgraded website reflects that full-system approach instead of treating every product as an isolated purchase.")}</p>
             <div className="whoFlow">
-              <span>SELECT</span><i>→</i><span>DESIGN</span><i>→</i>
-              <span>SUPPLY</span><i>→</i><span>INSTALL</span><i>→</i>
-              <span>COMMISSION</span><i>→</i><span>SUPPORT</span>
+              <span>{t("SELECT")}</span><i>→</i><span>{t("DESIGN")}</span><i>→</i>
+              <span>{t("SUPPLY")}</span><i>→</i><span>{t("INSTALL")}</span><i>→</i>
+              <span>{t("COMMISSION")}</span><i>→</i><span>{t("SUPPORT")}</span>
             </div>
-            <Link className="aboutInlineLink" href="/projects">
-              See solar systems in real-world contexts →
-            </Link>
+            <Link className="aboutInlineLink" href="/projects">{t("See solar systems in real-world contexts →")}</Link>
           </div>
         </section>
 
         <section className="aboutSection aboutCapabilities" id="what-we-do">
           <div className="aboutSectionHead">
             <div>
-              <div className="demoEyebrow">What We Do</div>
-              <h2>One company. Six connected capabilities.</h2>
-              <p>Choose a capability to see where it fits in the customer journey.</p>
+              <div className="demoEyebrow">{t("What We Do")}</div>
+              <h2>{t("One company. Six connected capabilities.")}</h2>
+              <p>{t("Choose a capability to see where it fits in the customer journey.")}</p>
             </div>
           </div>
 
@@ -235,26 +248,26 @@ export default function AboutPageClient() {
                   aria-selected={activeCapability === key}
                   type="button"
                 >
-                  <span>{number}</span>
-                  <b>{title}</b>
-                  <small>{caption}</small>
+                  <span>{digits(number)}</span>
+                  <b>{t(title)}</b>
+                  <small>{t(caption)}</small>
                 </button>
               ))}
             </div>
 
             <aside className="capabilityInspector" aria-live="polite">
-              <small>{active.kicker}</small>
-              <h3>{active.title}</h3>
-              <p>{active.text}</p>
+              <small>{t(active.kicker)}</small>
+              <h3>{t(active.title)}</h3>
+              <p>{t(active.text)}</p>
               <div className="capChecks">
                 {active.checks.map(([label, value]) => (
-                  <div key={`${activeCapability}-${label}`}>
-                    <small>{label}</small>
-                    <b>{value}</b>
+                  <div key={`${activeCapability}-${t(label)}`}>
+                    <small>{t(label)}</small>
+                    <b>{t(value)}</b>
                   </div>
                 ))}
               </div>
-              <Link href={active.href}>{active.label}</Link>
+              <Link href={active.href}>{t(active.label)}</Link>
             </aside>
           </div>
         </section>
@@ -262,120 +275,110 @@ export default function AboutPageClient() {
         <section className="aboutSection productToSystem">
           <div className="aboutSectionHead">
             <div>
-              <div className="demoEyebrow">From Product to Energy System</div>
-              <h2>We don&apos;t look at products in isolation.</h2>
-              <p>
-                Solar performance depends on how generation, conversion, storage,
-                protection and site loads work together.
-              </p>
+              <div className="demoEyebrow">{t("From Product to Energy System")}</div>
+              <h2>{t("We don't look at products in isolation.")}</h2>
+              <p>{t("Solar performance depends on how generation, conversion, storage, protection and site loads work together.")}</p>
             </div>
           </div>
 
           <div className="productSystemFlow">
             <Link className="systemFlowNode" href="/products">
-              <span>▤</span><b>Solar Panel</b><small>Generation</small>
+              <span>▤</span><b>{t("Solar Panel")}</b><small>{t("Generation")}</small>
             </Link>
             <i>→</i>
             <Link className="systemFlowNode" href="/products">
-              <span>↯</span><b>Inverter</b><small>Control</small>
+              <span>↯</span><b>{t("Inverter")}</b><small>{t("Control")}</small>
             </Link>
             <i>↔</i>
             <Link className="systemFlowNode" href="/products">
-              <span>▣</span><b>Battery</b><small>Storage</small>
+              <span>▣</span><b>{t("Battery")}</b><small>{t("Storage")}</small>
             </Link>
             <i>→</i>
             <div className="systemFlowNode">
-              <span>⛨</span><b>Protection</b><small>Safety layer</small>
+              <span>⛨</span><b>{t("Protection")}</b><small>{t("Safety layer")}</small>
             </div>
             <i>→</i>
             <Link className="systemFlowNode" href="/projects">
-              <span>⌂</span><b>Installation</b><small>Site integration</small>
+              <span>⌂</span><b>{t("Installation")}</b><small>{t("Site integration")}</small>
             </Link>
             <i>→</i>
             <Link className="systemFlowNode final" href="/build-your-system">
-              <span>●</span><b>Energy System</b><small>Complete architecture</small>
+              <span>●</span><b>{t("Energy System")}</b><small>{t("Complete architecture")}</small>
             </Link>
           </div>
 
           <div className="systemPrinciples">
-            <article><small>LOAD</small><b>What needs to run?</b><p>Running load and surge define the power requirement.</p></article>
-            <article><small>BACKUP</small><b>For how long?</b><p>Load × time drives the storage requirement.</p></article>
-            <article><small>PV</small><b>How much can the site generate?</b><p>Roof, shading and energy goals shape the solar array.</p></article>
-            <article><small>COMPATIBILITY</small><b>Will the components work together?</b><p>Voltage, current, MPPT, BMS and phase need technical review.</p></article>
+            <article><small>{t("LOAD")}</small><b>{t("What needs to run?")}</b><p>{t("Running load and surge define the power requirement.")}</p></article>
+            <article><small>{t("BACKUP")}</small><b>{t("For how long?")}</b><p>{t("Load × time drives the storage requirement.")}</p></article>
+            <article><small>{t("PV")}</small><b>{t("How much can the site generate?")}</b><p>{t("Roof, shading and energy goals shape the solar array.")}</p></article>
+            <article><small>{t("COMPATIBILITY")}</small><b>{t("Will the components work together?")}</b><p>{t("Voltage, current, MPPT, BMS and phase need technical review.")}</p></article>
           </div>
         </section>
 
         <section className="aboutSection whoWeServe" id="who-we-serve">
           <div className="aboutSectionHead">
             <div>
-              <div className="demoEyebrow">Who We Serve</div>
-              <h2>Different sites need different energy strategies.</h2>
-              <p>
-                Move directly from the company story into the project type closest
-                to your requirement.
-              </p>
+              <div className="demoEyebrow">{t("Who We Serve")}</div>
+              <h2>{t("Different sites need different energy strategies.")}</h2>
+              <p>{t("Move directly from the company story into the project type closest to your requirement.")}</p>
             </div>
           </div>
 
           <div className="serveGrid">
-            <Link href="/projects"><span>⌂</span><small>Residential</small><b>Homes &amp; Backup</b><p>Rooftop solar, home loads and essential backup.</p></Link>
-            <Link href="/projects"><span>▦</span><small>Commercial</small><b>Business Energy</b><p>Daytime consumption, cooling, IT and continuity.</p></Link>
-            <Link href="/projects"><span>⚙</span><small>Industrial</small><b>Factories &amp; Industry</b><p>Three-phase loads, motors and project-scale systems.</p></Link>
-            <Link href="/projects"><span>☀</span><small>Agriculture</small><b>Irrigation &amp; Farm Energy</b><p>Pump horsepower and daytime solar operation.</p></Link>
-            <Link href="/projects"><span>⛽</span><small>Filling Stations</small><b>Operational Energy</b><p>Forecourt, office, security and critical backup.</p></Link>
-            <Link href="/projects"><span>◇</span><small>Custom Projects</small><b>Off-Grid Energy</b><p>Storage autonomy and remote-site energy planning.</p></Link>
+            <Link href="/projects"><span>⌂</span><small>{t("Residential")}</small><b>{t("Homes & Backup")}</b><p>{t("Rooftop solar, home loads and essential backup.")}</p></Link>
+            <Link href="/projects"><span>▦</span><small>{t("Commercial")}</small><b>{t("Business Energy")}</b><p>{t("Daytime consumption, cooling, IT and continuity.")}</p></Link>
+            <Link href="/projects"><span>⚙</span><small>{t("Industrial")}</small><b>{t("Factories & Industry")}</b><p>{t("Three-phase loads, motors and project-scale systems.")}</p></Link>
+            <Link href="/projects"><span>☀</span><small>{t("Agriculture")}</small><b>{t("Irrigation & Farm Energy")}</b><p>{t("Pump horsepower and daytime solar operation.")}</p></Link>
+            <Link href="/projects"><span>⛽</span><small>{t("Filling Stations")}</small><b>{t("Operational Energy")}</b><p>{t("Forecourt, office, security and critical backup.")}</p></Link>
+            <Link href="/projects"><span>◇</span><small>{t("Custom Projects")}</small><b>{t("Off-Grid Energy")}</b><p>{t("Storage autonomy and remote-site energy planning.")}</p></Link>
           </div>
         </section>
 
         <section className="aboutSection philosophySection">
           <div className="philosophyCopy">
-            <div className="demoEyebrow">Our Engineering Philosophy</div>
-            <h2>Start with the requirement. Then choose the technology.</h2>
-            <p>
-              A good solar decision begins with the site, loads, operating hours,
-              backup target and energy goal—not with a product model.
-            </p>
+            <div className="demoEyebrow">{t("Our Engineering Philosophy")}</div>
+            <h2>{t("Start with the requirement. Then choose the technology.")}</h2>
+            <p>{t("A good solar decision begins with the site, loads, operating hours, backup target and energy goal—not with a product model.")}</p>
           </div>
 
           <div className="philosophyFlow">
-            <div><span>01</span><b>UNDERSTAND</b><small>Property + energy need</small></div><i>→</i>
-            <div><span>02</span><b>CALCULATE</b><small>Load + backup + PV</small></div><i>→</i>
-            <div><span>03</span><b>ENGINEER</b><small>Architecture + protection</small></div><i>→</i>
-            <div><span>04</span><b>SELECT</b><small>Suitable equipment</small></div><i>→</i>
-            <div><span>05</span><b>INSTALL</b><small>Site execution</small></div><i>→</i>
-            <div><span>06</span><b>SUPPORT</b><small>After-sales path</small></div>
+            <div><span>{digits("01")}</span><b>{t("UNDERSTAND")}</b><small>{t("Property + energy need")}</small></div><i>→</i>
+            <div><span>{digits("02")}</span><b>{t("CALCULATE")}</b><small>{t("Load + backup + PV")}</small></div><i>→</i>
+            <div><span>{digits("03")}</span><b>{t("ENGINEER")}</b><small>{t("Architecture + protection")}</small></div><i>→</i>
+            <div><span>{digits("04")}</span><b>{t("SELECT")}</b><small>{t("Suitable equipment")}</small></div><i>→</i>
+            <div><span>{digits("05")}</span><b>{t("INSTALL")}</b><small>{t("Site execution")}</small></div><i>→</i>
+            <div><span>{digits("06")}</span><b>{t("SUPPORT")}</b><small>{t("After-sales path")}</small></div>
           </div>
         </section>
 
         <section className="aboutSection ecosystemSection">
           <div className="aboutSectionHead centered">
             <div>
-              <div className="demoEyebrow">Desh Solar Ecosystem</div>
-              <h2>One connected customer experience.</h2>
-              <p>
-                The redesigned website reflects how products, engineering, projects
-                and support connect around the customer.
-              </p>
+              <div className="demoEyebrow">{t("Desh Solar Ecosystem")}</div>
+              <h2>{t("One connected customer experience.")}</h2>
+              <p>{t("The redesigned website reflects how products, engineering, projects and support connect around the customer.")}</p>
             </div>
           </div>
 
           <div className="ecosystem">
             <div className="ecoCore">
-              <Image
-                alt="Desh Solar"
-                src="/assets/desh-solar-logo.png"
-                width={360}
-                height={120}
-              />
-              <b>DESH SOLAR</b>
-              <small>Complete solar-energy journey</small>
+              {isBangla ? <AboutBrandMark small /> : (
+                <Image
+                  alt="Desh Solar"
+                  src="/assets/desh-solar-logo.png"
+                  width={360}
+                  height={120}
+                />
+              )}
+              <b>{t("DESH SOLAR")}</b>
+              <small>{t("Complete solar-energy journey")}</small>
             </div>
-            <Link className="ecoNode n1" href="/products"><span>▤</span><b>Products</b><small>Equipment</small></Link>
-            <Link className="ecoNode n2" href="/projects"><span>⌂</span><b>Projects</b><small>Applications</small></Link>
-            <Link className="ecoNode n3" href="/engineering-lab"><span>↯</span><b>Engineering</b><small>Tools + tech</small></Link>
-            <Link className="ecoNode n4" href="/build-your-system"><span>◇</span><b>Planning</b><small>System builder</small></Link>
-            <Link className="ecoNode n5" href="/customer-support"><span>?</span><b>Support</b><small>After-sales</small></Link>
-            <Link className="ecoNode n6" href="/contact"><span>☎</span><b>Consultation</b><small>Customer contact</small></Link>
+            <Link className="ecoNode n1" href="/products"><span>▤</span><b>{t("Products")}</b><small>{t("Equipment")}</small></Link>
+            <Link className="ecoNode n2" href="/projects"><span>⌂</span><b>{t("Projects")}</b><small>{t("Applications")}</small></Link>
+            <Link className="ecoNode n3" href="/engineering-lab"><span>↯</span><b>{t("Engineering")}</b><small>{t("Tools + tech")}</small></Link>
+            <Link className="ecoNode n4" href="/build-your-system"><span>◇</span><b>{t("Planning")}</b><small>{t("System builder")}</small></Link>
+            <Link className="ecoNode n5" href="/customer-support"><span>?</span><b>{t("Support")}</b><small>{t("After-sales")}</small></Link>
+            <Link className="ecoNode n6" href="/contact"><span>☎</span><b>{t("Consultation")}</b><small>{t("Customer contact")}</small></Link>
             <div className="ecoRing r1" />
             <div className="ecoRing r2" />
           </div>
@@ -384,112 +387,100 @@ export default function AboutPageClient() {
         <section className="aboutSection whySection">
           <div className="aboutSectionHead">
             <div>
-              <div className="demoEyebrow">Why Desh Solar</div>
-              <h2>Trust should come from capability—not invented counters.</h2>
-              <p>
-                The page deliberately avoids unverified claims such as installed
-                megawatts, project counts or customer totals.
-              </p>
+              <div className="demoEyebrow">{t("Why Desh Solar")}</div>
+              <h2>{t("Trust should come from capability—not invented counters.")}</h2>
+              <p>{t("The page deliberately avoids unverified claims such as installed megawatts, project counts or customer totals.")}</p>
             </div>
           </div>
 
           <div className="whyGrid">
-            <article><span>01</span><b>Complete solution approach</b><p>Products, planning, installation, commissioning and support are presented as one connected journey.</p></article>
-            <article><span>02</span><b>Engineering-led selection</b><p>Load, backup, phase, PV potential and compatibility are considered before final equipment decisions.</p></article>
-            <article><span>03</span><b>Product authenticity focus</b><p>The published company FAQ positions products as genuine/authentic and backed by applicable manufacturer documentation.</p></article>
-            <article><span>04</span><b>Nationwide customer reach</b><p>The published delivery information states service across Bangladesh.</p></article>
-            <article><span>05</span><b>Technical guidance</b><p>The Engineering Lab and Build Your System tools support better early-stage decisions.</p></article>
-            <article><span>06</span><b>After-sales pathway</b><p>Customer Support provides dedicated product, system, installation and warranty-assistance routes.</p></article>
+            <article><span>{digits("01")}</span><b>{t("Complete solution approach")}</b><p>{t("Products, planning, installation, commissioning and support are presented as one connected journey.")}</p></article>
+            <article><span>{digits("02")}</span><b>{t("Engineering-led selection")}</b><p>{t("Load, backup, phase, PV potential and compatibility are considered before final equipment decisions.")}</p></article>
+            <article><span>{digits("03")}</span><b>{t("Product authenticity focus")}</b><p>{t("The published company FAQ positions products as genuine/authentic and backed by applicable manufacturer documentation.")}</p></article>
+            <article><span>{digits("04")}</span><b>{t("Nationwide customer reach")}</b><p>{t("The published delivery information states service across Bangladesh.")}</p></article>
+            <article><span>{digits("05")}</span><b>{t("Technical guidance")}</b><p>{t("The Engineering Lab and Build Your System tools support better early-stage decisions.")}</p></article>
+            <article><span>{digits("06")}</span><b>{t("After-sales pathway")}</b><p>{t("Customer Support provides dedicated product, system, installation and warranty-assistance routes.")}</p></article>
           </div>
         </section>
 
         <section className="aboutSection customerJourney">
           <div className="aboutSectionHead">
             <div>
-              <div className="demoEyebrow">How Customers Move Through Desh Solar</div>
-              <h2>From discovery to ongoing support.</h2>
+              <div className="demoEyebrow">{t("How Customers Move Through Desh Solar")}</div>
+              <h2>{t("From discovery to ongoing support.")}</h2>
             </div>
           </div>
 
           <div className="journeyTrack">
-            <Link href="/products"><span>01</span><b>DISCOVER</b><small>Products + projects</small></Link><i>→</i>
-            <Link href="/build-your-system"><span>02</span><b>PLAN</b><small>Loads + backup + roof</small></Link><i>→</i>
-            <Link href="/engineering-lab"><span>03</span><b>VERIFY</b><small>Engineering checks</small></Link><i>→</i>
-            <Link href="/products"><span>04</span><b>SELECT</b><small>Equipment path</small></Link><i>→</i>
-            <Link href="/projects"><span>05</span><b>INSTALL</b><small>Project execution</small></Link><i>→</i>
-            <Link href="/customer-support"><span>06</span><b>SUPPORT</b><small>After-sales</small></Link>
+            <Link href="/products"><span>{digits("01")}</span><b>{t("DISCOVER")}</b><small>{t("Products + projects")}</small></Link><i>→</i>
+            <Link href="/build-your-system"><span>{digits("02")}</span><b>{t("PLAN")}</b><small>{t("Loads + backup + roof")}</small></Link><i>→</i>
+            <Link href="/engineering-lab"><span>{digits("03")}</span><b>{t("VERIFY")}</b><small>{t("Engineering checks")}</small></Link><i>→</i>
+            <Link href="/products"><span>{digits("04")}</span><b>{t("SELECT")}</b><small>{t("Equipment path")}</small></Link><i>→</i>
+            <Link href="/projects"><span>{digits("05")}</span><b>{t("INSTALL")}</b><small>{t("Project execution")}</small></Link><i>→</i>
+            <Link href="/customer-support"><span>{digits("06")}</span><b>{t("SUPPORT")}</b><small>{t("After-sales")}</small></Link>
           </div>
         </section>
 
         <section className="aboutSection trustContactSection">
           <div className="trustCopy">
-            <div className="demoEyebrow">Customer Access</div>
-            <h2>Real support details, clearly visible.</h2>
-            <p>
-              Instead of decorative statistics, this section surfaces useful
-              customer-facing information already used across the website.
-            </p>
+            <div className="demoEyebrow">{t("Customer Access")}</div>
+            <h2>{t("Real support details, clearly visible.")}</h2>
+            <p>{t("Instead of decorative statistics, this section surfaces useful customer-facing information already used across the website.")}</p>
           </div>
 
           <div className="trustFacts">
-            <div><small>Customer Service</small><b>10:00 AM – 11:00 PM</b><span>7 days a week</span></div>
+            <div><small>{t("Customer Service")}</small><b>{isBangla ? "সকাল ১০:০০ – রাত ১১:০০" : "10:00 AM – 11:00 PM"}</b><span>{t("7 days a week")}</span></div>
             <div>
-              <small>Phone</small>
-              <b><a href="tel:0255168220">0255-168220</a></b>
-              <span>Mobile: <a href="tel:01754477488">01754-477488</a></span>
+              <small>{t("Phone")}</small>
+              <b><a href="tel:0255168220">{digits("0255-168220")}</a></b>
+              <span>{t("Mobile:")}<a href="tel:01754477488">{digits("01754-477488")}</a></span>
             </div>
             <div>
-              <small>Head Office</small>
-              <b>28, Kazi Nazrul Islam Avenue</b>
-              <span>Navana Zohura Square, Abasik Gate, Ground Floor, Bangla Motor, Dhaka-1205</span>
+              <small>{t("Head Office")}</small>
+              <b>{isBangla ? "২৮, কাজী নজরুল ইসলাম অ্যাভিনিউ" : "28, Kazi Nazrul Islam Avenue"}</b>
+              <span>{isBangla ? "নাভানা জোহুরা স্কয়ার, আবাসিক গেট, নিচতলা, বাংলা মোটর, ঢাকা-১২০৫" : "Navana Zohura Square, Abasik Gate, Ground Floor, Bangla Motor, Dhaka-1205"}</span>
             </div>
-            <div><small>Delivery</small><b>Across Bangladesh</b><span>Nationwide delivery information is published by Desh Solar</span></div>
+            <div><small>{t("Delivery")}</small><b>{t("Across Bangladesh")}</b><span>{t("Nationwide delivery information is published by Desh Solar")}</span></div>
           </div>
 
           <div className="trustActions">
-            <Link className="demoBtn" href="/customer-support">Open Customer Support →</Link>
-            <Link className="demoBtn secondary" href="/contact">Contact Desh Solar →</Link>
+            <Link className="demoBtn" href="/customer-support">{t("Open Customer Support →")}</Link>
+            <Link className="demoBtn secondary" href="/contact">{t("Contact Desh Solar →")}</Link>
           </div>
         </section>
 
         <section className="aboutSection engineeringTeaser">
           <div className="engineeringTeaserCopy">
-            <div className="demoEyebrow">Engineering Lab</div>
-            <h2>Understand the technology behind the system.</h2>
-            <p>
-              Use generation, battery, inverter, roof, load and compatibility tools
-              before moving into full system planning.
-            </p>
-            <Link className="demoBtn" href="/engineering-lab">Open Engineering Lab →</Link>
+            <div className="demoEyebrow">{t("Engineering Lab")}</div>
+            <h2>{t("Understand the technology behind the system.")}</h2>
+            <p>{t("Use generation, battery, inverter, roof, load and compatibility tools before moving into full system planning.")}</p>
+            <Link className="demoBtn" href="/engineering-lab">{t("Open Engineering Lab →")}</Link>
           </div>
           <div className="engineeringMiniTools">
-            <Link href="/engineering-lab#generation"><span>☀</span><b>Generation</b><small>PV energy estimate</small></Link>
-            <Link href="/engineering-lab#battery"><span>▣</span><b>Battery</b><small>Runtime planning</small></Link>
-            <Link href="/engineering-lab#inverter"><span>↯</span><b>Inverter</b><small>Load + surge sizing</small></Link>
-            <Link href="/engineering-lab#energy-simulator"><span>◇</span><b>Energy Flow</b><small>Day / night simulator</small></Link>
+            <Link href="/engineering-lab#generation"><span>☀</span><b>{t("Generation")}</b><small>{t("PV energy estimate")}</small></Link>
+            <Link href="/engineering-lab#battery"><span>▣</span><b>{t("Battery")}</b><small>{t("Runtime planning")}</small></Link>
+            <Link href="/engineering-lab#inverter"><span>↯</span><b>{t("Inverter")}</b><small>{t("Load + surge sizing")}</small></Link>
+            <Link href="/engineering-lab#energy-simulator"><span>◇</span><b>{t("Energy Flow")}</b><small>{t("Day / night simulator")}</small></Link>
           </div>
         </section>
 
         <div className="ctaBand aboutFinalCta">
           <div>
-            <h3>From a solar product to a complete energy system.</h3>
-            <p>
-              Explore the catalogue, build a preliminary system or talk directly
-              with Desh Solar.
-            </p>
+            <h3>{t("From a solar product to a complete energy system.")}</h3>
+            <p>{t("Explore the catalogue, build a preliminary system or talk directly with Desh Solar.")}</p>
           </div>
           <div className="demoActions">
-            <Link className="demoBtn" href="/products">Explore Products →</Link>
-            <Link className="demoBtn secondary" href="/build-your-system">Build Your System →</Link>
-            <Link className="demoBtn secondary" href="/contact">Contact Us →</Link>
+            <Link className="demoBtn" href="/products">{t("Explore Products →")}</Link>
+            <Link className="demoBtn secondary" href="/build-your-system">{t("Build Your System →")}</Link>
+            <Link className="demoBtn secondary" href="/contact">{t("Contact Us →")}</Link>
           </div>
         </div>
       </main>
 
       <section className="futureBand demoReveal">
-        <div className="countryMark">BD</div>
-        <small>Desh Solar • Bangladesh</small>
-        <h2>POWERING BANGLADESH FORWARD.</h2>
+        <div className="countryMark" aria-label={isBangla ? "বাংলাদেশ" : "Bangladesh"}>{isBangla ? "বিডি" : "BD"}</div>
+        <small>{t("Desh Solar • Bangladesh")}</small>
+        <h2>{t("POWERING BANGLADESH FORWARD.")}</h2>
       </section>
     </div>
   );
