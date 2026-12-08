@@ -1,5 +1,8 @@
 "use client";
 
+import { usePhase4CText } from "@/components/i18n/Phase4CText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import { useMemo, useState } from "react";
 
 type FlowState =
@@ -332,6 +335,8 @@ function getDayPhase(hour: number) {
 }
 
 export default function LiveEnergyStory() {
+  const t = usePhase4CText();
+  const { locale } = useLocale();
   const [hour, setHour] =
     useState(13);
 
@@ -370,30 +375,31 @@ export default function LiveEnergyStory() {
 
   const batteryLabel =
     simulation.batteryPower > 0
-      ? `Charging ${Math.abs(
+      ? `${t("Charging")} ${Math.abs(
           simulation.batteryPower
         ).toFixed(1)} kW`
       : simulation.batteryPower < 0
-        ? `Discharging ${Math.abs(
+        ? `${t("Discharging")} ${Math.abs(
             simulation.batteryPower
           ).toFixed(1)} kW`
-        : "Standby";
+        : t("Standby");
 
   const gridLabel =
     simulation.grid > 0
-      ? `Import ${simulation.grid.toFixed(
+      ? `${t("Import")} ${simulation.grid.toFixed(
           1
         )} kW`
       : simulation.grid < 0
-        ? `Export ${Math.abs(
+        ? `${t("Export")} ${Math.abs(
             simulation.grid
           ).toFixed(1)} kW`
-        : "Balanced";
+        : t("Balanced");
 
   return (
     <section
       className={`liveEnergyStory liveEnergyStory--${phase}`}
       id="live-energy-story"
+      data-home-locale={locale}
     >
       <div className="liveEnergyGlow liveEnergyGlowOne" />
       <div className="liveEnergyGlow liveEnergyGlowTwo" />
@@ -401,34 +407,18 @@ export default function LiveEnergyStory() {
       <div className="liveEnergyInner">
         <div className="liveEnergyHeader">
           <div>
-            <div className="liveEnergyEyebrow">
-              Live Day / Night Energy Story
-            </div>
+            <div className="liveEnergyEyebrow">{t("Live Day / Night Energy Story")}</div>
 
-            <h2>
-              Watch the system
-              <br />
-              change with{" "}
-              <span>time.</span>
+            <h2>{t("Watch the system")}<br />
+              {t("change with")}{" "}
+              <span>{t("time.")}</span>
             </h2>
           </div>
 
           <div className="liveEnergyHeaderCopy">
-            <p>
-              Move the time slider
-              through the day to see
-              how solar generation,
-              household demand,
-              battery storage and
-              grid interaction can
-              change.
-            </p>
+            <p>{t("Move the time slider through the day to see how solar generation, household demand, battery storage and grid interaction can change.")}</p>
 
-            <small>
-              Interactive planning
-              simulation — not live
-              monitored system data.
-            </small>
+            <small>{t("Interactive planning simulation — not live monitored system data.")}</small>
           </div>
         </div>
 
@@ -441,11 +431,11 @@ export default function LiveEnergyStory() {
                 <span />
 
                 {phase === "day"
-                  ? "Day"
+                  ? t("Day")
                   : phase ===
                       "twilight"
-                    ? "Transition"
-                    : "Night"}
+                    ? t("Transition")
+                    : t("Night")}
               </div>
             </div>
 
@@ -453,7 +443,7 @@ export default function LiveEnergyStory() {
               className="liveEnergySvg"
               viewBox="0 0 900 570"
               role="img"
-              aria-label="Interactive solar home energy flow diagram"
+              aria-label={t("Interactive solar home energy flow diagram")}
             >
               <defs>
                 <linearGradient
@@ -870,9 +860,7 @@ export default function LiveEnergyStory() {
                   x="46"
                   y="67"
                   textAnchor="middle"
-                >
-                  INVERTER
-                </text>
+                >{t("INVERTER")}</text>
               </g>
 
               {/* LOAD */}
@@ -1060,61 +1048,45 @@ export default function LiveEnergyStory() {
                 y="150"
                 textAnchor="middle"
                 className="liveSvgLabel"
-              >
-                SOLAR ARRAY
-              </text>
+              >{t("SOLAR ARRAY")}</text>
 
               <text
                 x="94"
                 y="485"
                 className="liveSvgLabel"
-              >
-                GRID
-              </text>
+              >{t("GRID")}</text>
 
               <text
                 x="450"
                 y="359"
                 className="liveSvgLabel"
-              >
-                LOADS
-              </text>
+              >{t("LOADS")}</text>
 
               <text
                 x="635"
                 y="512"
                 className="liveSvgLabel"
-              >
-                BATTERY
-              </text>
+              >{t("BATTERY")}</text>
             </svg>
 
             <div className="liveEnergyVisualLegend">
               <span>
-                <i className="legendSolar" />
-                Solar
-              </span>
+                <i className="legendSolar" />{t("Solar")}</span>
 
               <span>
-                <i className="legendBattery" />
-                Battery
-              </span>
+                <i className="legendBattery" />{t("Battery")}</span>
 
               <span>
-                <i className="legendGrid" />
-                Grid
-              </span>
+                <i className="legendGrid" />{t("Grid")}</span>
             </div>
 
             <div className="liveEnergyControl">
               <div className="liveEnergyControlTop">
                 <div>
-                  <small>
-                    SIMULATED TIME
-                  </small>
+                  <small>{t("SIMULATED TIME")}</small>
 
                   <strong>
-                    {formatTime(hour)}
+                    {locale === "bn" ? formatTime(hour).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : formatTime(hour)}
                   </strong>
                 </div>
 
@@ -1123,13 +1095,11 @@ export default function LiveEnergyStory() {
                   onClick={() =>
                     setHour(13)
                   }
-                >
-                  Reset to Midday
-                </button>
+                >{t("Reset to Midday")}</button>
               </div>
 
               <input
-                aria-label="Simulated time of day"
+                aria-label={t("Simulated time of day")}
                 type="range"
                 min="5"
                 max="24"
@@ -1153,30 +1123,17 @@ export default function LiveEnergyStory() {
               </div>
 
               <div className="liveEnergyDisclaimer">
-                <span />
-
-                Illustrative energy
-                behavior for explaining
-                system operation.
-                Generation, storage and
-                grid values are
-                simulated, not
-                guaranteed performance
-                or live monitoring
-                data.
-              </div>
+                <span />{t("Illustrative energy behavior for explaining system operation. Generation, storage and grid values are simulated, not guaranteed performance or live monitoring data.")}</div>
             </div>
           </div>
 
           <div className="liveEnergyDashboard">
             <div className="liveEnergyDashboardHeader">
               <div>
-                <small>
-                  ENERGY STATUS
-                </small>
+                <small>{t("ENERGY STATUS")}</small>
 
                 <h3>
-                  {simulation.headline}
+                  {t(simulation.headline)}
                 </h3>
               </div>
 
@@ -1186,13 +1143,13 @@ export default function LiveEnergyStory() {
                 </span>
 
                 <strong>
-                  {formatTime(hour)}
+                  {locale === "bn" ? formatTime(hour).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : formatTime(hour)}
                 </strong>
               </div>
             </div>
 
             <p className="liveEnergyDescription">
-              {simulation.description}
+              {t(simulation.description)}
             </p>
 
             <div className="liveEnergyMetrics">
@@ -1200,15 +1157,11 @@ export default function LiveEnergyStory() {
                 <div>
                   <span>☀</span>
 
-                  <small>
-                    SOLAR
-                  </small>
+                  <small>{t("SOLAR")}</small>
                 </div>
 
                 <strong>
-                  {simulation.solar.toFixed(
-                    1
-                  )}
+                  {locale === "bn" ? simulation.solar.toFixed(1).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : simulation.solar.toFixed(1)}
 
                   <em>
                     kW
@@ -1217,8 +1170,8 @@ export default function LiveEnergyStory() {
 
                 <p>
                   {simulation.solar > 0
-                    ? "Generating"
-                    : "No generation"}
+                    ? t("Generating")
+                    : t("No generation")}
                 </p>
               </div>
 
@@ -1226,39 +1179,29 @@ export default function LiveEnergyStory() {
                 <div>
                   <span>⌂</span>
 
-                  <small>
-                    LOAD
-                  </small>
+                  <small>{t("LOAD")}</small>
                 </div>
 
                 <strong>
-                  {simulation.load.toFixed(
-                    1
-                  )}
+                  {locale === "bn" ? simulation.load.toFixed(1).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : simulation.load.toFixed(1)}
 
                   <em>
                     kW
                   </em>
                 </strong>
 
-                <p>
-                  Current demand
-                </p>
+                <p>{t("Current demand")}</p>
               </div>
 
               <div className="liveEnergyMetric liveEnergyMetricBattery">
                 <div>
                   <span>▣</span>
 
-                  <small>
-                    BATTERY
-                  </small>
+                  <small>{t("BATTERY")}</small>
                 </div>
 
                 <strong>
-                  {
-                    simulation.batterySoc
-                  }
+                  {locale === "bn" ? String(simulation.batterySoc).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : simulation.batterySoc}
 
                   <em>
                     %
@@ -1274,15 +1217,11 @@ export default function LiveEnergyStory() {
                 <div>
                   <span>↔</span>
 
-                  <small>
-                    GRID
-                  </small>
+                  <small>{t("GRID")}</small>
                 </div>
 
                 <strong>
-                  {Math.abs(
-                    simulation.grid
-                  ).toFixed(1)}
+                  {locale === "bn" ? Math.abs(simulation.grid).toFixed(1).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : Math.abs(simulation.grid).toFixed(1)}
 
                   <em>
                     kW
@@ -1296,24 +1235,18 @@ export default function LiveEnergyStory() {
             </div>
 
             <div className="liveEnergyResult">
-              <small>
-                CURRENT ENERGY FLOW
-              </small>
+              <small>{t("CURRENT ENERGY FLOW")}</small>
 
               <div>
                 {simulation.solar >
                   0 && (
-                  <span>
-                    Solar
-                  </span>
+                  <span>{t("Solar")}</span>
                 )}
 
                 {simulation.solar >
                   0 && <b>→</b>}
 
-                <span>
-                  Inverter
-                </span>
+                <span>{t("Inverter")}</span>
 
                 {hasFlow(
                   "battery-charge"
@@ -1323,9 +1256,7 @@ export default function LiveEnergyStory() {
                       →
                     </b>
 
-                    <span>
-                      Battery
-                    </span>
+                    <span>{t("Battery")}</span>
                   </>
                 )}
 
@@ -1337,9 +1268,7 @@ export default function LiveEnergyStory() {
                       ←
                     </b>
 
-                    <span>
-                      Battery
-                    </span>
+                    <span>{t("Battery")}</span>
                   </>
                 )}
 
@@ -1347,9 +1276,7 @@ export default function LiveEnergyStory() {
                   →
                 </b>
 
-                <span>
-                  Loads
-                </span>
+                <span>{t("Loads")}</span>
 
                 {hasFlow(
                   "grid-import"
@@ -1359,9 +1286,7 @@ export default function LiveEnergyStory() {
                       ←
                     </b>
 
-                    <span>
-                      Grid
-                    </span>
+                    <span>{t("Grid")}</span>
                   </>
                 )}
 
@@ -1373,9 +1298,7 @@ export default function LiveEnergyStory() {
                       →
                     </b>
 
-                    <span>
-                      Grid
-                    </span>
+                    <span>{t("Grid")}</span>
                   </>
                 )}
               </div>

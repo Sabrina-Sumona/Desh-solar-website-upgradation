@@ -1,5 +1,8 @@
 "use client";
 
+import { usePhase4CText } from "@/components/i18n/Phase4CText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import Link from "next/link";
 import { useState } from "react";
 
@@ -71,6 +74,8 @@ const SYSTEM_OPTIONS = [
 ];
 
 export default function MiniSystemBuilder() {
+  const t = usePhase4CText();
+  const { locale } = useLocale();
   const [property, setProperty] =
     useState<PropertyType>("home");
 
@@ -85,29 +90,22 @@ export default function MiniSystemBuilder() {
     <section
       className="miniSystemBuilder"
       id="mini-system-builder"
+      data-home-locale={locale}
     >
       <div className="miniSystemBuilderGlow" />
 
       <div className="miniSystemBuilderInner">
         <div className="miniSystemBuilderHeader">
           <div>
-            <div className="miniSystemBuilderEyebrow">
-              Build Your System
-            </div>
+            <div className="miniSystemBuilderEyebrow">{t("Build Your System")}</div>
 
             <h2>
-              Start your{" "}
-              <span>
-                solar plan.
-              </span>
+              {t("Start your")}{" "}
+              <span>{t("solar plan.")}</span>
             </h2>
           </div>
 
-          <p>
-            Make two quick choices.
-            We&apos;ll handle the details
-            in the full system builder.
-          </p>
+          <p>{t("Make two quick choices. We&apos;ll handle the details in the full system builder.")}</p>
         </div>
 
         <div className="miniBuilderSteps">
@@ -118,13 +116,9 @@ export default function MiniSystemBuilder() {
               </span>
 
               <div>
-                <small>
-                  PROPERTY
-                </small>
+                <small>{t("PROPERTY")}</small>
 
-                <strong>
-                  Property type
-                </strong>
+                <strong>{t("Property type")}</strong>
               </div>
             </div>
 
@@ -155,7 +149,7 @@ export default function MiniSystemBuilder() {
                     </span>
 
                     <strong>
-                      {option.label}
+                      {t(option.label)}
                     </strong>
                   </button>
                 )
@@ -170,13 +164,9 @@ export default function MiniSystemBuilder() {
               </span>
 
               <div>
-                <small>
-                  SYSTEM
-                </small>
+                <small>{t("SYSTEM")}</small>
 
-                <strong>
-                  System type
-                </strong>
+                <strong>{t("System type")}</strong>
               </div>
             </div>
 
@@ -207,7 +197,7 @@ export default function MiniSystemBuilder() {
                     </span>
 
                     <strong>
-                      {option.label}
+                      {t(option.label)}
                     </strong>
 
                     <small>
@@ -228,38 +218,23 @@ export default function MiniSystemBuilder() {
               </span>
 
               <div>
-                <small>
-                  NEXT STEP
-                </small>
+                <small>{t("NEXT STEP")}</small>
 
-                <strong>
-                  Build your system
-                </strong>
+                <strong>{t("Build your system")}</strong>
               </div>
             </div>
 
             <div className="miniBuilderContinueContent">
               <div>
-                <h3>
-                  Ready for detailed
-                  system planning?
-                </h3>
+                <h3>{t("Ready for detailed system planning?")}</h3>
 
-                <p>
-                  Continue with appliance
-                  load, roof, battery,
-                  system sizing and other
-                  project details.
-                </p>
+                <p>{t("Continue with appliance load, roof, battery, system sizing and other project details.")}</p>
               </div>
 
               <Link
                 href={builderHref}
                 className="miniBuilderContinue"
-              >
-                Continue to Build Your System
-
-                <span>
+              >{t("Continue to Build Your System")}<span>
                   →
                 </span>
               </Link>

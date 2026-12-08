@@ -1,5 +1,8 @@
 "use client";
 
+import { usePhase4CText } from "@/components/i18n/Phase4CText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import { useMemo, useState } from "react";
 
 type StepKey =
@@ -90,6 +93,8 @@ const STEPS: StepItem[] = [
 ];
 
 export default function EnergyJourney() {
+  const t = usePhase4CText();
+  const { locale } = useLocale();
   const [activeKey, setActiveKey] =
     useState<StepKey>("sun");
 
@@ -103,32 +108,22 @@ export default function EnergyJourney() {
   );
 
   return (
-    <section className="systemTechSection">
+    <section className="systemTechSection" data-home-locale={locale}>
       {/* =====================================================
           SECTION HEADER
           ===================================================== */}
 
       <div className="systemTechHeader">
         <div className="systemTechHeaderLeft">
-          <div className="systemTechKicker">
-            INTERACTIVE SOLAR ENERGY JOURNEY
-          </div>
+          <div className="systemTechKicker">{t("INTERACTIVE SOLAR ENERGY JOURNEY")}</div>
 
-          <h2 className="systemTechTitle">
-            See how energy moves
-            <br />
-            through the{" "}
-            <span>system.</span>
+          <h2 className="systemTechTitle">{t("See how energy moves")}<br />
+            {t("through the")}{" "}
+            <span>{t("system.")}</span>
           </h2>
         </div>
 
-        <div className="systemTechHeaderRight">
-          Select any stage to understand
-          its role in a complete solar
-          energy system—from sunlight and
-          generation to storage and
-          everyday electricity use.
-        </div>
+        <div className="systemTechHeaderRight">{t("Select any stage to understand its role in a complete solar energy system—from sunlight and generation to storage and everyday electricity use.")}</div>
       </div>
 
       {/* =====================================================
@@ -168,13 +163,9 @@ export default function EnergyJourney() {
                 ☀
               </span>
 
-              <span className="systemNodeTitle">
-                Sun
-              </span>
+              <span className="systemNodeTitle">{t("Sun")}</span>
 
-              <span className="systemNodeText">
-                Renewable source
-              </span>
+              <span className="systemNodeText">{t("Renewable source")}</span>
             </button>
 
             {/* ===============================================
@@ -186,9 +177,7 @@ export default function EnergyJourney() {
 
               <span className="flowDot dotLight" />
 
-              <span className="flowLabel labelLight">
-                LIGHT
-              </span>
+              <span className="flowLabel labelLight">{t("LIGHT")}</span>
             </div>
 
             {/* ===============================================
@@ -217,13 +206,9 @@ export default function EnergyJourney() {
                 ▦
               </span>
 
-              <span className="systemNodeTitle">
-                Solar Panel
-              </span>
+              <span className="systemNodeTitle">{t("Solar Panel")}</span>
 
-              <span className="systemNodeText">
-                DC generation
-              </span>
+              <span className="systemNodeText">{t("DC generation")}</span>
             </button>
 
             {/* ===============================================
@@ -235,9 +220,7 @@ export default function EnergyJourney() {
 
               <span className="flowDot dotDc" />
 
-              <span className="flowLabel labelDc">
-                DC
-              </span>
+              <span className="flowLabel labelDc">{t("DC")}</span>
             </div>
 
             {/* ===============================================
@@ -269,13 +252,9 @@ export default function EnergyJourney() {
                   ↯
                 </span>
 
-                <span className="systemNodeTitle">
-                  Inverter
-                </span>
+                <span className="systemNodeTitle">{t("Inverter")}</span>
 
-                <span className="systemNodeText">
-                  Convert + manage
-                </span>
+                <span className="systemNodeText">{t("Convert + manage")}</span>
               </button>
 
               {/* =============================================
@@ -303,9 +282,7 @@ export default function EnergyJourney() {
                   aria-hidden="true"
                 />
 
-                <span className="flowLabelVertical">
-                  CHARGE &amp; DISCHARGE
-                </span>
+                <span className="flowLabelVertical">{t("CHARGE &amp; DISCHARGE")}</span>
               </div>
 
               {/* =============================================
@@ -336,13 +313,9 @@ export default function EnergyJourney() {
                   ▣
                 </span>
 
-                <span className="systemNodeTitle">
-                  Battery
-                </span>
+                <span className="systemNodeTitle">{t("Battery")}</span>
 
-                <span className="systemNodeText">
-                  Energy storage
-                </span>
+                <span className="systemNodeText">{t("Energy storage")}</span>
               </button>
             </div>
 
@@ -386,13 +359,9 @@ export default function EnergyJourney() {
                 ⌂
               </span>
 
-              <span className="systemNodeTitle">
-                Loads
-              </span>
+              <span className="systemNodeTitle">{t("Loads")}</span>
 
-              <span className="systemNodeText">
-                Everyday energy
-              </span>
+              <span className="systemNodeText">{t("Everyday energy")}</span>
             </button>
           </div>
         </div>
@@ -409,11 +378,11 @@ export default function EnergyJourney() {
             <div className="systemTechDetailsTop">
               <div>
                 <div className="detailsStep">
-                  {activeStep.step}
+                  {t(activeStep.step)}
                 </div>
 
                 <div className="detailsSub">
-                  {activeStep.short}
+                  {t(activeStep.short)}
                 </div>
               </div>
 
@@ -426,20 +395,18 @@ export default function EnergyJourney() {
             </div>
 
             <h3 className="detailsHeadline">
-              {activeStep.headline}
+              {t(activeStep.headline)}
             </h3>
 
             <p className="detailsDescription">
-              {activeStep.description}
+              {t(activeStep.description)}
             </p>
           </div>
 
           <div className="systemTechDetailsBottom">
             <div className="detailsMetaGrid">
               <div className="detailsMetaCard">
-                <div className="detailsMetaLabel">
-                  ENERGY STATE
-                </div>
+                <div className="detailsMetaLabel">{t("ENERGY STATE")}</div>
 
                 <div className="detailsMetaValue">
                   {
@@ -449,9 +416,7 @@ export default function EnergyJourney() {
               </div>
 
               <div className="detailsMetaCard">
-                <div className="detailsMetaLabel">
-                  SYSTEM ROLE
-                </div>
+                <div className="detailsMetaLabel">{t("SYSTEM ROLE")}</div>
 
                 <div className="detailsMetaValue">
                   {
@@ -464,11 +429,7 @@ export default function EnergyJourney() {
             <div className="detailsHint">
               <span className="detailsHintLine" />
 
-              <span>
-                Select another system
-                component to continue
-                exploring.
-              </span>
+              <span>{t("Select another system component to continue exploring.")}</span>
             </div>
           </div>
         </aside>

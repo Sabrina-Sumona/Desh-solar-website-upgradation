@@ -1,8 +1,13 @@
 "use client";
 
+import { usePhase4CText } from "@/components/i18n/Phase4CText";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+
 import { useEffect, useRef } from "react";
 
 export default function CinematicIntro() {
+  const t = usePhase4CText();
+  const { locale } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const cinematicRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -542,7 +547,7 @@ export default function CinematicIntro() {
   }, []);
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} data-home-locale={locale}>
       <div
         ref={pageProgressRef}
         className="pageProgress"
@@ -555,9 +560,7 @@ export default function CinematicIntro() {
         <div className="loaderBox">
           <div className="loaderRing" />
 
-          <div className="loaderText">
-            Preparing solar journey
-          </div>
+          <div className="loaderText">{t("Preparing solar journey")}</div>
         </div>
       </div>
 
@@ -586,25 +589,14 @@ export default function CinematicIntro() {
             ref={heroCopyRef}
             className="heroCopy"
           >
-            <div className="kicker">
-              Desh Solar / Interactive
-              energy journey
-            </div>
+            <div className="kicker">{t("Desh Solar / Interactive energy journey")}</div>
 
-            <h1>
-              FOLLOW
-              <br />
-              THE{" "}
-              <span>ENERGY.</span>
+            <h1>{t("FOLLOW")}<br />
+              {t("THE")}{" "}
+              <span>{t("ENERGY.")}</span>
             </h1>
 
-            <p>
-              Scroll to move through
-              the solar system
-              itself—from sunlight on
-              the roof to electricity
-              flowing through the home.
-            </p>
+            <p>{t("Scroll to move through the solar system itself—from sunlight on the roof to electricity flowing through the home.")}</p>
           </div>
 
           <div
@@ -612,24 +604,14 @@ export default function CinematicIntro() {
             data-start=".09"
             data-end=".27"
           >
-            <div className="small">
-              01 / Solar generation
-            </div>
+            <div className="small">{t("01 / Solar generation")}</div>
 
-            <h2>
-              CAPTURE
-              <br />
-              THE{" "}
-              <span className="gold">
-                SUN.
-              </span>
+            <h2>{t("CAPTURE")}<br />
+              {t("THE")}{" "}
+              <span className="gold">{t("SUN.")}</span>
             </h2>
 
-            <p>
-              Sunlight reaches the
-              rooftop array and becomes
-              visible electrical energy.
-            </p>
+            <p>{t("Sunlight reaches the rooftop array and becomes visible electrical energy.")}</p>
           </div>
 
           <div
@@ -637,25 +619,14 @@ export default function CinematicIntro() {
             data-start=".25"
             data-end=".44"
           >
-            <div className="small">
-              02 / Follow the current
-            </div>
+            <div className="small">{t("02 / Follow the current")}</div>
 
-            <h2>
-              ENERGY
-              <br />
-              IN{" "}
-              <span className="gold">
-                MOTION.
-              </span>
+            <h2>{t("ENERGY")}<br />
+              {t("IN")}{" "}
+              <span className="gold">{t("MOTION.")}</span>
             </h2>
 
-            <p>
-              The camera follows the
-              glowing DC path from the
-              panels toward the power
-              electronics.
-            </p>
+            <p>{t("The camera follows the glowing DC path from the panels toward the power electronics.")}</p>
           </div>
 
           <div
@@ -663,29 +634,17 @@ export default function CinematicIntro() {
             data-start=".42"
             data-end=".62"
           >
-            <div className="small">
-              03 / Convert &amp; store
-            </div>
+            <div className="small">{t("03 / Convert &amp; store")}</div>
 
             <h2>
-              <span className="gold">
-                DC
-              </span>{" "}
-              BECOMES
+              <span className="gold">{t("DC")}</span>{" "}
+              {t("BECOMES")}
               <br />
 
-              <span className="blue">
-                USABLE POWER.
-              </span>
+              <span className="blue">{t("USABLE POWER.")}</span>
             </h2>
 
-            <p>
-              The inverter transforms
-              the current. The visual
-              language shifts from warm
-              solar gold to electric
-              blue.
-            </p>
+            <p>{t("The inverter transforms the current. The visual language shifts from warm solar gold to electric blue.")}</p>
           </div>
 
           <div
@@ -693,26 +652,14 @@ export default function CinematicIntro() {
             data-start=".59"
             data-end=".79"
           >
-            <div className="small">
-              04 / Into the home
-            </div>
+            <div className="small">{t("04 / Into the home")}</div>
 
-            <h2>
-              POWER
-              <br />
-              EVERY{" "}
-              <span className="blue">
-                ROOM.
-              </span>
+            <h2>{t("POWER")}<br />
+              {t("EVERY")}{" "}
+              <span className="blue">{t("ROOM.")}</span>
             </h2>
 
-            <p>
-              Electricity moves through
-              the building network and
-              branches toward lights,
-              fans, television and
-              household loads.
-            </p>
+            <p>{t("Electricity moves through the building network and branches toward lights, fans, television and household loads.")}</p>
           </div>
 
           <div
@@ -720,44 +667,28 @@ export default function CinematicIntro() {
             data-start=".77"
             data-end=".98"
           >
-            <div className="small">
-              05 / Complete system
-            </div>
+            <div className="small">{t("05 / Complete system")}</div>
 
-            <h2>
-              ONE SYSTEM.
-              <br />
+            <h2>{t("ONE SYSTEM.")}<br />
 
-              <span className="green">
-                EVERYDAY ENERGY.
-              </span>
+              <span className="green">{t("EVERYDAY ENERGY.")}</span>
             </h2>
 
-            <p>
-              The camera pulls back to
-              reveal a fully powered
-              home—the complete solar
-              story in one connected
-              view.
-            </p>
+            <p>{t("The camera pulls back to reveal a fully powered home—the complete solar story in one connected view.")}</p>
           </div>
 
           <div
             ref={scrollCueRef}
             className="scrollCue"
           >
-            <span className="scrollMouse" />
-
-            Scroll to control the
-            animation
-          </div>
+            <span className="scrollMouse" />{t("Scroll to control the animation")}</div>
 
           <div className="timeline">
             <div
               className="tItem active"
               data-p=".08"
             >
-              <span>Sun</span>
+              <span>{t("Sun")}</span>
               <i className="tDot" />
             </div>
 
@@ -765,7 +696,7 @@ export default function CinematicIntro() {
               className="tItem"
               data-p=".24"
             >
-              <span>Panels</span>
+              <span>{t("Panels")}</span>
               <i className="tDot" />
             </div>
 
@@ -773,7 +704,7 @@ export default function CinematicIntro() {
               className="tItem"
               data-p=".43"
             >
-              <span>Inverter</span>
+              <span>{t("Inverter")}</span>
               <i className="tDot" />
             </div>
 
@@ -781,7 +712,7 @@ export default function CinematicIntro() {
               className="tItem"
               data-p=".60"
             >
-              <span>Battery</span>
+              <span>{t("Battery")}</span>
               <i className="tDot" />
             </div>
 
@@ -789,7 +720,7 @@ export default function CinematicIntro() {
               className="tItem"
               data-p=".77"
             >
-              <span>Home</span>
+              <span>{t("Home")}</span>
               <i className="tDot" />
             </div>
 
@@ -797,14 +728,12 @@ export default function CinematicIntro() {
               className="tItem"
               data-p=".94"
             >
-              <span>Powered</span>
+              <span>{t("Powered")}</span>
               <i className="tDot" />
             </div>
           </div>
 
-          <div className="scrubLabel">
-            Scroll-controlled cinematic
-          </div>
+          <div className="scrubLabel">{t("Scroll-controlled cinematic")}</div>
 
           <div className="scrubBar">
             <div
@@ -817,65 +746,41 @@ export default function CinematicIntro() {
 
       <section className="bridge">
         <div className="reveal">
-          <div className="bridgeEyebrow">
-            A complete solar ecosystem
-          </div>
+          <div className="bridgeEyebrow">{t("A complete solar ecosystem")}</div>
 
-          <h2>
-            ONE SYSTEM.
-            <br />
+          <h2>{t("ONE SYSTEM.")}<br />
 
-            <span className="green">
-              EVERYDAY ENERGY.
-            </span>
+            <span className="green">{t("EVERYDAY ENERGY.")}</span>
           </h2>
 
-          <p>
-            The cinematic introduction
-            explains the energy journey.
-            From here, the website
-            becomes a clear path into
-            Desh Solar&apos;s solutions,
-            projects and engineering
-            services.
-          </p>
+          <p>{t("The cinematic introduction explains the energy journey. From here, the website becomes a clear path into Desh Solar&apos;s solutions, projects and engineering services.")}</p>
 
           <div className="flowRow">
-            <span className="flowNode">
-              ☀ Sun
-            </span>
+            <span className="flowNode">{t("☀ Sun")}</span>
 
             <span className="flowArrow">
               →
             </span>
 
-            <span className="flowNode">
-              Solar Panels
-            </span>
+            <span className="flowNode">{t("Solar Panels")}</span>
 
             <span className="flowArrow">
               →
             </span>
 
-            <span className="flowNode">
-              Inverter
-            </span>
+            <span className="flowNode">{t("Inverter")}</span>
 
             <span className="flowArrow">
               →
             </span>
 
-            <span className="flowNode">
-              Battery
-            </span>
+            <span className="flowNode">{t("Battery")}</span>
 
             <span className="flowArrow">
               →
             </span>
 
-            <span className="flowNode">
-              Home / Business
-            </span>
+            <span className="flowNode">{t("Home / Business")}</span>
           </div>
         </div>
       </section>

@@ -1,0 +1,15 @@
+/* Phase 4C: Bengali typography for interactive homepage sections only. */
+[data-home-locale="bn"] :is(.heroCopy h1,.sceneCopy h2,.bridge h2,.systemTechTitle,.liveEnergyHeader h2,.miniSystemBuilderHeader h2) {
+  line-height: 1.38 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+[data-home-locale="bn"] :is(.heroCopy h1,.sceneCopy h2,.bridge h2) {font-size: clamp(2.1rem, 5.8vw, 4.8rem) !important;}
+[data-home-locale="bn"] :is(.systemTechTitle,.liveEnergyHeader h2,.miniSystemBuilderHeader h2) {font-size: clamp(2rem, 5vw, 4.6rem) !important;}
+[data-home-locale="bn"] :is(.systemNodeTitle,.systemNodeText,.flowLabel,.flowLabelVertical,.detailsHeadline,.liveEnergyMetric p,.miniBuilderOption,.miniBuilderContinueContent) {overflow-wrap: anywhere; line-height: 1.5;}
+[data-home-locale="bn"] :is(.sceneCopy p,.heroCopy p,.bridge p,.systemTechHeaderRight,.liveEnergyHeaderCopy p,.miniSystemBuilderHeader p) {line-height: 1.75;}
+@media (max-width: 640px) {
+  [data-home-locale="bn"] :is(.heroCopy h1,.sceneCopy h2,.bridge h2,.systemTechTitle,.liveEnergyHeader h2,.miniSystemBuilderHeader h2) {font-size: clamp(1.65rem, 8vw, 3rem) !important;line-height: 1.42 !important;}
+}
