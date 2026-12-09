@@ -1,0 +1,24 @@
+/* Engineering Lab: locale-specific typography, no changes to English styling. */
+.engineeringLabRoot[data-locale="bn"] h1,
+.engineeringLabRoot[data-locale="bn"] h2,
+.engineeringLabRoot[data-locale="bn"] h3,
+.engineeringLabRoot[data-locale="bn"] .toolResult strong,
+.engineeringLabRoot[data-locale="bn"] .monitorLab b {
+  line-height: 1.42 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+}
+.engineeringLabRoot[data-locale="bn"] .techIntro h1 { font-size: clamp(2.5rem, 5vw, 5rem) !important; }
+.engineeringLabRoot[data-locale="bn"] .techHead h2 { font-size: clamp(1.85rem, 3.5vw, 3.2rem) !important; }
+.engineeringLabRoot[data-locale="bn"] .toolTab,
+.engineeringLabRoot[data-locale="bn"] button,
+.engineeringLabRoot[data-locale="bn"] label,
+.engineeringLabRoot[data-locale="bn"] .toolResult small { line-height: 1.6; }
+.engineeringLabRoot[data-locale="bn"] .toolTab,
+.engineeringLabRoot[data-locale="bn"] .topicTabs button { white-space: normal; }
+.engineeringLabRoot[data-locale="bn"] .techHead,
+.engineeringLabRoot[data-locale="bn"] .techIntro { min-width: 0; }
+@media (max-width: 720px) {
+  .engineeringLabRoot[data-locale="bn"] .techIntro h1 { font-size: clamp(2rem, 9vw, 3.1rem) !important; }
+  .engineeringLabRoot[data-locale="bn"] .techHead h2 { font-size: clamp(1.55rem, 7vw, 2.25rem) !important; }
+}

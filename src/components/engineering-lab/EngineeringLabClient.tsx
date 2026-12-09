@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { translateEngineeringText, translateEngineeringDom, translateEngineeringMarkup } from "@/components/i18n/EngineeringLabText";
+import "@/styles/engineering-lab-bangla.css";
 import { calculatePreliminaryRoof, suggestedUsableRoofPercent } from "@/lib/deshsolar/roofSizing";
 
 const PAGE_HTML = String.raw`
@@ -945,6 +948,7 @@ export default function EngineeringLabClient() {
     showTopic("panel");
 
     return () => {
+      translateChanges.disconnect();
       window.removeEventListener("hashchange", handleHashChange);
     };
   }, []);
@@ -953,8 +957,9 @@ export default function EngineeringLabClient() {
     <div
       ref={rootRef}
       className="engineeringLabRoot"
+      data-locale={locale}
       dangerouslySetInnerHTML={{
-        __html: `<div class="demoPage techLabPage">${PAGE_HTML}</div>`,
+        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale)}</div>`,
       }}
     />
   );

@@ -1,0 +1,353 @@
+"use client";
+
+/** UI-only translations. Model values, IDs, numeric inputs and calculations remain unchanged. */
+const engineeringBn: Record<string, string> = {
+  "Tools & Technology": "টুলস ও প্রযুক্তি",
+  "Desh Solar": "দেশ সোলার",
+  "Engineering Lab.": "ইঞ্জিনিয়ারিং ল্যাব।",
+  "Calculate, compare and understand the technical building blocks of a solar system before moving into full system planning.": "সম্পূর্ণ সিস্টেম পরিকল্পনার আগে সৌরবিদ্যুৎ ব্যবস্থার প্রযুক্তিগত বিষয়গুলো হিসাব করুন, তুলনা করুন ও বুঝে নিন।",
+  "Open Engineering Tools →": "ইঞ্জিনিয়ারিং টুলস খুলুন →",
+  "Build Your System →": "আপনার সিস্টেম পরিকল্পনা করুন →",
+  "Quick Engineering Tools": "দ্রুত ইঞ্জিনিয়ারিং টুলস",
+  "Start with the calculation you need.": "আপনার প্রয়োজনের হিসাব দিয়ে শুরু করুন।",
+  "Six fast planning tools are available immediately. Outputs are educational estimates, not final engineering approval.": "এখানে ছয়টি দ্রুত পরিকল্পনা টুল রয়েছে। ফলাফল প্রাথমিক ধারণার জন্য, চূড়ান্ত প্রকৌশল অনুমোদন নয়।",
+  "Planning Mode • Technical review required": "পরিকল্পনা মোড • প্রযুক্তিগত যাচাই প্রয়োজন",
+  "Generation": "উৎপাদন",
+  "Daily / monthly / annual": "দৈনিক / মাসিক / বার্ষিক",
+  "Battery Backup": "ব্যাটারি ব্যাকআপ",
+  "Runtime / storage need": "ব্যাকআপ সময় / সংরক্ষণের চাহিদা",
+  "Inverter Sizing": "ইনভার্টারের ক্ষমতা নির্ধারণ",
+  "Running + surge": "চলমান লোড + স্টার্টআপ সার্জ",
+  "Roof / Panel": "ছাদ / প্যানেল",
+  "PV potential": "সোলার উৎপাদনের সম্ভাবনা",
+  "Load Calculator": "লোড ক্যালকুলেটর",
+  "Quick appliance load": "যন্ত্রপাতির দ্রুত লোড হিসাব",
+  "Compatibility": "সামঞ্জস্য",
+  "Architecture screening": "সিস্টেম কাঠামো যাচাই",
+  "Solar Generation Calculator": "সৌরবিদ্যুৎ উৎপাদন ক্যালকুলেটর",
+  "Estimate PV energy output.": "সম্ভাব্য সৌরবিদ্যুৎ উৎপাদন হিসাব করুন।",
+  "PV size (kWp)": "সোলার ক্ষমতা (kWp)",
+  "Peak-sun hours": "কার্যকর রৌদ্রের সময় (ঘণ্টা)",
+  "Performance factor (%)": "কার্যক্ষমতার হার (%)",
+  "Use site-specific solar-resource data for real engineering.": "প্রকৃত নকশার জন্য নির্দিষ্ট স্থানের সৌরসম্পদের তথ্য ব্যবহার করুন।",
+  "ESTIMATED DAILY GENERATION": "আনুমানিক দৈনিক উৎপাদন",
+  "Monthly": "মাসিক",
+  "Annual": "বার্ষিক",
+  "PV Size": "সোলার ক্ষমতা",
+  "Battery Backup Lab": "ব্যাটারি ব্যাকআপ ল্যাব",
+  "Estimate runtime or required storage.": "ব্যাকআপ সময় বা প্রয়োজনীয় সঞ্চয়ক্ষমতা হিসাব করুন।",
+  "Battery → Runtime": "ব্যাটারি → ব্যাকআপ সময়",
+  "Hours → Battery": "সময় → ব্যাটারি",
+  "Backup load (W)": "ব্যাকআপ লোড (W)",
+  "Battery capacity (kWh)": "ব্যাটারির ধারণক্ষমতা (kWh)",
+  "Backup target (h)": "ব্যাকআপের লক্ষ্য (ঘণ্টা)",
+  "Usable battery (%)": "ব্যবহারযোগ্য ব্যাটারি (%)",
+  "Efficiency (%)": "দক্ষতা (%)",
+  "Real runtime depends on chemistry, current limits, BMS, temperature, age and inverter behaviour.": "প্রকৃত ব্যাকআপ সময় ব্যাটারির ধরন, কারেন্ট সীমা, BMS, তাপমাত্রা, বয়স ও ইনভার্টারের ওপর নির্ভর করে।",
+  "ESTIMATED BACKUP": "আনুমানিক ব্যাকআপ",
+  "BATTERY": "ব্যাটারি",
+  "Load": "লোড",
+  "Usable Energy": "ব্যবহারযোগ্য শক্তি",
+  "Inverter Sizing Tool": "ইনভার্টারের ক্ষমতা নির্ধারণ টুল",
+  "Include startup surge, not only running load.": "শুধু চলমান লোড নয়, চালুর সময় অতিরিক্ত সার্জও ধরুন।",
+  "Running load (W)": "চলমান লোড (W)",
+  "Largest motor / compressor (W)": "সবচেয়ে বড় মোটর / কম্প্রেসর (W)",
+  "Startup multiplier": "স্টার্টআপ গুণক",
+  "Planning margin (%)": "পরিকল্পনার অতিরিক্ত মার্জিন (%)",
+  "Final selection must also verify phase, MPPT, battery limits and model-specific surge capability.": "চূড়ান্ত নির্বাচনে ফেজ, MPPT, ব্যাটারির সীমা এবং নির্দিষ্ট মডেলের সার্জ ক্ষমতা যাচাই করতে হবে।",
+  "PLANNING INVERTER CLASS": "প্রস্তাবিত ইনভার্টার শ্রেণি",
+  "Running": "চলমান",
+  "Planning Peak": "পরিকল্পিত সর্বোচ্চ লোড",
+  "Surge Extra": "অতিরিক্ত সার্জ",
+  "Roof + Panel Lab": "ছাদ ও প্যানেল ল্যাব",
+  "Calculate how much solar your roof can fit.": "আপনার ছাদে কতটা সৌরবিদ্যুৎ ব্যবস্থা বসতে পারে হিসাব করুন।",
+  "Roof type": "ছাদের ধরন",
+  "Concrete roof": "কংক্রিট ছাদ",
+  "Tin shed / metal roof": "টিন / ধাতব ছাদ",
+  "Ground mount (provisional)": "মাটিতে স্থাপন (প্রাথমিক)",
+  "Other / not sure": "অন্যান্য / নিশ্চিত নই",
+  "Area input method": "আয়তন দেওয়ার পদ্ধতি",
+  "Total area (sq ft)": "মোট আয়তন (sq ft)",
+  "Length × width (ft)": "দৈর্ঘ্য × প্রস্থ (ft)",
+  "Total roof area (sq ft)": "মোট ছাদের আয়তন (sq ft)",
+  "Length (ft)": "দৈর্ঘ্য (ft)",
+  "Width (ft)": "প্রস্থ (ft)",
+  "Estimated usable area (%)": "আনুমানিক ব্যবহারযোগ্য আয়তন (%)",
+  "Panel rating for whole-panel estimate": "পূর্ণ প্যানেল হিসাবের জন্য রেটিং",
+  "Preliminary model: concrete defaults to 70% usable area, tin/metal to 80%; theoretical capacity is usable sq ft ÷ 65. These reproduce the supplied reference figures, but are not verified physical-layout rules. Panel dimensions, setbacks, access, wind/structural limits and shading require a site survey.": "প্রাথমিক মডেল: কংক্রিট ছাদের ব্যবহারযোগ্য অংশ ধরা হয়েছে ৭০%, টিন/ধাতব ছাদের ৮০%; তাত্ত্বিক ক্ষমতা = ব্যবহারযোগ্য sq ft ÷ ৬৫। এগুলো উদাহরণভিত্তিক অনুমান, যাচাইকৃত বিন্যাসের নিয়ম নয়। প্যানেলের মাপ, ফাঁকা স্থান, চলাচল, বাতাস ও কাঠামোগত সীমা এবং ছায়ার জন্য সরেজমিন জরিপ প্রয়োজন।",
+  "YOUR ROOF CAN FIT • THEORETICAL MAXIMUM": "আপনার ছাদের তাত্ত্বিক সর্বোচ্চ ক্ষমতা",
+  "Total roof area": "মোট ছাদের আয়তন",
+  "Estimated usable area": "আনুমানিক ব্যবহারযোগ্য আয়তন",
+  "Max whole-panel count": "সর্বোচ্চ পূর্ণ প্যানেল সংখ্যা",
+  "Whole-panel DC capacity": "পূর্ণ প্যানেলের DC ক্ষমতা",
+  "Area-based theoretical capacity is not a final module-layout design.": "আয়তনভিত্তিক তাত্ত্বিক ক্ষমতা চূড়ান্ত প্যানেল বিন্যাস নয়।",
+  "Quick Load Calculator": "দ্রুত লোড ক্যালকুলেটর",
+  "Build a fast connected-load profile.": "সংযুক্ত যন্ত্রপাতির লোড দ্রুত হিসাব করুন।",
+  "Fans": "ফ্যান",
+  "LED Lights": "LED বাতি",
+  "1.5 Ton AC": "১.৫ টন AC",
+  "Refrigerator": "ফ্রিজ",
+  "Desktop PCs": "ডেস্কটপ কম্পিউটার",
+  "Water Pump": "পানির পাম্প",
+  "Other load (W)": "অন্যান্য লোড (W)",
+  "Continue with the full property-based appliance builder →": "সম্পূর্ণ যন্ত্রপাতিভিত্তিক পরিকল্পনায় যান →",
+  "CONNECTED RUNNING LOAD": "মোট চলমান লোড",
+  "Planning Surge": "পরিকল্পিত সার্জ",
+  "Inverter Class": "ইনভার্টার শ্রেণি",
+  "Device Count": "যন্ত্রপাতির সংখ্যা",
+  "Compatibility Explorer": "সামঞ্জস্য যাচাই",
+  "Screen broad architecture families.": "বিভিন্ন সিস্টেম কাঠামোর প্রাথমিক সামঞ্জস্য দেখুন।",
+  "PV approach": "সোলার প্যানেলের ধরন",
+  "Residential / commercial PV": "বাড়ি / বাণিজ্যিক সোলার",
+  "High-output project PV": "উচ্চ ক্ষমতার প্রকল্প সোলার",
+  "Portable / low-voltage PV": "বহনযোগ্য / কম ভোল্টেজ সোলার",
+  "Inverter architecture": "ইনভার্টারের কাঠামো",
+  "48 V-class hybrid": "৪৮ V শ্রেণির হাইব্রিড",
+  "Project / three-phase": "প্রকল্প / তিন ফেজ",
+  "Portable power input": "বহনযোগ্য বিদ্যুৎ ইনপুট",
+  "Battery architecture": "ব্যাটারির কাঠামো",
+  "Low-voltage lithium": "কম ভোল্টেজ লিথিয়াম",
+  "Project-scale storage": "বড় প্রকল্পের শক্তি সংরক্ষণ",
+  "No battery": "ব্যাটারি নেই",
+  "Portable battery": "বহনযোগ্য ব্যাটারি",
+  "This does not verify voltage, MPPT, current, BMS communication, string design or manufacturer approval.": "এটি ভোল্টেজ, MPPT, কারেন্ট, BMS যোগাযোগ, স্ট্রিং নকশা বা প্রস্তুতকারকের অনুমোদন যাচাই করে না।",
+  "ARCHITECTURE REVIEW": "সিস্টেম কাঠামো পর্যালোচনা",
+  "Interactive Solar Energy OS": "ইন্টারঅ্যাকটিভ সৌরবিদ্যুৎ ব্যবস্থা",
+  "Click through the system.": "সিস্টেমের প্রতিটি অংশ ঘুরে দেখুন।",
+  "Each layer changes what engineers need to verify.": "প্রতিটি ধাপে প্রকৌশল যাচাইয়ের বিষয় আলাদা।",
+  "Sun": "সূর্য",
+  "Source": "উৎস",
+  "Panel": "প্যানেল",
+  "Inverter": "ইনভার্টার",
+  "Control": "নিয়ন্ত্রণ",
+  "Battery": "ব্যাটারি",
+  "Storage": "সংরক্ষণ",
+  "Loads": "লোডসমূহ",
+  "Demand": "চাহিদা",
+  "ENERGY SOURCE": "শক্তির উৎস",
+  "Sunlight starts the system.": "সূর্যালোক থেকে সিস্টেমের শুরু।",
+  "Open planning route →": "পরিকল্পনার ধাপ খুলুন →",
+  "Live Day / Night Energy Simulator": "দিন-রাত বিদ্যুৎ সিমুলেটর",
+  "See where the energy goes.": "বিদ্যুৎ কোথায় যাচ্ছে দেখুন।",
+  "A simplified hybrid-system monitoring demo across a 24-hour day.": "২৪ ঘণ্টাজুড়ে একটি হাইব্রিড সিস্টেমের সরল পর্যবেক্ষণ প্রদর্শনী।",
+  "SIMULATED TIME": "সিমুলেশনের সময়",
+  "Time": "সময়",
+  "Typical load (kW)": "সাধারণ লোড (kW)",
+  "Battery state (%)": "ব্যাটারির চার্জ (%)",
+  "SYSTEM MONITORING DEMO": "সিস্টেম পর্যবেক্ষণ ডেমো",
+  "Hybrid • Day mode": "হাইব্রিড • দিনের মোড",
+  "Hybrid • Night mode": "হাইব্রিড • রাতের মোড",
+  "Solar": "সোলার",
+  "Grid": "গ্রিড",
+  "Hybrid Control": "হাইব্রিড নিয়ন্ত্রণ",
+  "Solar → Loads": "সোলার → লোড",
+  "Technology Explorer": "প্রযুক্তি পরিচিতি",
+  "Understand components before choosing products.": "পণ্য নির্বাচনের আগে যন্ত্রাংশগুলো বুঝে নিন।",
+  "Solar Panels": "সোলার প্যানেল",
+  "Inverters": "ইনভার্টারসমূহ",
+  "Lithium Batteries": "লিথিয়াম ব্যাটারি",
+  "Protection": "সুরক্ষা",
+  "Monitoring": "পর্যবেক্ষণ",
+  "Representative catalogue reference": "ক্যাটালগ থেকে উদাহরণ",
+  "SOLAR PANELS": "সোলার প্যানেল",
+  "The generation layer.": "বিদ্যুৎ উৎপাদনের অংশ।",
+  "Explore Product →": "পণ্য দেখুন →",
+  "System Architecture Comparison": "সিস্টেমের কাঠামো তুলনা",
+  "On-grid, hybrid or off-grid?": "অন-গ্রিড, হাইব্রিড নাকি অফ-গ্রিড?",
+  "The correct architecture depends on savings, backup and independence goals.": "সঠিক সিস্টেম নির্ভর করে সাশ্রয়, ব্যাকআপ ও স্বনির্ভরতার লক্ষ্যের ওপর।",
+  "ON-GRID": "অন-গ্রিড",
+  "Solar + Grid": "সোলার + গ্রিড",
+  "Grid-energy reduction focus": "গ্রিড থেকে বিদ্যুৎ নেওয়া কমানোই লক্ষ্য",
+  "Battery is not the central layer": "এখানে ব্যাটারি প্রধান উপাদান নয়",
+  "Interconnection conditions matter": "গ্রিড সংযোগের শর্ত গুরুত্বপূর্ণ",
+  "HYBRID": "হাইব্রিড",
+  "Solar + Battery + Grid": "সোলার + ব্যাটারি + গ্রিড",
+  "Solar use + outage backup": "সোলার ব্যবহার ও বিদ্যুৎ বিভ্রাটে ব্যাকআপ",
+  "Storage compatibility is critical": "ব্যাটারির সামঞ্জস্য খুব গুরুত্বপূর্ণ",
+  "Essential-load planning helps": "জরুরি লোডের পরিকল্পনা কাজে আসে",
+  "OFF-GRID": "অফ-গ্রিড",
+  "Solar + Storage": "সোলার + শক্তি সংরক্ষণ",
+  "Energy-autonomy focus": "বিদ্যুতে স্বনির্ভরতার লক্ষ্য",
+  "Storage becomes central": "শক্তি সংরক্ষণ প্রধান বিষয়",
+  "Daily energy budget matters": "দৈনিক বিদ্যুৎ ব্যবহারের হিসাব জরুরি",
+  "Protection & System Engineering": "সুরক্ষা ও সিস্টেম ইঞ্জিনিয়ারিং",
+  "A solar system is more than three products.": "সৌরবিদ্যুৎ ব্যবস্থা শুধু তিনটি পণ্য নয়।",
+  "Safe engineering also includes protection, isolation, cabling, earthing, mounting and commissioning.": "নিরাপদ নকশায় সুরক্ষা, বিচ্ছিন্নকরণ, কেবলিং, আর্থিং, মাউন্টিং ও কমিশনিং অন্তর্ভুক্ত।",
+  "PV Array": "সোলার প্যানেল অ্যারে",
+  "DC Protection": "DC সুরক্ষা",
+  "AC Protection": "AC সুরক্ষা",
+  "Loads / Grid": "লোড / গ্রিড",
+  "BD": "বিডি",
+  "Desh Solar • Bangladesh": "দেশ সোলার • বাংলাদেশ",
+  "POWERING BANGLADESH FORWARD.": "বাংলাদেশকে এগিয়ে নিচ্ছে সৌরবিদ্যুৎ।",
+  "REQUIRED BATTERY": "প্রয়োজনীয় ব্যাটারি",
+  "Architecture-only screening — not compatibility approval.": "শুধু সিস্টেম কাঠামোর যাচাই — চূড়ান্ত সামঞ্জস্য অনুমোদন নয়।",
+  "Technical review required": "প্রযুক্তিগত যাচাই প্রয়োজন",
+  "Same portable architecture family": "একই বহনযোগ্য সিস্টেম শ্রেণি",
+  "Architecture mismatch likely": "সিস্টেম কাঠামোর অসামঞ্জস্য থাকতে পারে",
+  "PV ↔ inverter": "সোলার ↔ ইনভার্টার",
+  "Portable family": "বহনযোগ্য শ্রেণি",
+  "Different architecture family": "ভিন্ন সিস্টেম শ্রেণি",
+  "Battery ↔ inverter": "ব্যাটারি ↔ ইনভার্টার",
+  "Portable storage path": "বহনযোগ্য শক্তি সংরক্ষণ",
+  "Dedicated input must be checked": "নির্দিষ্ট ইনপুট যাচাই জরুরি",
+  "Project-scale architecture family": "প্রকল্পভিত্তিক সিস্টেম শ্রেণি",
+  "Likely low-voltage hybrid family": "সম্ভবত কম ভোল্টেজের হাইব্রিড শ্রেণি",
+  "Broad project direction": "প্রকল্পের প্রাথমিক উপযোগিতা",
+  "MPPT voltage/current must be checked": "MPPT ভোল্টেজ/কারেন্ট যাচাই জরুরি",
+  "Inverter ↔ battery": "ইনভার্টার ↔ ব্যাটারি",
+  "No storage selected": "শক্তি সংরক্ষণ নির্বাচন করা হয়নি",
+  "Broad voltage-family direction": "একই ভোল্টেজ শ্রেণির সম্ভাবনা",
+  "Voltage/BMS family needs review": "ভোল্টেজ/BMS সামঞ্জস্য যাচাই জরুরি",
+  "Final verification": "চূড়ান্ত যাচাই",
+  "String voltage, current, MPPT, BMS and manufacturer approval": "স্ট্রিং ভোল্টেজ, কারেন্ট, MPPT, BMS ও প্রস্তুতকারকের অনুমোদন",
+  "Engineering question": "প্রকৌশলগত প্রশ্ন",
+  "Verify": "যাচাই করুন",
+  "Best next step": "পরবর্তী সেরা ধাপ",
+  "How much usable solar resource reaches the array?": "প্যানেল অ্যারেতে কতটা কার্যকর সূর্যালোক পৌঁছায়?",
+  "Exposure, shading and installation area": "রোদ, ছায়া ও স্থাপনের জায়গা",
+  "Open site planning →": "সাইট পরিকল্পনায় যান →",
+  "GENERATION LAYER": "বিদ্যুৎ উৎপাদনের অংশ",
+  "Panels convert sunlight into DC energy.": "প্যানেল সূর্যালোককে DC বিদ্যুতে রূপান্তর করে।",
+  "Solar resource, orientation, shading and usable area determine how much generation is possible.": "রোদের পরিমাণ, প্যানেলের দিক, ছায়া ও ব্যবহারযোগ্য জায়গা উৎপাদনের সম্ভাবনা নির্ধারণ করে।",
+  "Panel choice affects array voltage, current, physical layout and the inverter operating window.": "প্যানেলের নির্বাচন অ্যারের ভোল্টেজ, কারেন্ট, বিন্যাস ও ইনভার্টারের কার্যসীমাকে প্রভাবিত করে।",
+  "How many modules and what string arrangement?": "কতটি মডিউল ও কী ধরনের স্ট্রিং বিন্যাস লাগবে?",
+  "Voltage, current, MPPT and physical layout": "ভোল্টেজ, কারেন্ট, MPPT ও ভৌত বিন্যাস",
+  "Explore panels →": "প্যানেল দেখুন →",
+  "CONTROL + CONVERSION": "নিয়ন্ত্রণ ও রূপান্তর",
+  "The inverter manages the energy paths.": "ইনভার্টার বিদ্যুৎ প্রবাহ নিয়ন্ত্রণ করে।",
+  "It coordinates PV input, AC output, storage and—depending on architecture—grid or backup operation.": "সিস্টেমের ধরন অনুযায়ী PV ইনপুট, AC আউটপুট, সংরক্ষণ এবং গ্রিড বা ব্যাকআপ সমন্বয় করে।",
+  "What load, surge and phase are required?": "কত লোড, সার্জ ও কোন ফেজ প্রয়োজন?",
+  "Output, MPPT, battery and protection": "আউটপুট, MPPT, ব্যাটারি ও সুরক্ষা",
+  "Explore inverters →": "ইনভার্টার দেখুন →",
+  "STORAGE": "সংরক্ষণ",
+  "Battery capacity turns energy into time.": "ব্যাটারির ধারণক্ষমতা শক্তিকে ব্যাকআপ সময়ে রূপান্তর করে।",
+  "Storage planning starts with actual backup load and hours, then voltage, current and BMS communication.": "ব্যাকআপ পরিকল্পনায় আগে লোড ও সময়, তারপর ভোল্টেজ, কারেন্ট এবং BMS যোগাযোগ বিবেচনা করা হয়।",
+  "How much energy must remain available?": "কত শক্তি সংরক্ষিত থাকতে হবে?",
+  "Voltage, BMS, current and compatibility": "ভোল্টেজ, BMS, কারেন্ট ও সামঞ্জস্য",
+  "Explore batteries →": "ব্যাটারি দেখুন →",
+  "ENERGY DEMAND": "বিদ্যুতের চাহিদা",
+  "Build the system around the loads.": "লোড অনুযায়ী সিস্টেম পরিকল্পনা করুন।",
+  "Lights, ACs, pumps, motors and electronics behave differently. Running load and surge both matter.": "বাতি, AC, পাম্প, মোটর ও ইলেকট্রনিক যন্ত্রের চাহিদা আলাদা। চলমান লোড ও সার্জ দুটোই গুরুত্বপূর্ণ।",
+  "What must run and for how long?": "কোন যন্ত্র কতক্ষণ চলবে?",
+  "Build a property-based appliance profile": "স্থাপনাভিত্তিক যন্ত্রপাতির তালিকা তৈরি করুন",
+  "Build from appliances →": "যন্ত্রপাতি দিয়ে পরিকল্পনা করুন →",
+  "Solar is serving loads and surplus can charge storage, subject to inverter/battery limits.": "সোলার লোড চালাচ্ছে; ইনভার্টার ও ব্যাটারির সীমা অনুযায়ী উদ্বৃত্ত বিদ্যুৎ সঞ্চয় হতে পারে।",
+  "Solar is covering the simulated load.": "সোলার সিমুলেশনের লোডের চাহিদা পূরণ করছে।",
+  "Solar is below load, so storage can support the shortfall.": "সোলার উৎপাদন কম, তাই ব্যাটারি ঘাটতি পূরণে সাহায্য করতে পারে।",
+  "Solar is below load and battery state is low, so grid import supplies the remainder.": "সোলার উৎপাদন ও ব্যাটারি চার্জ কম, তাই অবশিষ্ট চাহিদা গ্রিড থেকে আসছে।",
+  "Solar → Loads + Battery": "সোলার → লোড + ব্যাটারি",
+  "Solar + Battery → Loads": "সোলার + ব্যাটারি → লোড",
+  "Solar + Grid → Loads": "সোলার + গ্রিড → লোড",
+  "The system traffic controller.": "সিস্টেমের বিদ্যুৎ প্রবাহ নিয়ন্ত্রক।",
+  "The inverter converts and controls energy. Selection depends on load, surge, phase, PV input, storage, grid behaviour and backup requirements.": "ইনভার্টার বিদ্যুৎ রূপান্তর ও নিয়ন্ত্রণ করে। নির্বাচনে লোড, সার্জ, ফেজ, PV ইনপুট, সংরক্ষণ, গ্রিড ও ব্যাকআপ চাহিদা গুরুত্বপূর্ণ।",
+  "The storage layer.": "শক্তি সংরক্ষণের অংশ।",
+  "Battery sizing starts with load × time, but real selection also depends on voltage class, charge/discharge current, BMS communication and operating reserve.": "ব্যাটারির প্রাথমিক হিসাব লোড × সময়; চূড়ান্ত নির্বাচনে ভোল্টেজ শ্রেণি, চার্জ/ডিসচার্জ কারেন্ট, BMS এবং রিজার্ভ বিবেচনা করতে হয়।",
+  "The engineering layer customers rarely see.": "গ্রাহকের চোখের আড়ালে থাকা গুরুত্বপূর্ণ প্রকৌশল অংশ।",
+  "A safe installation also needs suitable isolation, protection, cable sizing, earthing, connectors, distribution and mounting details.": "নিরাপদ স্থাপনে যথাযথ বিচ্ছিন্নকরণ, সুরক্ষা, কেবলের আকার, আর্থিং, সংযোগ, বিতরণ ও মাউন্টিং জরুরি।",
+  "Make energy flow visible.": "বিদ্যুৎ প্রবাহ সহজে বুঝুন।",
+  "Monitoring can help users understand generation, consumption, battery state and grid interaction. Exact data depends on system hardware and communications.": "পর্যবেক্ষণে বিদ্যুৎ উৎপাদন, ব্যবহার, ব্যাটারির অবস্থা ও গ্রিড সংযোগ বোঝা যায়। প্রকৃত তথ্য হার্ডওয়্যার ও যোগাযোগের ওপর নির্ভর করে।",
+  "Power class": "ক্ষমতার শ্রেণি",
+  "Wattage helps determine array count and DC capacity.": "ওয়াটের মান থেকে প্যানেলের সংখ্যা ও DC ক্ষমতার ধারণা পাওয়া যায়।",
+  "Electrical window": "বৈদ্যুতিক কার্যসীমা",
+  "String voltage/current must stay within inverter limits.": "স্ট্রিং ভোল্টেজ/কারেন্ট ইনভার্টারের সীমার মধ্যে রাখতে হবে।",
+  "Site layout": "স্থাপনার বিন্যাস",
+  "Module dimensions and roof geometry affect final count.": "মডিউলের মাপ ও ছাদের গঠন চূড়ান্ত সংখ্যা নির্ধারণ করে।",
+  "Technology": "প্রযুক্তি",
+  "Cell/module architecture changes performance characteristics.": "সেল/মডিউলের প্রযুক্তি কার্যক্ষমতাকে প্রভাবিত করে।",
+  "AC output": "AC আউটপুট",
+  "Running load, surge and phase define the power requirement.": "চলমান লোড, সার্জ ও ফেজ বিদ্যুতের চাহিদা নির্ধারণ করে।",
+  "PV input": "PV ইনপুট",
+  "MPPT voltage/current windows shape array design.": "MPPT-এর ভোল্টেজ/কারেন্ট সীমা অ্যারের নকশাকে প্রভাবিত করে।",
+  "Battery path": "ব্যাটারি সংযোগ",
+  "Voltage, current and communication must align.": "ভোল্টেজ, কারেন্ট ও যোগাযোগ ব্যবস্থার সামঞ্জস্য জরুরি।",
+  "Architecture": "সিস্টেমের কাঠামো",
+  "On-grid, hybrid and off-grid systems behave differently.": "অন-গ্রিড, হাইব্রিড ও অফ-গ্রিড ব্যবস্থার কার্যপদ্ধতি ভিন্ন।",
+  "Capacity": "ধারণক্ষমতা",
+  "kWh describes stored energy.": "kWh সংরক্ষিত শক্তির পরিমাপ।",
+  "Usable energy": "ব্যবহারযোগ্য শক্তি",
+  "Reserve and operating limits reduce usable capacity.": "রিজার্ভ ও কার্যসীমার কারণে ব্যবহারযোগ্য ক্ষমতা কমে।",
+  "Power limits": "বিদ্যুতের ক্ষমতার সীমা",
+  "Current limits affect how fast energy can move.": "কারেন্টের সীমা বিদ্যুৎ প্রবাহের হারকে প্রভাবিত করে।",
+  "Communication": "যোগাযোগ",
+  "BMS and inverter integration must be verified.": "BMS ও ইনভার্টারের সংযোগ যাচাই করতে হবে।",
+  "DC side": "DC অংশ",
+  "Array isolation and protection require engineering.": "অ্যারের বিচ্ছিন্নকরণ ও সুরক্ষার জন্য প্রকৌশল যাচাই দরকার।",
+  "AC side": "AC অংশ",
+  "Distribution protection must match the installation.": "বিতরণ সুরক্ষা স্থাপনার সঙ্গে সামঞ্জস্যপূর্ণ হতে হবে।",
+  "Earthing": "আর্থিং",
+  "Grounding and surge strategy depend on site conditions.": "আর্থিং ও সার্জ সুরক্ষার ব্যবস্থা স্থানের অবস্থার ওপর নির্ভর করে।",
+  "Execution": "বাস্তবায়ন",
+  "Qualified technical installation is essential.": "যোগ্য কারিগরি কর্মীর মাধ্যমে স্থাপন অপরিহার্য।",
+  "Track PV power and energy over time.": "সময়ের সঙ্গে PV ক্ষমতা ও শক্তি পর্যবেক্ষণ করুন।",
+  "Consumption": "ব্যবহার",
+  "See when and how the site uses energy.": "কখন ও কীভাবে বিদ্যুৎ ব্যবহৃত হয় দেখুন।",
+  "Observe battery state and charge/discharge behaviour.": "ব্যাটারির অবস্থা ও চার্জ/ডিসচার্জ পর্যবেক্ষণ করুন।",
+  "Diagnostics": "সমস্যা নির্ণয়",
+  "System status can support technical review.": "সিস্টেমের অবস্থা প্রযুক্তিগত পর্যালোচনায় সহায়তা করে।",
+  "Open Monitoring Demo →": "পর্যবেক্ষণ ডেমো খুলুন →",
+  "Explore Related Product →": "সংশ্লিষ্ট পণ্য দেখুন →"
+};
+
+const bnDigits = "০১২৩৪৫৬৭৮৯";
+
+function toBanglaDigits(text: string): string {
+  return text.replace(/[0-9]/g, (digit) => bnDigits[Number(digit)]);
+}
+
+export function translateEngineeringText(text: string, locale: string): string {
+  if (locale !== "bn") return text;
+  const left = text.match(/^\s*/)?.[0] ?? "";
+  const right = text.match(/\s*$/)?.[0] ?? "";
+  const core = text.trim();
+  const translated = engineeringBn[core];
+  if (translated !== undefined) return left + translated + right;
+  // Only visible output strings are localized; never transform internal numeric inputs.
+  if (/^\d{1,2}:\d{2} (?:AM|PM)$/.test(core)) {
+    const match = core.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/)!;
+    const hour = Number(match[1]);
+    const period = match[3] === "AM" ? (hour < 6 || hour === 12 ? "রাত" : "সকাল") : (hour === 12 ? "দুপুর" : hour < 6 ? "বিকেল" : "রাত");
+    return left + period + " " + toBanglaDigits(match[1] + ":" + match[2]) + right;
+  }
+  if (/^\d{1,2} (?:AM|PM)$/.test(core)) {
+    const match = core.match(/^(\d{1,2}) (AM|PM)$/)!;
+    const hour = Number(match[1]);
+    const period = match[2] === "AM" ? (hour < 6 || hour === 12 ? "রাত" : "সকাল") : (hour === 12 ? "দুপুর" : hour < 6 ? "বিকেল" : "সন্ধ্যা");
+    return left + period + " " + toBanglaDigits(match[1]) + right;
+  }
+  // Keep internationally recognized technical symbols; change only digits.
+  if (/^(?:[\d.,%+\- ]+|[\d., ]+\s*(?:kW|kWh|kWp|W|h|sq ft)(?:\s+load)?)$/.test(core)) {
+    return left + toBanglaDigits(core).replace(/\bload$/, "লোড") + right;
+  }
+  // Dynamic roof calculations: preserve numeric quantities and technical units.
+  if (core.startsWith("Area-based theoretical capacity")) return left + (engineeringBn[core] ?? core) + right;
+  if (core.includes(" usable roof assumed. Theoretical potential:")) {
+    return left + toBanglaDigits(core.replace(" usable roof assumed. Theoretical potential:", " ছাদের ব্যবহারযোগ্য অংশ ধরা হয়েছে। তাত্ত্বিক সম্ভাবনা:")
+       .replace(" Whole-panel count uses ", " পূর্ণ প্যানেলের হিসাবে ব্যবহার করা হয়েছে ")
+       .replace(" modules and rounds down; actual physical fit needs panel dimensions and a site survey.", " মডিউল; প্রকৃত বিন্যাসে প্যানেলের মাপ ও সাইট জরিপ প্রয়োজন।")) + right;
+  }
+  return text;
+}
+
+/** Translate text nodes only, never attributes/data keys/values. */
+export function translateEngineeringDom(root: HTMLElement, locale: string): void {
+  if (locale !== "bn") return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  for (const node of nodes) {
+    if (!node.parentElement || node.parentElement.closest("script,style,textarea")) continue;
+    const next = translateEngineeringText(node.data, locale);
+    if (next !== node.data) node.data = next;
+  }
+}
+
+/** Produces translated initial HTML to avoid a flash of English in Bangla mode. */
+export function translateEngineeringMarkup(html: string, locale: string): string {
+  if (locale !== "bn") return html;
+  return html.replace(/>([^<>]+)</g, (_match, raw: string) => {
+    const decoded = raw.replace(/&amp;/g, "&");
+    const translated = translateEngineeringText(decoded, locale);
+    return ">" + (translated === decoded ? raw : translated) + "<";
+  });
+}
