@@ -640,7 +640,7 @@ export function useBuildYourSystemNumberOverlays(
 
     function refresh() {
       scheduled = false;
-      if (disposed) return;
+      if (disposed || !root) return;
       const inputs = new Set(root.querySelectorAll<HTMLInputElement>('input[type="number"]'));
       document.querySelectorAll<HTMLElement>('.bysContactBackdrop,.bysPickerBackdrop')
         .forEach(portal => portal.querySelectorAll<HTMLInputElement>('input[type="number"]')
