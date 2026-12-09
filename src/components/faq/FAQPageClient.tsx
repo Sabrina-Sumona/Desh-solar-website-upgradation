@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { type FormEvent, useMemo, useState } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { faqBn } from "@/components/i18n/FAQPageText";
+import "@/styles/faq-bangla.css";
 
 type FaqCategory =
   | "All"
@@ -168,6 +171,10 @@ const faqItems: FaqItem[] = [
 ];
 
 export default function FAQPageClient() {
+  const { locale } = useLocale();
+  const bn = locale === "bn";
+  const t = (value: string) => bn ? (faqBn[value] ?? value) : value;
+  const digits = (value: string | number) => bn ? String(value).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : String(value);
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("All");
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -188,9 +195,11 @@ export default function FAQPageClient() {
         item.answer.toLowerCase().includes(term) ||
         item.category.toLowerCase().includes(term);
 
-      return matchesCategory && matchesSearch;
+      const matchesBanglaSearch = bn && (!term || [item.category, item.question, item.answer]
+        .some((value) => t(value).toLowerCase().includes(term)));
+      return matchesCategory && (matchesSearch || matchesBanglaSearch);
     });
-  }, [activeCategory, search]);
+  }, [activeCategory, search, bn]);
 
   const submitFaqSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -218,57 +227,56 @@ export default function FAQPageClient() {
   };
 
   return (
-    <div className="faqPage">
+    <div className="faqPage" data-faq-lang={locale}>
       <main className="faqMain">
         <section className="faqHero">
           <div className="faqHeroCopy">
-            <div className="faqEyebrow">Desh Solar FAQ</div>
+            <div className="faqEyebrow">{t("Desh Solar FAQ")}</div>
 
             <h1>
-              Answers before you <span>need to ask.</span>
+              {t("Answers before you")} <span>{t("need to ask.")}</span>
             </h1>
 
             <p>
-              Find clear answers about products, solar planning, delivery,
-              warranty, returns and customer support.
+              {t("Find clear answers about products, solar planning, delivery, warranty, returns and customer support.")}
             </p>
 
             <div className="faqHeroActions">
               <Link className="faqPrimaryBtn" href="/customer-support">
-                Customer Support →
+                {t("Customer Support →")}
               </Link>
               <Link className="faqSecondaryBtn" href="/contact">
-                Contact Desh Solar →
+                {t("Contact Desh Solar →")}
               </Link>
             </div>
           </div>
 
           <div className="faqHeroPanel">
             <div className="faqHeroPanelHead">
-              <small>Quick Information</small>
-              <b>Useful details at a glance.</b>
+              <small>{t("Quick Information")}</small>
+              <b>{t("Useful details at a glance.")}</b>
             </div>
 
             <div className="faqQuickFacts">
               <article>
-                <span>01</span>
-                <small>Customer Service</small>
-                <b>10:00 AM – 11:00 PM</b>
-                <p>7 days a week</p>
+                <span>{digits("01")}</span>
+                <small>{t("Customer Service")}</small>
+                <b>{t("10:00 AM – 11:00 PM")}</b>
+                <p>{t("7 days a week")}</p>
               </article>
 
               <article>
-                <span>02</span>
-                <small>Delivery</small>
-                <b>Across Bangladesh</b>
-                <p>Published estimate: 2–5 business days</p>
+                <span>{digits("02")}</span>
+                <small>{t("Delivery")}</small>
+                <b>{t("Across Bangladesh")}</b>
+                <p>{t("Published estimate: 2–5 business days")}</p>
               </article>
 
               <article>
-                <span>03</span>
-                <small>Hotlines</small>
-                <b>0255-168220</b>
-                <p>01754-477488</p>
+                <span>{digits("03")}</span>
+                <small>{t("Hotlines")}</small>
+                <b>{t("0255-168220")}</b>
+                <p>{t("01754-477488")}</p>
               </article>
             </div>
           </div>
@@ -277,13 +285,12 @@ export default function FAQPageClient() {
         <section className="faqBrowser">
           <div className="faqSectionIntro">
             <div>
-              <div className="faqEyebrow">Browse Questions</div>
-              <h2>Find the information you need.</h2>
+              <div className="faqEyebrow">{t("Browse Questions")}</div>
+              <h2>{t("Find the information you need.")}</h2>
             </div>
 
             <p>
-              Choose a topic or search across all questions. Open only the
-              answer you need.
+              {t("Choose a topic or search across all questions. Open only the answer you need.")}
             </p>
           </div>
 
@@ -294,17 +301,17 @@ export default function FAQPageClient() {
               role="search"
             >
               <input
-                aria-label="Search frequently asked questions"
+                aria-label={bn ? "সাধারণ প্রশ্ন খুঁজুন" : "Search frequently asked questions"}
                 autoComplete="off"
                 onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="Search delivery, warranty, inverter, support..."
+                placeholder={t("Search delivery, warranty, inverter, support...")}
                 type="search"
                 value={searchInput}
               />
 
               {searchInput && (
                 <button
-                  aria-label="Remove last search character"
+                  aria-label={bn ? "শেষ অক্ষর মুছুন" : "Remove last search character"}
                   className="faqSearchClear"
                   onClick={removeLastSearchCharacter}
                   type="button"
@@ -314,7 +321,7 @@ export default function FAQPageClient() {
               )}
 
               <button
-                aria-label="Search FAQs"
+                aria-label={bn ? "প্রশ্ন খুঁজুন" : "Search FAQs"}
                 className="faqSearchSubmit"
                 type="submit"
               >
@@ -330,16 +337,15 @@ export default function FAQPageClient() {
 
             {search && (
               <div className="faqSearchFeedback">
-                <small>Search results</small>
+                <small>{t("Search results")}</small>
                 <b>
-                  {filteredFaqs.length} match{filteredFaqs.length === 1 ? "" : "es"} for
-                  “{search}”
+                  {digits(filteredFaqs.length)} {bn ? "টি ফলাফল পাওয়া গেছে" : `match${filteredFaqs.length === 1 ? "" : "es"} for`} “{search}”
                 </b>
               </div>
             )}
           </div>
 
-          <div className="faqCategoryTabs" aria-label="FAQ categories">
+          <div className="faqCategoryTabs" aria-label={bn ? "প্রশ্নের বিষয়সমূহ" : "FAQ categories"}>
             {categories.map((category) => (
               <button
                 className={activeCategory === category ? "active" : ""}
@@ -347,15 +353,15 @@ export default function FAQPageClient() {
                 onClick={() => chooseCategory(category)}
                 type="button"
               >
-                <span>{category}</span>
-                <small>{categoryCount(category)}</small>
+                <span>{t(category)}</span>
+                <small>{digits(categoryCount(category))}</small>
               </button>
             ))}
           </div>
 
           <div className="faqContentShell">
             <aside className="faqCategoryRail">
-              <small>FAQ Topics</small>
+              <small>{t("FAQ Topics")}</small>
 
               {categories.map((category, index) => (
                 <button
@@ -364,30 +370,28 @@ export default function FAQPageClient() {
                   onClick={() => chooseCategory(category)}
                   type="button"
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <b>{category}</b>
-                  <small>{categoryCount(category)}</small>
+                  <span>{digits(String(index + 1).padStart(2, "0"))}</span>
+                  <b>{t(category)}</b>
+                  <small>{digits(categoryCount(category))}</small>
                 </button>
               ))}
 
               <div className="faqRailHelp">
                 <span>?</span>
-                <b>Still need help?</b>
+                <b>{t("Still need help?")}</b>
                 <p>
-                  Use the guided Customer Support Center for product, system,
-                  warranty, installation or order assistance.
+                  {t("Use the guided Customer Support Center for product, system, warranty, installation or order assistance.")}
                 </p>
-                <Link href="/customer-support">Open Support →</Link>
+                <Link href="/customer-support">{t("Open Support →")}</Link>
               </div>
             </aside>
 
             <div className="faqListColumn">
               <div className="faqResultsBar">
                 <div>
-                  <small>Showing</small>
+                  <small>{t("Showing")}</small>
                   <b>
-                    {filteredFaqs.length} question
-                    {filteredFaqs.length === 1 ? "" : "s"}
+                    {digits(filteredFaqs.length)} {bn ? "টি প্রশ্ন" : `question${filteredFaqs.length === 1 ? "" : "s"}`}
                   </b>
                 </div>
 
@@ -401,7 +405,7 @@ export default function FAQPageClient() {
                     }}
                     type="button"
                   >
-                    Clear filters
+                    {t("Clear filters")}
                   </button>
                 )}
               </div>
@@ -425,12 +429,12 @@ export default function FAQPageClient() {
                           type="button"
                         >
                           <span className="faqQuestionNumber">
-                            {String(index + 1).padStart(2, "0")}
+                            {digits(String(index + 1).padStart(2, "0"))}
                           </span>
 
                           <span className="faqQuestionText">
-                            <small>{item.category}</small>
-                            <b>{item.question}</b>
+                            <small>{t(item.category)}</small>
+                            <b>{t(item.question)}</b>
                           </span>
 
                           <span className="faqToggle" aria-hidden="true">
@@ -440,11 +444,11 @@ export default function FAQPageClient() {
 
                         <div className="faqAnswer">
                           <div>
-                            <p>{item.answer}</p>
+                            <p>{t(item.answer)}</p>
 
                             {item.link && (
                               <Link href={item.link.href}>
-                                {item.link.label}
+                                {t(item.link.label)}
                               </Link>
                             )}
                           </div>
@@ -456,10 +460,9 @@ export default function FAQPageClient() {
               ) : (
                 <div className="faqEmptyState">
                   <span>⌕</span>
-                  <h3>No matching questions found.</h3>
+                  <h3>{t("No matching questions found.")}</h3>
                   <p>
-                    Try a different keyword or clear the current category
-                    filter.
+                    {t("Try a different keyword or clear the current category filter.")}
                   </p>
                   <button
                     onClick={() => {
@@ -468,7 +471,7 @@ export default function FAQPageClient() {
                     }}
                     type="button"
                   >
-                    Show All FAQs →
+                    {t("Show All FAQs →")}
                   </button>
                 </div>
               )}
@@ -478,41 +481,39 @@ export default function FAQPageClient() {
 
         <section className="faqHelpSection">
           <div>
-            <div className="faqEyebrow">Need More Help?</div>
-            <h2>Move from an answer to the right next step.</h2>
+            <div className="faqEyebrow">{t("Need More Help?")}</div>
+            <h2>{t("Move from an answer to the right next step.")}</h2>
             <p>
-              For a product question, project consultation or an existing
-              system issue, use the dedicated path instead of starting from
-              scratch.
+              {t("For a product question, project consultation or an existing system issue, use the dedicated path instead of starting from scratch.")}
             </p>
           </div>
 
           <div className="faqHelpGrid">
             <Link href="/products">
-              <span>01</span>
-              <b>Browse Products</b>
-              <small>Panels, inverters, batteries and systems.</small>
+              <span>{digits("01")}</span>
+              <b>{t("Browse Products")}</b>
+              <small>{t("Panels, inverters, batteries and systems.")}</small>
               <i>→</i>
             </Link>
 
             <Link href="/build-your-system">
-              <span>02</span>
-              <b>Build Your System</b>
-              <small>Create a preliminary solar-system profile.</small>
+              <span>{digits("02")}</span>
+              <b>{t("Build Your System")}</b>
+              <small>{t("Create a preliminary solar-system profile.")}</small>
               <i>→</i>
             </Link>
 
             <Link href="/customer-support">
-              <span>03</span>
-              <b>Customer Support</b>
-              <small>Product, system, warranty and order assistance.</small>
+              <span>{digits("03")}</span>
+              <b>{t("Customer Support")}</b>
+              <small>{t("Product, system, warranty and order assistance.")}</small>
               <i>→</i>
             </Link>
 
             <Link href="/contact">
-              <span>04</span>
-              <b>Contact Desh Solar</b>
-              <small>Product inquiry, project planning or office visit.</small>
+              <span>{digits("04")}</span>
+              <b>{t("Contact Desh Solar")}</b>
+              <small>{t("Product inquiry, project planning or office visit.")}</small>
               <i>→</i>
             </Link>
           </div>
@@ -520,9 +521,9 @@ export default function FAQPageClient() {
       </main>
 
       <section className="faqFutureBand">
-        <div className="countryMark">BD</div>
-        <small>Desh Solar • Bangladesh</small>
-        <h2>POWERING BANGLADESH FORWARD.</h2>
+        <div className="countryMark">{t("BD")}</div>
+        <small>{t("Desh Solar • Bangladesh")}</small>
+        <h2>{t("POWERING BANGLADESH FORWARD.")}</h2>
       </section>
     </div>
   );

@@ -1,0 +1,27 @@
+/* Bilingual FAQ: only adjust Bengali layout; preserve English typography. */
+.faqPage[data-faq-lang="bn"] .faqHero h1,
+.faqPage[data-faq-lang="bn"] .faqSectionIntro h2,
+.faqPage[data-faq-lang="bn"] .faqHelpSection h2,
+.faqPage[data-faq-lang="bn"] .faqFutureBand h2 {
+  line-height: 1.38 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+}
+.faqPage[data-faq-lang="bn"] .faqQuestionText b,
+.faqPage[data-faq-lang="bn"] .faqHeroPanel b,
+.faqPage[data-faq-lang="bn"] .faqHelpGrid b,
+.faqPage[data-faq-lang="bn"] .faqRailHelp b {
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+}
+.faqPage[data-faq-lang="bn"] .faqQuestionText,
+.faqPage[data-faq-lang="bn"] .faqAnswer,
+.faqPage[data-faq-lang="bn"] .faqHelpGrid a {
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .faqPage[data-faq-lang="bn"] .faqHero h1 { font-size: clamp(2.1rem, 8vw, 3.8rem) !important; }
+  .faqPage[data-faq-lang="bn"] .faqSectionIntro h2,
+  .faqPage[data-faq-lang="bn"] .faqHelpSection h2 { font-size: clamp(1.8rem, 6vw, 3rem) !important; }
+}
