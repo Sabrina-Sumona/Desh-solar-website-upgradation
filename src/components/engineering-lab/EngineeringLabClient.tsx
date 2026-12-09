@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { translateEngineeringText, translateEngineeringDom, translateEngineeringMarkup } from "@/components/i18n/EngineeringLabText";
+import "@/styles/engineering-lab-bangla-inputs.css";
 import "@/styles/engineering-lab-bangla.css";
 import { calculatePreliminaryRoof, suggestedUsableRoofPercent } from "@/lib/deshsolar/roofSizing";
 
@@ -959,9 +960,46 @@ export default function EngineeringLabClient() {
     });
     showTopic("panel");
 
+    // Bengali numeral display layer: keep native type=number values in ASCII so
+    // calculator formulas, steps, browser validation, and event handlers stay intact.
+    // On focus, reveal native digits for reliable keyboard/spinner editing.
+    const bengaliDigits = "০১২৩৪৫৬৭৮৯";
+    const refreshBanglaInput = (input: HTMLInputElement) => {
+      const display = input.parentElement?.querySelector<HTMLElement>(
+        ":scope > .engineeringLabBnNumericDisplay",
+      );
+      if (display) {
+        display.textContent = input.value.replace(/[0-9]/g, (digit) => bengaliDigits[Number(digit)]);
+      }
+    };
+    const onNumericInput = (event: Event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.type === "number") {
+        refreshBanglaInput(input);
+      }
+    };
+    if (locale === "bn") {
+      root.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach((input) => {
+        const wrapper = document.createElement("span");
+        wrapper.className = "engineeringLabBnNumericWrap";
+        const display = document.createElement("span");
+        display.className = "engineeringLabBnNumericDisplay";
+        display.setAttribute("aria-hidden", "true");
+        input.parentNode?.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+        wrapper.appendChild(display);
+        refreshBanglaInput(input);
+      });
+      // Capture changes even if individual calculator handlers are replaced.
+      root.addEventListener("input", onNumericInput, true);
+      root.addEventListener("change", onNumericInput, true);
+    }
+
     translateEngineeringDom(root, locale);
 
     return () => {
+      root.removeEventListener("input", onNumericInput, true);
+      root.removeEventListener("change", onNumericInput, true);
       translateChanges.disconnect();
       window.removeEventListener("hashchange", handleHashChange);
     };

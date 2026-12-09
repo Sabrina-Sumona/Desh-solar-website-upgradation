@@ -1,0 +1,33 @@
+/* Display Bengali digits for Engineering Lab number inputs while preserving
+   the original numeric DOM values for calculations and browser validation. */
+.engineeringLabRoot[data-locale="bn"] .engineeringLabBnNumericWrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+.engineeringLabRoot[data-locale="bn"] .engineeringLabBnNumericWrap > input[type="number"] {
+  display: block;
+  width: 100%;
+  color: transparent;
+}
+.engineeringLabRoot[data-locale="bn"] .engineeringLabBnNumericDisplay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 11px;
+  pointer-events: none;
+  color: #e7eef1;
+  font-size: 10px;
+  font-variant-numeric: normal;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.engineeringLabRoot[data-locale="bn"] .engineeringLabBnNumericWrap:focus-within > input[type="number"] {
+  color: #e7eef1;
+}
+.engineeringLabRoot[data-locale="bn"] .engineeringLabBnNumericWrap:focus-within > .engineeringLabBnNumericDisplay {
+  visibility: hidden;
+}
