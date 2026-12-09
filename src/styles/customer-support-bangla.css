@@ -1,0 +1,8 @@
+/* Phase 5H: Bengali-only typography; do not change English layout. */
+.customerSupportPrototype[data-locale="bn"] :is(h1,h2,h3,.supportSectionHead h2,.supportStepHead h2) {
+  line-height: 1.38; letter-spacing: 0; overflow-wrap: anywhere;
+}
+.customerSupportPrototype[data-locale="bn"] :is(.supportTypeCard,.issueCard,.supportFlowNode,.reviewCard,.supportNavBtn,.supportFaqCard) {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.customerSupportPrototype[data-locale="bn"] :is(button,label,p,b,small) { line-height: 1.5; }

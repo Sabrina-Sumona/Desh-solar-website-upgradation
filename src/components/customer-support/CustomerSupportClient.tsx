@@ -1,6 +1,8 @@
 "use client";
 
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useCustomerSupportLocalization } from "@/components/i18n/CustomerSupportText";
+import "@/styles/customer-support-bangla.css";
 
 type SupportType =
   | "System Support"
@@ -240,6 +242,8 @@ const initialForm: FormState = {
 };
 
 export default function CustomerSupportClient() {
+  const localizationRootRef = useRef<HTMLDivElement | null>(null);
+  const currentLocale = useCustomerSupportLocalization(localizationRootRef);
   const wizardRef = useRef<HTMLElement | null>(null);
   const mobileStepTrackRef = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState(0);
@@ -584,7 +588,7 @@ export default function CustomerSupportClient() {
   const descriptionDisplay = form.description.trim() || "No description yet.";
 
   return (
-    <div className="customerSupportPrototype">
+    <div className="customerSupportPrototype" data-locale={currentLocale} ref={localizationRootRef}>
       <div className="supportCenterPage">
         <section className="supportHero">
           <div>
@@ -791,7 +795,7 @@ export default function CustomerSupportClient() {
                     value={form.product}
                   >
                     {productOptions.map((option) => (
-                      <option key={option}>{option}</option>
+                      <option key={option} value={option}>{option}</option>
                     ))}
                   </select>
                 </div>
@@ -804,7 +808,7 @@ export default function CustomerSupportClient() {
                     value={form.brand}
                   >
                     {brandOptions.map((option) => (
-                      <option key={option}>{option}</option>
+                      <option key={option} value={option}>{option}</option>
                     ))}
                   </select>
                 </div>
