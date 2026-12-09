@@ -1,7 +1,7 @@
 "use client";
 
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
-import { useCustomerSupportLocalization } from "@/components/i18n/CustomerSupportText";
+import { useCustomerSupportLocalization, supportVisibleText, supportVisibleCount } from "@/components/i18n/CustomerSupportText";
 import "@/styles/customer-support-bangla.css";
 
 type SupportType =
@@ -696,7 +696,7 @@ export default function CustomerSupportClient() {
         <div className="supportMobileProgress">
           <div className="supportMobileProgressTop">
             <span>Customer Care</span>
-            <b>Step {step + 1} of 6</b>
+            <b>{supportVisibleText(`Step ${step + 1} of 6`, currentLocale)}</b>
           </div>
 
           <div className="supportMobileBar">
@@ -770,7 +770,7 @@ export default function CustomerSupportClient() {
                     type="button"
                   >
                     <b>{title}</b>
-                    <small>{text}</small>
+                    <small>{supportVisibleText(text, currentLocale)}</small>
                   </button>
                 ))}
               </div>
@@ -967,7 +967,7 @@ export default function CustomerSupportClient() {
                     />
                     <span>
                       <b>{title}</b>
-                      <small>{text}</small>
+                      <small>{supportVisibleText(text, currentLocale)}</small>
                     </span>
                   </label>
                 ))}
@@ -1042,8 +1042,8 @@ export default function CustomerSupportClient() {
                 <div className="reviewCard"><small>Brand / Model</small><b>{form.brand} • {modelDisplay}</b></div>
                 <div className="reviewCard"><small>Error Code</small><b>{errorDisplay}</b></div>
                 <div className="reviewCard"><small>Urgency</small><b>{urgency}</b></div>
-                <div className="reviewCard"><small>Evidence</small><b>{evidenceCount} file{evidenceCount === 1 ? "" : "s"}</b></div>
-                <div className="reviewCard"><small>Quick Checks</small><b>{checkedItems.length} completed</b></div>
+                <div className="reviewCard"><small>Evidence</small><b>{supportVisibleCount(evidenceCount, "files", currentLocale)}</b></div>
+                <div className="reviewCard"><small>Quick Checks</small><b>{supportVisibleCount(checkedItems.length, "completed", currentLocale)}</b></div>
               </div>
 
               <div className="reviewDescription">
@@ -1075,7 +1075,7 @@ export default function CustomerSupportClient() {
                     className="supportInput"
                     id="supportCustomerPhone"
                     onChange={(event) => setCustomerPhone(event.target.value)}
-                    placeholder="01XXXXXXXXX"
+                    placeholder={currentLocale === "bn" ? "০১XXXXXXXXX" : "01XXXXXXXXX"}
                     required
                     type="tel"
                     value={customerPhone}
@@ -1172,7 +1172,7 @@ export default function CustomerSupportClient() {
               <button disabled={step === 0} onClick={() => goToStep(step - 1)} type="button">
                 ← Back
               </button>
-              <span className="supportStepCount">Step {step + 1} of 6</span>
+              <span className="supportStepCount">{supportVisibleText(`Step ${step + 1} of 6`, currentLocale)}</span>
               {step < 5 && (
                 <button className="primary" onClick={continueStep} type="button">
                   Continue →
@@ -1196,7 +1196,7 @@ export default function CustomerSupportClient() {
               <div className="summaryMetric"><span>Model</span><b>{modelDisplay}</b></div>
               <div className="summaryMetric"><span>Error</span><b>{errorDisplay}</b></div>
               <div className="summaryMetric"><span>Urgency</span><b>{urgency}</b></div>
-              <div className="summaryMetric"><span>Evidence</span><b>{evidenceCount} file{evidenceCount === 1 ? "" : "s"}</b></div>
+              <div className="summaryMetric"><span>Evidence</span><b>{supportVisibleCount(evidenceCount, "files", currentLocale)}</b></div>
             </div>
             <div className="summaryHelp">
               <small>Best next action</small>

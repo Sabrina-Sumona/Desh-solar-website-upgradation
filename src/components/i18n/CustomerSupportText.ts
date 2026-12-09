@@ -219,6 +219,72 @@ const messages: Record<string, string> = {
   "Do you deliver outside Dhaka?": "ঢাকার বাইরেও কি ডেলিভারি হয়?",
   "Are products genuine?": "পণ্যগুলো কি আসল?",
   "When is support available?": "কখন সহায়তা পাওয়া যায়?",
+  "System has power but loads are not receiving AC output.": "সিস্টেমে বিদ্যুৎ আছে, কিন্তু সংযুক্ত যন্ত্রে এসি আউটপুট পৌঁছাচ্ছে না।",
+  "PV input appears absent or unexpectedly low.": "সোলার প্যানেল থেকে ইনপুট পাওয়া যাচ্ছে না অথবা অস্বাভাবিকভাবে কম।",
+  "System is generating but performance seems lower than expected.": "সিস্টেম বিদ্যুৎ উৎপাদন করছে, কিন্তু উৎপাদন প্রত্যাশার চেয়ে কম।",
+  "System operates but monitoring or communication is unavailable.": "সিস্টেম চলছে, কিন্তু মনিটরিং বা যোগাযোগ ব্যবস্থা কাজ করছে না।",
+  "The individual product appears completely off.": "নির্দিষ্ট পণ্যটি সম্পূর্ণ বন্ধ বলে মনে হচ্ছে।",
+  "A display or app shows an error, alarm or warning.": "ডিসপ্লে বা অ্যাপে ত্রুটি, অ্যালার্ম বা সতর্কবার্তা দেখা যাচ্ছে।",
+  "Product is on but not providing expected output.": "পণ্যটি চালু আছে, কিন্তু প্রত্যাশিত আউটপুট দিচ্ছে না।",
+  "Wi-Fi, Bluetooth, app or monitoring is not working.": "Wi-Fi, Bluetooth, অ্যাপ বা মনিটরিং কাজ করছে না।",
+  "The issue does not match the common categories.": "সমস্যাটি সাধারণ কোনো শ্রেণিতে পড়ছে না।",
+  "Product is no longer operating as expected.": "পণ্যটি আগের মতো কাজ করছে না।",
+  "Product works but performance appears abnormal.": "পণ্যটি চলছে, কিন্তু কার্যক্ষমতা অস্বাভাবিক মনে হচ্ছে।",
+  "Visible product issue may require review.": "পণ্যের দৃশ্যমান সমস্যাটি যাচাই করা দরকার হতে পারে।",
+  "Need guidance about warranty information or documentation.": "ওয়ারেন্টি তথ্য বা কাগজপত্র সম্পর্কে নির্দেশনা দরকার।",
+  "Prepare product and purchase information for review.": "যাচাইয়ের জন্য পণ্য ও ক্রয়ের তথ্য প্রস্তুত রাখুন।",
+  "Concern with system installation or site work.": "সিস্টেম স্থাপন বা স্থাপনস্থলের কাজ নিয়ে সমস্যা।",
+  "Need inspection or maintenance guidance.": "পরিদর্শন বা রক্ষণাবেক্ষণ সম্পর্কে নির্দেশনা দরকার।",
+  "Visible cable-routing, mounting or structure concern.": "দৃশ্যমান তারের সংযোগপথ, মাউন্টিং বা কাঠামোগত সমস্যা।",
+  "System works but performance differs from expectation.": "সিস্টেম চলছে, কিন্তু কার্যক্ষমতা প্রত্যাশামতো নয়।",
+  "Want to modify or expand an installed system.": "স্থাপিত সিস্টেমে পরিবর্তন বা সম্প্রসারণ করতে চান।",
+  "Delivery has not arrived within expected timeframe.": "প্রত্যাশিত সময়ের মধ্যে পণ্য পৌঁছায়নি।",
+  "Delivered item appears incorrect or damaged.": "পৌঁছানো পণ্যটি ভুল বা ক্ষতিগ্রস্ত মনে হচ্ছে।",
+  "Need current return/refund direction.": "পণ্য ফেরত বা অর্থ ফেরতের বর্তমান নিয়ম জানতে চান।",
+  "Need help with purchase documentation.": "ক্রয়ের কাগজপত্র নিয়ে সহায়তা দরকার।",
+  "Want a complete-system recommendation.": "সম্পূর্ণ সোলার সিস্টেমের সুপারিশ চান।",
+  "Want to understand whether products should be evaluated together.": "পণ্যগুলোর পারস্পরিক সামঞ্জস্য যাচাই করতে চান।",
+  "Record battery/BMS display status": "ব্যাটারি / BMS ডিসপ্লের অবস্থা লিখুন",
+  "Note status text/code without opening the enclosure.": "কভার না খুলেই দেখানো অবস্থা বা কোড লিখে রাখুন।",
+  "Confirm whether normal battery indicators are powered": "ব্যাটারির স্বাভাবিক নির্দেশক বাতিগুলো চালু আছে কি না দেখুন",
+  "Observation only.": "শুধু নিরাপদে পর্যবেক্ষণ করুন।",
+  "Record inverter battery status": "ইনভার্টারে ব্যাটারির অবস্থা লিখুন",
+  "If visible in the normal display/app.": "স্বাভাবিক ডিসপ্লে বা অ্যাপে দেখা গেলে লিখুন।",
+  "Take a clear product-label photo": "পণ্যের লেবেলের স্পষ্ট ছবি তুলুন",
+  "Model and serial help identify the product.": "মডেল ও সিরিয়াল নম্বর পণ্য শনাক্ত করতে সহায়তা করে।",
+  "Record exact inverter error/status code": "ইনভার্টারের সঠিক ত্রুটি / স্ট্যাটাস কোড লিখুন",
+  "Use the normal display/app only.": "শুধু স্বাভাবিক ডিসপ্লে বা অ্যাপ ব্যবহার করুন।",
+  "Note whether the display is powered": "ডিসপ্লে চালু আছে কি না লিখুন",
+  "Helps separate monitoring/output from shutdown issues.": "মনিটরিং / আউটপুটের সমস্যা ও বন্ধ থাকার সমস্যা আলাদা করতে সাহায্য করে।",
+  "Record PV, battery and AC status shown normally": "ডিসপ্লেতে দেখানো PV, ব্যাটারি ও AC অবস্থা লিখুন",
+  "Take a photo of the inverter label": "ইনভার্টারের লেবেলের ছবি তুলুন",
+  "Useful for model/serial identification.": "মডেল / সিরিয়াল শনাক্ত করতে সহায়ক।",
+  "Note approximate time and weather": "আনুমানিক সময় ও আবহাওয়া লিখুন",
+  "Solar output naturally changes with irradiance.": "সূর্যের আলোর তীব্রতা অনুযায়ী সোলার আউটপুট পরিবর্তিত হয়।",
+  "Record PV power shown by the normal interface": "স্বাভাবিক ডিসপ্লেতে দেখানো PV পাওয়ার লিখুন",
+  "Do not access PV wiring.": "PV তার বা সংযোগ স্পর্শ করবেন না।",
+  "Observe visible shading from a safe location": "নিরাপদ স্থান থেকে দৃশ্যমান ছায়া পর্যবেক্ষণ করুন",
+  "Trees/buildings can affect generation.": "গাছ বা ভবনের ছায়ায় উৎপাদন কমতে পারে।",
+  "Take a monitoring screenshot": "মনিটরিং স্ক্রিনশট নিন",
+  "Time-stamped performance context can help.": "সময়সহ কার্যক্ষমতার তথ্য সহায়ক হতে পারে।",
+  "Prepare order/invoice number": "অর্ডার / ইনভয়েস নম্বর প্রস্তুত রাখুন",
+  "Helps locate the transaction.": "লেনদেন খুঁজে পেতে সাহায্য করে।",
+  "Confirm delivery phone and district": "ডেলিভারির ফোন নম্বর ও জেলা নিশ্চিত করুন",
+  "Useful for delivery questions.": "ডেলিভারির প্রশ্নে সহায়ক।",
+  "Photograph packaging if visibly damaged": "প্যাকেট ক্ষতিগ্রস্ত হলে ছবি তুলুন",
+  "Preserve evidence before unpacking.": "প্যাকেট খোলার আগে প্রমাণ সংরক্ষণ করুন।",
+  "Keep original packaging/documents": "মূল প্যাকেট ও কাগজপত্র রাখুন",
+  "Can matter for return/warranty review.": "পণ্য ফেরত বা ওয়ারেন্টি যাচাইয়ে দরকার হতে পারে।",
+  "Record the exact symptom": "সমস্যার সুনির্দিষ্ট লক্ষণ লিখুন",
+  "What changed and when?": "কী পরিবর্তন হয়েছে এবং কখন?",
+  "Record any error/status code": "যেকোনো ত্রুটি / স্ট্যাটাস কোড লিখুন",
+  "Exact codes are useful.": "সঠিক কোডগুলো গুরুত্বপূর্ণ।",
+  "Prepare model and serial if available": "থাকলে মডেল ও সিরিয়াল নম্বর প্রস্তুত করুন",
+  "Helps identify the correct path.": "উপযুক্ত সহায়তার পথ শনাক্ত করতে সাহায্য করে।",
+  "Take a clear display/product-label photo": "ডিসপ্লে / পণ্যের লেবেলের স্পষ্ট ছবি তুলুন",
+  "Do not open equipment.": "যন্ত্রপাতি খুলবেন না।",
+  "0 files": "০টি ফাইল",
+  "0 completed": "০টি সম্পন্ন",
 };
 
 const reversed = new Map<string, string>();
@@ -301,4 +367,14 @@ export function useCustomerSupportLocalization(rootRef: RefObject<HTMLDivElement
     };
   }, [locale, rootRef]);
   return locale;
+}
+
+// Directly render dynamic labels without touching state keys or submitted data.
+export function supportVisibleText(value: string, locale: string): string {
+  return translateLabel(value, locale === "bn");
+}
+
+export function supportVisibleCount(count: number, kind: "files" | "completed", locale: string): string {
+  if (locale !== "bn") return kind === "files" ? `${count} file${count === 1 ? "" : "s"}` : `${count} completed`;
+  return kind === "files" ? `${bnDigits(String(count))}টি ফাইল` : `${bnDigits(String(count))}টি সম্পন্ন`;
 }
