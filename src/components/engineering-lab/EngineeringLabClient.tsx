@@ -272,11 +272,23 @@ type TopicInfo = {
 };
 
 export default function EngineeringLabClient() {
+  const { locale } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+
+    // React renders localized initial HTML; calculator handlers update the DOM.
+    // Observe only visible text changes so dynamic results stay localized.
+    const translateChanges = new MutationObserver(() => {
+      translateEngineeringDom(root, locale);
+    });
+    translateChanges.observe(root, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
 
     const $ = <T extends Element = HTMLElement>(selector: string) =>
       root.querySelector(selector) as T | null;
@@ -947,11 +959,13 @@ export default function EngineeringLabClient() {
     });
     showTopic("panel");
 
+    translateEngineeringDom(root, locale);
+
     return () => {
       translateChanges.disconnect();
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, []);
+  }, [locale]);
 
   return (
     <div
