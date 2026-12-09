@@ -1944,7 +1944,7 @@ export default function BuildYourSystemClient() {
         </section>
 
         <div className="bysMobileProgress" ref={mobileProgressRef}>
-          <div className="bysMobileProgressTop"><span>Build Your System</span><b>Step {step + 1} of 7</b></div>
+          <div className="bysMobileProgressTop"><span>Build Your System</span><b>{locale === "bn" ? `ধাপ ${new Intl.NumberFormat("bn-BD").format(step + 1)} / ৭` : `Step ${step + 1} of 7`}</b></div>
           <div className="bysMobileProgressBar"><span style={{ width: `${pct}%` }} /></div>
         </div>
 
@@ -2295,7 +2295,7 @@ export default function BuildYourSystemClient() {
 
             <div className="bysFooterNav">
               <button type="button" disabled={step === 0} onClick={() => showStep(step - 1)}>← Back</button>
-              <span className="bysStepCounter">Step {step + 1} of 7</span>
+              <span className="bysStepCounter">{locale === "bn" ? `ধাপ ${new Intl.NumberFormat("bn-BD").format(step + 1)} / ৭` : `Step ${step + 1} of 7`}</span>
               {step !== 6 && <button className="primary" type="button" onClick={() => showStep(step + 1)}>Continue →</button>}
             </div>
           </div>
