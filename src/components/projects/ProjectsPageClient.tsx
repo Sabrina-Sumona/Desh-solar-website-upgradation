@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useProjectsText } from "@/components/i18n/ProjectsPageText";
+import "@/styles/projects-bangla.css";
 
 type ProjectCategory =
   | "all"
@@ -169,6 +171,7 @@ function getSimilarSystemHref(
 }
 
 export default function ProjectsPageClient() {
+  const { t, digits, isBangla } = useProjectsText();
   const [filter, setFilter] = useState<ProjectCategory>("all");
   const [modalProjectId, setModalProjectId] = useState<string | null>(null);
 
@@ -293,38 +296,31 @@ export default function ProjectsPageClient() {
   }, [modalProject]);
 
   return (
-    <div className="projectsPrototype">
+    <div className={`projectsPrototype${isBangla ? " projectsBangla" : ""}`}>
       <main className="projectsPage">
         <section className="projectsHero">
           <div className="projectsHeroCopy">
-            <div className="projectsEyebrow">Our Projects</div>
+            <div className="projectsEyebrow">{t("Our Projects")}</div>
             <h1>
-              Powering a greener <span>Bangladesh.</span>
+              {t("Powering a greener ")}<span>{t("Bangladesh.")}</span>
             </h1>
-            <p>
-              Explore the solar project types Desh Solar is built to support—from
-              residential rooftops and commercial facilities to industrial,
-              agricultural and off-grid energy systems.
-            </p>
+            <p>{t("Explore the solar project types Desh Solar is built to support—from residential rooftops and commercial facilities to industrial, agricultural and off-grid energy systems.")}</p>
           </div>
 
           <div className="projectsHeroStatus">
-            <span>REFERENCE SHOWCASE</span>
-            <b>Real Desh Solar projects will be added here.</b>
-            <p>
-              The current cards demonstrate the approved project-page structure
-              without publishing unverified client, capacity or performance claims.
-            </p>
+            <span>{t("REFERENCE SHOWCASE")}</span>
+            <b>{t("Real Desh Solar projects will be added here.")}</b>
+            <p>{t("The current cards demonstrate the approved project-page structure without publishing unverified client, capacity or performance claims.")}</p>
           </div>
         </section>
 
-        <section className="projectsFilterSection" aria-label="Project categories">
+        <section className="projectsFilterSection" aria-label={t("Project categories")}>
           <div className="projectsFilterIntro">
-            <div className="projectsEyebrow">Project Types</div>
-            <h2>Solar systems in real-world contexts.</h2>
+            <div className="projectsEyebrow">{t("Project Types")}</div>
+            <h2>{t("Solar systems in real-world contexts.")}</h2>
           </div>
 
-          <div className="projectsFilters" role="tablist" aria-label="Filter projects">
+          <div className="projectsFilters" role="tablist" aria-label={t("Filter projects")}>
             {FILTERS.map((item) => (
               <button
                 key={item.key}
@@ -334,7 +330,7 @@ export default function ProjectsPageClient() {
                 role="tab"
                 aria-selected={filter === item.key}
               >
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
           </div>
@@ -352,27 +348,25 @@ export default function ProjectsPageClient() {
                 className="projectCardSelect"
                 type="button"
                 onClick={() => openProjectModal(project.id)}
-                aria-label={`View ${project.title} showcase details`}
+                aria-label={isBangla ? `নমুনা প্রকল্পের বিবরণ দেখুন: ${t(project.title)}` : `View ${project.title} showcase details`}
               >
                 <div className="projectCardImage">
                   <Image
                     src={project.image}
-                    alt={project.alt}
+                    alt={t(project.alt)}
                     fill
                     sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
                   />
-                  <span className="projectReferenceBadge">
-                    Reference Project / Showcase
-                  </span>
+                  <span className="projectReferenceBadge">{t("Reference Project / Showcase")}</span>
                 </div>
 
                 <div className="projectCardBody">
-                  <small>{project.categoryLabel}</small>
-                  <h3>{project.title}</h3>
-                  <p>{project.subtitle}</p>
+                  <small>{t(project.categoryLabel)}</small>
+                  <h3>{t(project.title)}</h3>
+                  <p>{t(project.subtitle)}</p>
                   <div className="projectCardBottom">
-                    <span>Bangladesh • Representative context</span>
-                    <b>View Showcase →</b>
+                    <span>{t("Bangladesh • Representative context")}</span>
+                    <b>{t("View Showcase →")}</b>
                   </div>
                 </div>
               </button>
@@ -382,53 +376,43 @@ export default function ProjectsPageClient() {
 
         <section className="projectProcess">
           <div className="projectProcessCopy">
-            <div className="projectsEyebrow">Project Journey</div>
-            <h2>From site requirement to handover.</h2>
-            <p>
-              The final project case studies can use this same structure when
-              verified Desh Solar project data, photos and specifications are added.
-            </p>
+            <div className="projectsEyebrow">{t("Project Journey")}</div>
+            <h2>{t("From site requirement to handover.")}</h2>
+            <p>{t("The final project case studies can use this same structure when verified Desh Solar project data, photos and specifications are added.")}</p>
           </div>
 
           <div className="projectProcessFlow">
-            <div><span>01</span><b>UNDERSTAND</b><small>Site + energy need</small></div>
+            <div><span>{digits("01")}</span><b>{t("UNDERSTAND")}</b><small>{t("Site + energy need")}</small></div>
             <i>→</i>
-            <div><span>02</span><b>CALCULATE</b><small>Load + generation</small></div>
+            <div><span>{digits("02")}</span><b>{t("CALCULATE")}</b><small>{t("Load + generation")}</small></div>
             <i>→</i>
-            <div><span>03</span><b>ENGINEER</b><small>System architecture</small></div>
+            <div><span>{digits("03")}</span><b>{t("ENGINEER")}</b><small>{t("System architecture")}</small></div>
             <i>→</i>
-            <div><span>04</span><b>SELECT</b><small>Equipment path</small></div>
+            <div><span>{digits("04")}</span><b>{t("SELECT")}</b><small>{t("Equipment path")}</small></div>
             <i>→</i>
-            <div><span>05</span><b>INSTALL</b><small>Site execution</small></div>
+            <div><span>{digits("05")}</span><b>{t("INSTALL")}</b><small>{t("Site execution")}</small></div>
             <i>→</i>
-            <div><span>06</span><b>SUPPORT</b><small>Handover + after-sales</small></div>
+            <div><span>{digits("06")}</span><b>{t("SUPPORT")}</b><small>{t("Handover + after-sales")}</small></div>
           </div>
         </section>
 
         <section className="projectsCta">
           <div>
-            <div className="projectsEyebrow">Plan Your Project</div>
-            <h2>Have a site that needs a solar solution?</h2>
-            <p>
-              Start with your property, energy requirement and backup goal. Desh
-              Solar can then continue the conversation from a clearer project brief.
-            </p>
+            <div className="projectsEyebrow">{t("Plan Your Project")}</div>
+            <h2>{t("Have a site that needs a solar solution?")}</h2>
+            <p>{t("Start with your property, energy requirement and backup goal. Desh Solar can then continue the conversation from a clearer project brief.")}</p>
           </div>
           <div className="projectsCtaActions">
-            <Link className="projectsBtn" href="/build-your-system">
-              Build Your System →
-            </Link>
-            <Link className="projectsBtn secondary" href="/contact">
-              Contact Desh Solar →
-            </Link>
+            <Link className="projectsBtn" href="/build-your-system">{t("Build Your System →")}</Link>
+            <Link className="projectsBtn secondary" href="/contact">{t("Contact Desh Solar →")}</Link>
           </div>
         </section>
       </main>
 
       <section className="projectsFutureBand">
-        <div className="countryMark">BD</div>
-        <small>Desh Solar • Bangladesh</small>
-        <h2>POWERING BANGLADESH FORWARD.</h2>
+        <div className="countryMark">{t("BD")}</div>
+        <small>{t("Desh Solar • Bangladesh")}</small>
+        <h2>{t("POWERING BANGLADESH FORWARD.")}</h2>
       </section>
 
       {modalProject && (
@@ -451,7 +435,7 @@ export default function ProjectsPageClient() {
               className="projectModalClose"
               type="button"
               onClick={closeProjectModal}
-              aria-label="Close project details"
+              aria-label={t("Close project details")}
             >
               ×
             </button>
@@ -459,43 +443,37 @@ export default function ProjectsPageClient() {
             <div className="projectModalVisual">
               <Image
                 src={modalProject.image}
-                alt={modalProject.alt}
+                alt={t(modalProject.alt)}
                 fill
                 sizes="(max-width: 820px) 100vw, 48vw"
                 priority
               />
-              <span className="projectReferenceBadge">
-                Reference Project / Showcase
-              </span>
+              <span className="projectReferenceBadge">{t("Reference Project / Showcase")}</span>
             </div>
 
             <div className="projectModalContent">
               <div className="projectModalTopline">
-                <div className="projectsEyebrow">Project Context</div>
-                <span>{modalProject.categoryLabel}</span>
+                <div className="projectsEyebrow">{t("Project Context")}</div>
+                <span>{t(modalProject.categoryLabel)}</span>
               </div>
 
-              <h2 id="project-modal-title">{modalProject.title}</h2>
-              <p className="projectModalSubtitle">{modalProject.subtitle}</p>
+              <h2 id="project-modal-title">{t(modalProject.title)}</h2>
+              <p className="projectModalSubtitle">{t(modalProject.subtitle)}</p>
 
-              <div className="projectModalNotice">
-                This is a planning reference—not a published claim about a specific
-                Desh Solar client installation. Verified Desh Solar projects will
-                replace these reference showcases later.
-              </div>
+              <div className="projectModalNotice">{t("This is a planning reference—not a published claim about a specific Desh Solar client installation. Verified Desh Solar projects will replace these reference showcases later.")}</div>
 
               <div className="projectModalDetails">
                 <article>
-                  <small>PROJECT FOCUS</small>
-                  <b>{modalProject.focus}</b>
+                  <small>{t("PROJECT FOCUS")}</small>
+                  <b>{t(modalProject.focus)}</b>
                 </article>
                 <article>
-                  <small>SYSTEM DIRECTION</small>
-                  <b>{modalProject.architecture}</b>
+                  <small>{t("SYSTEM DIRECTION")}</small>
+                  <b>{t(modalProject.architecture)}</b>
                 </article>
                 <article>
-                  <small>ENGINEERING PRIORITIES</small>
-                  <b>{modalProject.engineering}</b>
+                  <small>{t("ENGINEERING PRIORITIES")}</small>
+                  <b>{t(modalProject.engineering)}</b>
                 </article>
               </div>
 
@@ -503,15 +481,9 @@ export default function ProjectsPageClient() {
                 <Link
                   className="projectsBtn"
                   href={getSimilarSystemHref(modalProject)}
-                >
-                  Build a Similar System →
-                </Link>
-                <Link className="projectsBtn secondary" href="/engineering-lab">
-                  Open Engineering Lab →
-                </Link>
-                <Link className="projectsBtn secondary" href="/contact">
-                  Discuss a Project →
-                </Link>
+                >{t("Build a Similar System →")}</Link>
+                <Link className="projectsBtn secondary" href="/engineering-lab">{t("Open Engineering Lab →")}</Link>
+                <Link className="projectsBtn secondary" href="/contact">{t("Discuss a Project →")}</Link>
               </div>
             </div>
           </section>
