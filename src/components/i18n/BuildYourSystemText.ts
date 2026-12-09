@@ -385,13 +385,34 @@ const bengali: Record<string, string> = {
   "View product →": "পণ্য দেখুন →"
 };
 
+// Additional generated labels and explanations from Phase 5G browser QA.
+const builderV4Extra: Record<string, string> = {
+  "Residential Hybrid System": "আবাসিক হাইব্রিড সোলার সিস্টেম",
+  "Commercial Hybrid System": "বাণিজ্যিক হাইব্রিড সোলার সিস্টেম",
+  "Residential loads with comfort, kitchen, electronics and utility equipment. Add only the appliances that need solar or backup.": "বাসার আরাম, রান্নাঘর, ইলেকট্রনিক্স ও অন্যান্য যন্ত্রের লোড। শুধু সোলার বা ব্যাকআপে চালাতে চান এমন যন্ত্র নির্বাচন করুন।",
+  "Common residential comfort loads.": "বাসায় ব্যবহৃত সাধারণ আরামদায়ক যন্ত্রের লোড।",
+  "Kitchen and household utility loads.": "রান্নাঘর ও গৃহস্থালির যন্ত্রপাতির লোড।",
+  "Storage target not established": "ব্যাটারির সংরক্ষণ লক্ষ্য নির্ধারিত হয়নি",
+  "Add loads and backup hours to calculate the storage target.": "ব্যাটারির প্রয়োজনীয় ধারণক্ষমতা হিসাব করতে যন্ত্রের লোড ও ব্যাকআপ সময় দিন।",
+  "Current planning path": "বর্তমান পরিকল্পনার ধাপ",
+  "Define property loads → backup hours → roof potential → electricity context → verify inverter, battery and PV compatibility.": "স্থাপনার লোড → ব্যাকআপ সময় → ছাদের সক্ষমতা → বিদ্যুৎ ব্যবহার → ইনভার্টার, ব্যাটারি ও সোলার প্যানেলের সামঞ্জস্য যাচাই।",
+  "Home load profile": "বাসার লোড প্রোফাইল",
+  "Residential load profile": "বাসার যন্ত্রপাতির প্রোফাইল",
+  "Cooling & Comfort": "শীতলীকরণ ও আরাম",
+  "Home & Kitchen": "বাসা ও রান্নাঘর",
+  "Estimated usable area": "আনুমানিক ব্যবহারযোগ্য আয়তন",
+  "Roof capacity limit": "ছাদের সর্বোচ্চ সৌর ক্ষমতা",
+  "Energy-sized array": "বিদ্যুৎ চাহিদাভিত্তিক সোলার প্যানেল",
+  "Panels selected": "নির্বাচিত প্যানেল",
+};
+
 const bnDigits = "০১২৩৪৫৬৭৮৯";
 function digits(value: string): string {
   return value.replace(/[0-9]/g, (digit) => bnDigits[Number(digit)]);
 }
 
 function translate(value: string): string {
-  const exact = bengali[value];
+  const exact = builderV4Extra[value] ?? bengali[value];
   if (exact) return exact;
 
   // Only localize clearly numeric *display text*. Do not alter product names,
@@ -421,6 +442,15 @@ function translate(value: string): string {
   }
   if (/^[0-9]+(?:\.[0-9]+)?\s*(?:kW|kWp|kWh)\s*class$/i.test(value)) {
     return digits(value.replace("class", "শ্রেণি"));
+  }
+  // Dynamic comparison messages are generated after product selection.
+  const compare = value.match(/^([\d.,]+) (kWp|kWh|kW) selected vs ([\d.,]+) \2 planning (target|class)\.$/);
+  if (compare) {
+    return `${digits(compare[1])} ${compare[2]} নির্বাচিত; পরিকল্পনার লক্ষ্য ${digits(compare[3])} ${compare[2]}।`;
+  }
+  const area = value.match(/^([\d.,]+) sq ft estimated usable area • ([\d.,]+)% of ([\d.,]+) sq ft$/);
+  if (area) {
+    return `আনুমানিক ব্যবহারযোগ্য আয়তন ${digits(area[1])} sq ft • মোট ${digits(area[3])} sq ft-এর ${digits(area[2])}%`;
   }
   return value;
 }
@@ -570,4 +600,116 @@ function seenReset(
       });
     }
   }
+}
+
+/**
+ * Presentation-only Bengali number overlays for native type=number inputs.
+ * Native input value, type, min/max/step, focus editing and React onChange are
+ * never modified. In focused fields ASCII remains visible for safe editing.
+ */
+export function useBuildYourSystemNumberOverlays(
+  rootRef: RefObject<HTMLDivElement | null>,
+  locale: "en" | "bn",
+) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || locale !== "bn") return;
+    const overlays = new Map<HTMLInputElement, {
+      label: HTMLSpanElement;
+      parent: HTMLElement;
+      oldPosition: string;
+      oldColor: string;
+      oldWebkitTextFillColor: string;
+    }>();
+    let scheduled = false;
+    let disposed = false;
+
+    function reposition(input: HTMLInputElement, label: HTMLSpanElement, parent: HTMLElement) {
+      const p = parent.getBoundingClientRect();
+      const r = input.getBoundingClientRect();
+      label.style.left = `${r.left - p.left + parent.scrollLeft}px`;
+      label.style.top = `${r.top - p.top + parent.scrollTop}px`;
+      label.style.width = `${r.width}px`;
+      label.style.height = `${r.height}px`;
+      const style = getComputedStyle(input);
+      label.style.padding = style.padding;
+      label.style.font = style.font;
+      label.style.lineHeight = style.lineHeight;
+      label.style.textAlign = style.textAlign;
+    }
+
+    function refresh() {
+      scheduled = false;
+      if (disposed) return;
+      const inputs = new Set(root.querySelectorAll<HTMLInputElement>('input[type="number"]'));
+      document.querySelectorAll<HTMLElement>('.bysContactBackdrop,.bysPickerBackdrop')
+        .forEach(portal => portal.querySelectorAll<HTMLInputElement>('input[type="number"]')
+          .forEach(input => inputs.add(input)));
+      for (const [input, overlay] of overlays) {
+        if (inputs.has(input) && input.isConnected && input.parentElement === overlay.parent) continue;
+        overlay.label.remove();
+        input.style.color = overlay.oldColor;
+        input.style.webkitTextFillColor = overlay.oldWebkitTextFillColor;
+        overlay.parent.style.position = overlay.oldPosition;
+        overlays.delete(input);
+      }
+      for (const input of inputs) {
+        const parent = input.parentElement;
+        if (!parent) continue;
+        if (!overlays.has(input)) {
+          const label = document.createElement('span');
+          label.className = 'bysBnNumberDisplay';
+          label.setAttribute('aria-hidden','true');
+          label.style.cssText = 'position:absolute;display:flex;align-items:center;pointer-events:none;z-index:2;white-space:nowrap;overflow:hidden;box-sizing:border-box;color:#f6faff;background:transparent;';
+          const oldPosition = parent.style.position;
+          const oldColor = input.style.color;
+          const oldWebkitTextFillColor = input.style.webkitTextFillColor;
+          if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+          parent.appendChild(label);
+          overlays.set(input, {label,parent,oldPosition,oldColor,oldWebkitTextFillColor});
+        }
+        const overlay = overlays.get(input)!;
+        const visible = document.activeElement !== input && input.value !== '';
+        overlay.label.style.display = visible ? 'flex' : 'none';
+        input.style.color = visible ? 'transparent' : overlay.oldColor;
+        input.style.webkitTextFillColor = visible ? 'transparent' : overlay.oldWebkitTextFillColor;
+        overlay.label.textContent = digits(input.value);
+        reposition(input, overlay.label, parent);
+      }
+    }
+    function schedule() {
+      if (disposed || scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(refresh);
+    }
+    refresh();
+    const observer = new MutationObserver(schedule);
+    observer.observe(root, {subtree:true,childList:true,characterData:true});
+    const portalObserver = new MutationObserver(schedule);
+    portalObserver.observe(document.body, {subtree:false,childList:true});
+    document.addEventListener('focusin',schedule,true);
+    document.addEventListener('focusout',schedule,true);
+    document.addEventListener('input',schedule,true);
+    document.addEventListener('change',schedule,true);
+    window.addEventListener('resize',schedule);
+    window.addEventListener('scroll',schedule,true);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      portalObserver.disconnect();
+      document.removeEventListener('focusin',schedule,true);
+      document.removeEventListener('focusout',schedule,true);
+      document.removeEventListener('input',schedule,true);
+      document.removeEventListener('change',schedule,true);
+      window.removeEventListener('resize',schedule);
+      window.removeEventListener('scroll',schedule,true);
+      for (const [input, overlay] of overlays) {
+        overlay.label.remove();
+        input.style.color = overlay.oldColor;
+        input.style.webkitTextFillColor = overlay.oldWebkitTextFillColor;
+        overlay.parent.style.position = overlay.oldPosition;
+      }
+      overlays.clear();
+    };
+  }, [rootRef, locale]);
 }

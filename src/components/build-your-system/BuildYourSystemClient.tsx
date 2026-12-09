@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { useBuildYourSystemDomTranslations } from "@/components/i18n/BuildYourSystemText";
+import { useBuildYourSystemDomTranslations, useBuildYourSystemNumberOverlays } from "@/components/i18n/BuildYourSystemText";
 import "@/styles/build-your-system-bangla.css";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -376,6 +376,7 @@ export default function BuildYourSystemClient() {
   const { locale } = useLocale();
   const translationRoot = useRef<HTMLDivElement | null>(null);
   useBuildYourSystemDomTranslations(translationRoot, locale);
+  useBuildYourSystemNumberOverlays(translationRoot, locale);
   const wizardRef = useRef<HTMLElement | null>(null);
   const mobileProgressRef = useRef<HTMLDivElement | null>(null);
   const systemBuilderRef = useRef<HTMLElement | null>(null);
