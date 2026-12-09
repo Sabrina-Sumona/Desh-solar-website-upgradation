@@ -1,4 +1,5 @@
 "use client";
+import PackageDetailText from "@/components/i18n/PackageDetailDisplay";
 
 import { useMemo, useState } from "react";
 import type { Product } from "@/data/products";
@@ -183,41 +184,39 @@ export default function ProductPlanningPanel({
       {isDetails && (
         <div className={styles.sectionHeading}>
           <div>
-            <span>DECISION SUPPORT</span>
-            <h2>Why this product & quick planning.</h2>
+            <span><PackageDetailText value="DECISION SUPPORT" /></span>
+            <h2><PackageDetailText value="Why this product & quick planning." /></h2>
           </div>
 
           <p>
-            This uses the same product-selection logic shown in Quick View,
-            so the full Product Details page always contains the complete
-            decision-support information.
+            <PackageDetailText value="This uses the same product-selection logic shown in Quick View, so the full Product Details page always contains the complete decision-support information." />
           </p>
         </div>
       )}
 
       <div className={styles.grid}>
         <article className={styles.whyCard}>
-          <small>WHY THIS PRODUCT?</small>
+          <small><PackageDetailText value="WHY THIS PRODUCT?" /></small>
 
-          {isDetails && <h3>{profile.role}</h3>}
+          {isDetails && <h3><PackageDetailText value={profile.role} /></h3>}
 
-          <p>{profile.why}</p>
+          <p><PackageDetailText value={profile.why} /></p>
 
           {isDetails && (
             <div className={styles.tags}>
               {product.bestFor.map((item) => (
-                <span key={item}>{item}</span>
+                <span key={item}><PackageDetailText value={item} /></span>
               ))}
             </div>
           )}
         </article>
 
         <article className={styles.toolCard}>
-          <small>QUICK PLANNING TOOL</small>
-          <h3>{heading}</h3>
+          <small><PackageDetailText value="QUICK PLANNING TOOL" /></small>
+          <h3><PackageDetailText value={heading} /></h3>
 
           <div className={styles.tool}>
-            <label>{planning.label}</label>
+            <label><PackageDetailText value={planning.label} /></label>
 
             {profile.tool !== "system" && (
               <input
@@ -245,8 +244,8 @@ export default function ProductPlanningPanel({
               />
             )}
 
-            <strong>{planning.result}</strong>
-            <span>{planning.note}</span>
+            <strong><PackageDetailText value={planning.result} /></strong>
+            <span><PackageDetailText value={planning.note} /></span>
           </div>
         </article>
       </div>

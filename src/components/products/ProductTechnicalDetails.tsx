@@ -1,3 +1,4 @@
+import PackageDetailText from "@/components/i18n/PackageDetailDisplay";
 import type { Product } from "@/data/products";
 
 type ProductTechnicalDetailsProps = {
@@ -603,44 +604,42 @@ export default function ProductTechnicalDetails({
       <div className="pdShell">
         <div className="pdSectionHead pdTechnicalHead">
           <div>
-            <div className="pdEyebrow">{content.eyebrow}</div>
-            <h2>{content.title}</h2>
+            <div className="pdEyebrow"><PackageDetailText value={content.eyebrow} /></div>
+            <h2><PackageDetailText value={content.title} /></h2>
           </div>
 
-          <p>{content.intro}</p>
+          <p><PackageDetailText value={content.intro} /></p>
         </div>
 
         <div className="pdTechnicalLayout">
           <div className="pdTechnicalFacts">
             {content.facts.map((fact) => (
-              <article className="pdTechnicalFact" key={fact.label}>
-                <small>{fact.label}</small>
-                <b>{fact.value}</b>
+              <article className="pdTechnicalFact" key=<PackageDetailText value={fact.label} />>
+                <small><PackageDetailText value={fact.label} /></small>
+                <b><PackageDetailText value={fact.value} /></b>
 
-                {fact.note && <span>{fact.note}</span>}
+                {fact.note && <span><PackageDetailText value={fact.note} /></span>}
               </article>
             ))}
           </div>
 
           <aside className="pdConfirmPanel">
             <div className="pdConfirmPanelHeader">
-              <span>VERIFY</span>
-              <strong>{content.confirmTitle}</strong>
+              <span><PackageDetailText value="VERIFY" /></span>
+              <strong><PackageDetailText value={content.confirmTitle} /></strong>
             </div>
 
             <div className="pdConfirmList">
               {content.confirmItems.map((item, index) => (
                 <div key={item}>
-                  <span>0{index + 1}</span>
-                  <p>{item}</p>
+                  <span><PackageDetailText value={`0${index + 1}`} /></span>
+                  <p><PackageDetailText value={item} /></p>
                 </div>
               ))}
             </div>
 
             <p className="pdConfirmNote">
-              These values are intentionally not guessed. Confirm them
-              from the exact manufacturer datasheet, supplier listing or
-              final Desh Solar quotation.
+              <PackageDetailText value="These values are intentionally not guessed. Confirm them from the exact manufacturer datasheet, supplier listing or final Desh Solar quotation." />
             </p>
           </aside>
         </div>

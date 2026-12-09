@@ -1,4 +1,5 @@
 "use client";
+import PackageDetailText from "@/components/i18n/PackageDetailDisplay";
 
 import Link from "next/link";
 import {
@@ -265,16 +266,14 @@ export default function ProductSystemBuildActions({
               : `Add ${product.name} to My System`
           }
         >
-          {added
-            ? "Remove from My System −"
-            : "Use in My System +"}
+          <PackageDetailText value={added ? "Remove from My System −" : "Use in My System +"} />
         </button>
 
         <Link
           className="pdBuilderButton pdBuilderButtonSecondary"
           href="/build-your-system?source=products"
         >
-          View My System →
+          <PackageDetailText value="View My System →" />
         </Link>
       </div>
 
@@ -299,11 +298,11 @@ export default function ProductSystemBuildActions({
 
           <div>
             <small>
-              BUILD YOUR SYSTEM
+              <PackageDetailText value="BUILD YOUR SYSTEM" />
             </small>
 
             <strong>
-              {toast.message}
+              <PackageDetailText value={toast.message} />
             </strong>
 
             <span>
