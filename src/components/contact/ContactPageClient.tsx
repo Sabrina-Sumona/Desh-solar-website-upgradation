@@ -746,7 +746,7 @@ export default function ContactPageClient() {
               type="button"
               onClick={() => selectRoute("project", true)}
             >
-              <span>01</span>
+              <span>{locale === "bn" ? toBanglaDigits("01") : "01"}</span>
               <b>{t("Plan a Solar System")}</b>
               <small>{t("Residential, commercial, industrial, agriculture or custom.")}</small>
             </button>
@@ -755,7 +755,7 @@ export default function ContactPageClient() {
               type="button"
               onClick={() => selectRoute("product", true)}
             >
-              <span>02</span>
+              <span>{locale === "bn" ? toBanglaDigits("02") : "02"}</span>
               <b>{t("Product Inquiry")}</b>
               <small>{t("Ask about a panel, inverter, battery or complete system.")}</small>
             </button>
@@ -764,7 +764,7 @@ export default function ContactPageClient() {
               type="button"
               onClick={() => selectRoute("support", true)}
             >
-              <span>03</span>
+              <span>{locale === "bn" ? toBanglaDigits("03") : "03"}</span>
               <b>{t("Existing System / Support")}</b>
               <small>{t("Warranty, technical, installation or order assistance.")}</small>
             </button>
@@ -773,7 +773,7 @@ export default function ContactPageClient() {
               type="button"
               onClick={() => selectRoute("visit", true)}
             >
-              <span>04</span>
+              <span>{locale === "bn" ? toBanglaDigits("04") : "04"}</span>
               <b>{t("Visit Desh Solar")}</b>
               <small>{t("Head Office consultation and in-person discussion.")}</small>
             </button>
@@ -782,7 +782,7 @@ export default function ContactPageClient() {
               type="button"
               onClick={() => selectRoute("review", true)}
             >
-              <span>05</span>
+              <span>{locale === "bn" ? toBanglaDigits("05") : "05"}</span>
               <b>{t("Review Desh Solar")}</b>
               <small>{t("Share your experience and feedback with Desh Solar.")}</small>
             </button>
@@ -832,7 +832,7 @@ export default function ContactPageClient() {
                 </label>
                 <label>{t("Phone")}<input
                     name="phone"
-                    placeholder="01XXXXXXXXX"
+                    placeholder={locale === "bn" ? "০১XXXXXXXXX" : "01XXXXXXXXX"}
                     required
                     type="tel"
                     value={phone}
@@ -924,7 +924,17 @@ export default function ContactPageClient() {
                   </label>
                   <label>{t("Product / Model")}<input placeholder={t("Model name if known")} type="text" value={productModel} onChange={(event) => setProductModel(event.target.value)} />
                   </label>
-                  <label>{t("Quantity")}<input min="1" type="number" value={productQty} onChange={(event) => setProductQty(event.target.value)} />
+                  <label>{t("Quantity")}<input
+                    min={locale === "bn" ? undefined : "1"}
+                    inputMode="numeric"
+                    pattern={locale === "bn" ? "[0-9০-৯]*" : undefined}
+                    type={locale === "bn" ? "text" : "number"}
+                    value={locale === "bn" ? toBanglaDigits(productQty) : productQty}
+                    onChange={(event) => {
+                      const digits = event.target.value.replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+                      if (/^\d*$/.test(digits)) setProductQty(digits);
+                    }}
+                  />
                   </label>
                   <label>{t("Inquiry Type")}<select value={productInquiryType} onChange={(event) => setProductInquiryType(event.target.value)}>
                       <option value="Price / availability">{t("Price / availability")}</option>
@@ -1113,8 +1123,8 @@ export default function ContactPageClient() {
             <div className="directPhone">
               <small>{t("DESH SOLAR CONTACT")}</small>
               <div className="directPhoneNumbers">
-                <a href="tel:0255168220">0255168220</a>
-                <a href="tel:01754477488">01754-477488</a>
+                <a href="tel:0255168220">{locale === "bn" ? toBanglaDigits("0255168220") : "0255168220"}</a>
+                <a href="tel:01754477488">{locale === "bn" ? toBanglaDigits("01754-477488") : "01754-477488"}</a>
               </div>
             </div>
           </div>
