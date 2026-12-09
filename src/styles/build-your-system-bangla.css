@@ -1,0 +1,43 @@
+/* Phase 5G — Bangla-specific typography, isolated from English UI. */
+.buildSystemPrototype[data-locale="bn"] {
+  --bys-bangla-leading: 1.55;
+}
+.buildSystemPrototype[data-locale="bn"] :is(h1, h2, h3, h4, b, strong, .bysStepKicker) {
+  line-height: 1.5;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.buildSystemPrototype[data-locale="bn"] :is(p, small, label, button, a, span) {
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+.buildSystemPrototype[data-locale="bn"] .bysIntro h1 {
+  font-size: clamp(2.3rem, 5vw, 4.8rem);
+  line-height: 1.38;
+}
+.buildSystemPrototype[data-locale="bn"] .bysStepHeader h2,
+.buildSystemPrototype[data-locale="bn"] .bysResultsStep h2 {
+  font-size: clamp(1.65rem, 3vw, 2.7rem);
+  line-height: 1.44;
+}
+.buildSystemPrototype[data-locale="bn"] .bysChoiceCard,
+.buildSystemPrototype[data-locale="bn"] .bysStepNav,
+.buildSystemPrototype[data-locale="bn"] .bysAppliance,
+.buildSystemPrototype[data-locale="bn"] .bysBuilderProductCard {
+  min-width: 0;
+}
+.buildSystemPrototype[data-locale="bn"] input[type="number"] { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .buildSystemPrototype[data-locale="bn"] .bysIntro h1 { font-size: clamp(2rem, 8vw, 3.1rem); }
+  .buildSystemPrototype[data-locale="bn"] .bysStepHeader h2 { font-size: clamp(1.45rem, 6vw, 2.1rem); }
+}
+
+/* Portalled selector/contact dialogs live outside the main builder root. */
+:is(.bysContactBackdrop, .bysPickerBackdrop)[data-locale="bn"] :is(h2, h3, h4, b, strong) {
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+:is(.bysContactBackdrop, .bysPickerBackdrop)[data-locale="bn"] :is(p, label, button, small) {
+  line-height: 1.65;
+  letter-spacing: normal;
+}

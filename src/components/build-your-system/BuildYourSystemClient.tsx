@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { useBuildYourSystemDomTranslations } from "@/components/i18n/BuildYourSystemText";
+import "@/styles/build-your-system-bangla.css";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
@@ -361,6 +364,9 @@ function nextHigherInverter(v: number) {
 }
 
 export default function BuildYourSystemClient() {
+  const { locale } = useLocale();
+  const translationRoot = useRef<HTMLDivElement | null>(null);
+  useBuildYourSystemDomTranslations(translationRoot, locale);
   const wizardRef = useRef<HTMLElement | null>(null);
   const mobileProgressRef = useRef<HTMLDivElement | null>(null);
   const systemBuilderRef = useRef<HTMLElement | null>(null);
@@ -1882,7 +1888,7 @@ export default function BuildYourSystemClient() {
   const maxInv = nextHigherInverter(calc.inverterClass);
 
   return (
-    <div className="buildSystemPrototype">
+    <div className="buildSystemPrototype" ref={translationRoot} data-locale={locale}>
       <div className="bysPage">
         <section className="bysIntro">
           <div className="bysIntroCopy">
@@ -2770,6 +2776,7 @@ export default function BuildYourSystemClient() {
           createPortal(
             <div
               className="bysContactBackdrop"
+              data-locale={locale}
               role="presentation"
               onMouseDown={(event) => {
                 if (
@@ -2948,6 +2955,7 @@ export default function BuildYourSystemClient() {
           createPortal(
           <div
             className="bysPickerBackdrop"
+            data-locale={locale}
             role="presentation"
             onClick={() => {
               setBuilderPicker(null);
