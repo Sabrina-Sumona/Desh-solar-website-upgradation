@@ -850,8 +850,8 @@ export default function BuildYourSystemClient() {
 
     if (builderPVTotal + 0.01 >= calc.actualPV) {
       return {
-        state: "good",
-        label: "PV capacity covered",
+        state: "review",
+        label: "PV capacity covered — electrical review required",
         detail: `${round1(builderPVTotal)} kWp selected vs ${round1(calc.actualPV)} kWp planning target.`,
       };
     }
@@ -891,8 +891,8 @@ export default function BuildYourSystemClient() {
 
     if (builderInverterKW + 0.01 >= calc.inverterClass) {
       return {
-        state: "good",
-        label: "Inverter class covered",
+        state: "review",
+        label: "Inverter class covered — electrical review required",
         detail: `${builderInverterKW} kW selected vs ${calc.inverterClass} kW planning class.`,
       };
     }
@@ -938,8 +938,8 @@ export default function BuildYourSystemClient() {
 
     if (builderBatteryTotal + 0.01 >= calc.batteryKWh) {
       return {
-        state: "good",
-        label: "Storage target covered",
+        state: "review",
+        label: "Storage target covered — electrical review required",
         detail: `${round1(builderBatteryTotal)} kWh selected vs ${round1(calc.batteryKWh)} kWh planning target.`,
       };
     }
@@ -1256,17 +1256,27 @@ export default function BuildYourSystemClient() {
       savedPanel ??
       recommendedPanelProduct();
 
-    const inverter =
-      savedInverter ??
-      recommendedInverterProduct();
+    // Automatic choices must not assume unknown AC phase or insufficient kW
+    // is acceptable. Manual selections remain available for technical review.
+    const proposedInverter = recommendedInverterProduct();
+    const requiredThreePhase =
+      state.phase === "Three phase" || state.property === "Factory";
+    const allowedAutoInverter = proposedInverter &&
+      (inverterPowerKW(proposedInverter) ?? 0) >= calc.inverterClass &&
+      (requiredThreePhase
+        ? productLooksThreePhase(proposedInverter)
+        : state.phase === "Single phase" && productLooksSinglePhase(proposedInverter))
+      ? proposedInverter
+      : null;
+    const inverter = savedInverter ?? allowedAutoInverter;
 
     const recommendedBattery =
       recommendedBatteryProduct();
 
-    const batteryProduct =
-      savedBattery ??
-      recommendedBattery?.product ??
-      null;
+    // Nominal kWh alone is NOT proof of battery/inverter electrical compatibility.
+    // Keep explicitly chosen catalogue items for review; do not silently
+    // auto-populate an unverified storage product.
+    const batteryProduct = savedBattery ?? null;
 
     const panelKW =
       panelPowerKW(panel);
@@ -1332,7 +1342,7 @@ export default function BuildYourSystemClient() {
             1
               ? ""
               : "s"
-          } loaded from My System. Missing component categories were filled with planning recommendations.`
+          } loaded from My System. Unselected or unverified equipment remains pending engineering review.`
         : "",
     );
 
@@ -1914,7 +1924,7 @@ export default function BuildYourSystemClient() {
               <Link className="bysSecondary" href="/products">Explore Products</Link>
             </div>
             <div className="bysIntroNote">
-              Planning estimates only. Final sizing, protection, phase, surge, compatibility and installation must be verified by Desh Solar technical personnel.
+              Planning estimates only — product combinations are NOT electrically verified. Inverter phase, battery voltage/BMS, PV string voltage/current, protection and installation require Desh Solar engineering review.
             </div>
           </div>
 
@@ -2995,11 +3005,10 @@ export default function BuildYourSystemClient() {
                         : "a battery"}
                   </h2>
                   <p>
-                    Recommended and
-                    compatible-looking options are
-                    shown first. Final technical
-                    compatibility still requires
-                    engineering review.
+                    Catalogue options are ranked by preliminary
+                    planning criteria, not verified electrical compatibility.
+                    Verify phase, voltage, current, MPPT, BMS and manufacturer
+                    limits before purchase or installation.
                   </p>
                 </div>
 
