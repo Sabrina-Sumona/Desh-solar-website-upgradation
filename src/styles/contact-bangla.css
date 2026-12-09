@@ -1,0 +1,21 @@
+/* Contact page Bengali legibility; no effect on English mode. */
+html[lang="bn"] .contactHubPage h1,
+html[lang="bn"] .contactHubPage h2,
+html[lang="bn"] .contactHubPage h3,
+html[lang="bn"] .contactFutureBand h2 {
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+html[lang="bn"] .contactHubPage :is(b, strong, small, p, label, button, a, span) {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+html[lang="bn"] .contactRouteCard,
+html[lang="bn"] .contactFormHead,
+html[lang="bn"] .contactSummarySticky {min-width:0; height:auto;}
+@media (max-width: 680px) {
+  html[lang="bn"] .contactCompactHero h1 {font-size:clamp(2rem,7vw,3.25rem) !important;}
+  html[lang="bn"] .contactHubPage h2 {font-size:clamp(1.75rem,6vw,2.75rem) !important;}
+}

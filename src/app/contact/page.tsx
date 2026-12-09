@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import ContactPageClient from "@/components/contact/ContactPageClient";
 import "@/styles/contact.css";
+import "@/styles/contact-bangla.css";
 
 export const metadata: Metadata = {
   title: "Contact Us",

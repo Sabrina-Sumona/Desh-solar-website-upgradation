@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { contactBn, toBanglaDigits, localizeDetail } from "@/components/i18n/ContactPageText";
 import {
   ChangeEvent,
   FormEvent,
@@ -230,6 +232,8 @@ function buildContactWhatsAppMessage(data: ContactWhatsAppData) {
 
 export default function ContactPageClient() {
   const router = useRouter();
+  const { locale } = useLocale();
+  const t = (english: string) => locale === "bn" ? (contactBn[english] ?? english) : english;
   const [route, setRoute] = useState<ContactRoute>("project");
   const [prepareKey, setPrepareKey] = useState<PrepareKey>("residential");
 
@@ -728,13 +732,10 @@ export default function ContactPageClient() {
       <div className="demoPage contactHubPage">
         <section className="contactCompactHero">
           <div>
-            <div className="demoEyebrow">Contact Desh Solar</div>
-            <h1>
-              Tell us what you need. <span>We’ll route you to the right path.</span>
+            <div className="demoEyebrow">{t("Contact Desh Solar")}</div>
+            <h1>{t("Tell us what you need.")}<span>{t("We’ll route you to the right path.")}</span>
             </h1>
-            <p>
-              Product inquiry, complete solar project, existing-system support or Head Office visit — start with the reason you’re contacting Desh Solar.
-            </p>
+            <p>{t("Product inquiry, complete solar project, existing-system support or Head Office visit — start with the reason you’re contacting Desh Solar.")}</p>
           </div>
         </section>
 
@@ -746,8 +747,8 @@ export default function ContactPageClient() {
               onClick={() => selectRoute("project", true)}
             >
               <span>01</span>
-              <b>Plan a Solar System</b>
-              <small>Residential, commercial, industrial, agriculture or custom.</small>
+              <b>{t("Plan a Solar System")}</b>
+              <small>{t("Residential, commercial, industrial, agriculture or custom.")}</small>
             </button>
             <button
               className={`contactRouteCard ${route === "product" ? "active" : ""}`}
@@ -755,8 +756,8 @@ export default function ContactPageClient() {
               onClick={() => selectRoute("product", true)}
             >
               <span>02</span>
-              <b>Product Inquiry</b>
-              <small>Ask about a panel, inverter, battery or complete system.</small>
+              <b>{t("Product Inquiry")}</b>
+              <small>{t("Ask about a panel, inverter, battery or complete system.")}</small>
             </button>
             <button
               className={`contactRouteCard ${route === "support" ? "active" : ""}`}
@@ -764,8 +765,8 @@ export default function ContactPageClient() {
               onClick={() => selectRoute("support", true)}
             >
               <span>03</span>
-              <b>Existing System / Support</b>
-              <small>Warranty, technical, installation or order assistance.</small>
+              <b>{t("Existing System / Support")}</b>
+              <small>{t("Warranty, technical, installation or order assistance.")}</small>
             </button>
             <button
               className={`contactRouteCard ${route === "visit" ? "active" : ""}`}
@@ -773,8 +774,8 @@ export default function ContactPageClient() {
               onClick={() => selectRoute("visit", true)}
             >
               <span>04</span>
-              <b>Visit Desh Solar</b>
-              <small>Head Office consultation and in-person discussion.</small>
+              <b>{t("Visit Desh Solar")}</b>
+              <small>{t("Head Office consultation and in-person discussion.")}</small>
             </button>
             <button
               className={`contactRouteCard ${route === "review" ? "active" : ""}`}
@@ -782,8 +783,8 @@ export default function ContactPageClient() {
               onClick={() => selectRoute("review", true)}
             >
               <span>05</span>
-              <b>Review Desh Solar</b>
-              <small>Share your experience and feedback with Desh Solar.</small>
+              <b>{t("Review Desh Solar")}</b>
+              <small>{t("Share your experience and feedback with Desh Solar.")}</small>
             </button>
           </div>
         </section>
@@ -795,12 +796,12 @@ export default function ContactPageClient() {
           <div className="contactFormCard" id="contact-request-start">
             <div className="contactFormHead">
               <div>
-                <div className="demoEyebrow">{route === "review" ? "Customer Review" : "Contact & Consultation Request"}</div>
-                <h2>{activeMeta.title}</h2>
-                <p>{activeMeta.intro}</p>
+                <div className="demoEyebrow">{route === "review" ? t("Customer Review") : t("Contact & Consultation Request")}</div>
+                <h2>{t(activeMeta.title)}</h2>
+                <p>{t(activeMeta.intro)}</p>
               </div>
               <span className="contactDemoBadge">
-                {route === "support" ? "Guided Support • Dedicated workflow" : "Website Request • Secure submission"}
+                {route === "support" ? t("Guided Support • Dedicated workflow") : t("Website Request • Secure submission")}
               </span>
             </div>
 
@@ -810,36 +811,26 @@ export default function ContactPageClient() {
                   <div className="supportRouteMessage">
                     <span>?</span>
                     <div>
-                      <small>EXISTING CUSTOMER / SYSTEM SUPPORT</small>
-                      <h3>Use the guided Customer Support Center.</h3>
-                      <p>
-                        Warranty, installation, order/delivery, product support and system
-                        issues use a dedicated support workflow. Continue there so Desh Solar
-                        receives the correct technical context.
-                      </p>
-                      <Link className="demoBtn" href="/customer-support">
-                        Open Customer Support →
-                      </Link>
+                      <small>{t("EXISTING CUSTOMER / SYSTEM SUPPORT")}</small>
+                      <h3>{t("Use the guided Customer Support Center.")}</h3>
+                      <p>{t("Warranty, installation, order/delivery, product support and system issues use a dedicated support workflow. Continue there so Desh Solar receives the correct technical context.")}</p>
+                      <Link className="demoBtn" href="/customer-support">{t("Open Customer Support →")}</Link>
                     </div>
                   </div>
                 </div>
               ) : (
                 <>
               <div className="contactFormGrid">
-                <label>
-                  Full Name
-                  <input
+                <label>{t("Full Name")}<input
                     name="name"
-                    placeholder="Your name"
+                    placeholder={t("Your name")}
                     required
                     type="text"
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                   />
                 </label>
-                <label>
-                  Phone
-                  <input
+                <label>{t("Phone")}<input
                     name="phone"
                     placeholder="01XXXXXXXXX"
                     required
@@ -848,21 +839,17 @@ export default function ContactPageClient() {
                     onChange={(event) => setPhone(event.target.value)}
                   />
                 </label>
-                <label>
-                  Email
-                  <input
+                <label>{t("Email")}<input
                     name="email"
-                    placeholder="Optional"
+                    placeholder={t("Optional")}
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                   />
                 </label>
-                <label>
-                  District / City
-                  <input
+                <label>{t("District / City")}<input
                     name="location"
-                    placeholder="Dhaka, Chattogram, etc."
+                    placeholder={t("Dhaka, Chattogram, etc.")}
                     type="text"
                     value={location}
                     onChange={(event) => setLocation(event.target.value)}
@@ -872,150 +859,122 @@ export default function ContactPageClient() {
 
               <div className={`contactDynamicBlock ${route === "project" ? "active" : ""}`}>
                 <div className="contactBlockTitle">
-                  <span>PROJECT DETAILS</span>
-                  <b>What are you planning?</b>
+                  <span>{t("PROJECT DETAILS")}</span>
+                  <b>{t("What are you planning?")}</b>
                 </div>
                 <div className="contactFormGrid">
-                  <label>
-                    Property Type
-                    <select value={projectProperty} onChange={(event) => setProjectProperty(event.target.value)}>
-                      <option value="Residential">Residential</option>
-                      <option value="Commercial">Commercial / Office</option>
-                      <option value="Industrial">Factory / Industrial</option>
-                      <option value="Agriculture">Agriculture / Irrigation</option>
-                      <option value="Filling Station">Filling Station</option>
-                      <option value="Other">Other / Off-Grid</option>
+                  <label>{t("Property Type")}<select value={projectProperty} onChange={(event) => setProjectProperty(event.target.value)}>
+                      <option value="Residential">{t("Residential")}</option>
+                      <option value="Commercial">{t("Commercial / Office")}</option>
+                      <option value="Industrial">{t("Factory / Industrial")}</option>
+                      <option value="Agriculture">{t("Agriculture / Irrigation")}</option>
+                      <option value="Filling Station">{t("Filling Station")}</option>
+                      <option value="Other">{t("Other / Off-Grid")}</option>
                     </select>
                   </label>
-                  <label>
-                    Primary Goal
-                    <select value={projectGoal} onChange={(event) => setProjectGoal(event.target.value)}>
-                      <option value="Solar + Backup">Solar + Backup</option>
-                      <option value="Reduce Electricity Bill">Reduce Electricity Bill</option>
-                      <option value="Backup Only">Backup Only</option>
-                      <option value="Solar Pumping">Solar Pumping</option>
-                      <option value="Complete Solar System">Complete Solar System</option>
-                      <option value="Technical Consultation">Technical Consultation</option>
+                  <label>{t("Primary Goal")}<select value={projectGoal} onChange={(event) => setProjectGoal(event.target.value)}>
+                      <option value="Solar + Backup">{t("Solar + Backup")}</option>
+                      <option value="Reduce Electricity Bill">{t("Reduce Electricity Bill")}</option>
+                      <option value="Backup Only">{t("Backup Only")}</option>
+                      <option value="Solar Pumping">{t("Solar Pumping")}</option>
+                      <option value="Complete Solar System">{t("Complete Solar System")}</option>
+                      <option value="Technical Consultation">{t("Technical Consultation")}</option>
                     </select>
                   </label>
-                  <label>
-                    Approx. Monthly Electricity Bill (৳)
-                    <input min="0" placeholder="Optional" type="number" value={projectBill} onChange={(event) => setProjectBill(event.target.value)} />
+                  <label>{t("Approx. Monthly Electricity Bill (৳)")}<input min="0" placeholder={t("Optional")} type="number" value={projectBill} onChange={(event) => setProjectBill(event.target.value)} />
                   </label>
-                  <label>
-                    Desired Backup (hours)
-                    <input min="0" placeholder="Optional" step=".5" type="number" value={projectBackup} onChange={(event) => setProjectBackup(event.target.value)} />
+                  <label>{t("Desired Backup (hours)")}<input min="0" placeholder={t("Optional")} step=".5" type="number" value={projectBackup} onChange={(event) => setProjectBackup(event.target.value)} />
                   </label>
-                  <label>
-                    Electrical Phase
-                    <select value={projectPhase} onChange={(event) => setProjectPhase(event.target.value)}>
-                      <option value="Not sure">Not sure</option>
-                      <option value="Single phase">Single phase</option>
-                      <option value="Three phase">Three phase</option>
+                  <label>{t("Electrical Phase")}<select value={projectPhase} onChange={(event) => setProjectPhase(event.target.value)}>
+                      <option value="Not sure">{t("Not sure")}</option>
+                      <option value="Single phase">{t("Single phase")}</option>
+                      <option value="Three phase">{t("Three phase")}</option>
                     </select>
                   </label>
-                  <label>
-                    Preferred Consultation
-                    <select value={projectConsultType} onChange={(event) => setProjectConsultType(event.target.value)}>
-                      <option value="Phone consultation">Phone consultation</option>
-                      <option value="Head Office consultation">Head Office consultation</option>
-                      <option value="Site discussion">Site discussion</option>
+                  <label>{t("Preferred Consultation")}<select value={projectConsultType} onChange={(event) => setProjectConsultType(event.target.value)}>
+                      <option value="Phone consultation">{t("Phone consultation")}</option>
+                      <option value="Head Office consultation">{t("Head Office consultation")}</option>
+                      <option value="Site discussion">{t("Site discussion")}</option>
                     </select>
                   </label>
                 </div>
                 <div className="builderBridge">
                   <div>
-                    <small>NOT SURE WHAT SYSTEM YOU NEED?</small>
-                    <b>Build a preliminary load + backup + roof profile first.</b>
+                    <small>{t("NOT SURE WHAT SYSTEM YOU NEED?")}</small>
+                    <b>{t("Build a preliminary load + backup + roof profile first.")}</b>
                   </div>
-                  <Link href="/build-your-system">Open Build Your System →</Link>
+                  <Link href="/build-your-system">{t("Open Build Your System →")}</Link>
                 </div>
               </div>
 
               <div className={`contactDynamicBlock ${route === "product" ? "active" : ""}`}>
                 <div className="contactBlockTitle">
-                  <span>PRODUCT INQUIRY</span>
-                  <b>Which product are you asking about?</b>
+                  <span>{t("PRODUCT INQUIRY")}</span>
+                  <b>{t("Which product are you asking about?")}</b>
                 </div>
                 <div className="contactFormGrid">
-                  <label>
-                    Product Category
-                    <select value={productCategory} onChange={(event) => setProductCategory(event.target.value)}>
-                      <option value="Solar Panel">Solar Panel</option>
-                      <option value="Inverter">Inverter</option>
-                      <option value="Lithium Battery">Lithium Battery</option>
-                      <option value="Complete Solar System">Complete Solar System</option>
-                      <option value="Solar Pump / Controller">Solar Pump / Controller</option>
-                      <option value="Accessories / Other">Accessories / Other</option>
+                  <label>{t("Product Category")}<select value={productCategory} onChange={(event) => setProductCategory(event.target.value)}>
+                      <option value="Solar Panel">{t("Solar Panel")}</option>
+                      <option value="Inverter">{t("Inverter")}</option>
+                      <option value="Lithium Battery">{t("Lithium Battery")}</option>
+                      <option value="Complete Solar System">{t("Complete Solar System")}</option>
+                      <option value="Solar Pump / Controller">{t("Solar Pump / Controller")}</option>
+                      <option value="Accessories / Other">{t("Accessories / Other")}</option>
                     </select>
                   </label>
-                  <label>
-                    Product / Model
-                    <input placeholder="Model name if known" type="text" value={productModel} onChange={(event) => setProductModel(event.target.value)} />
+                  <label>{t("Product / Model")}<input placeholder={t("Model name if known")} type="text" value={productModel} onChange={(event) => setProductModel(event.target.value)} />
                   </label>
-                  <label>
-                    Quantity
-                    <input min="1" type="number" value={productQty} onChange={(event) => setProductQty(event.target.value)} />
+                  <label>{t("Quantity")}<input min="1" type="number" value={productQty} onChange={(event) => setProductQty(event.target.value)} />
                   </label>
-                  <label>
-                    Inquiry Type
-                    <select value={productInquiryType} onChange={(event) => setProductInquiryType(event.target.value)}>
-                      <option value="Price / availability">Price / availability</option>
-                      <option value="Compatibility">Compatibility</option>
-                      <option value="Technical specification">Technical specification</option>
-                      <option value="Bulk / project quantity">Bulk / project quantity</option>
+                  <label>{t("Inquiry Type")}<select value={productInquiryType} onChange={(event) => setProductInquiryType(event.target.value)}>
+                      <option value="Price / availability">{t("Price / availability")}</option>
+                      <option value="Compatibility">{t("Compatibility")}</option>
+                      <option value="Technical specification">{t("Technical specification")}</option>
+                      <option value="Bulk / project quantity">{t("Bulk / project quantity")}</option>
                     </select>
                   </label>
                 </div>
-                <Link className="contactInlineLink" href="/products">
-                  Browse Products before sending an inquiry →
-                </Link>
+                <Link className="contactInlineLink" href="/products">{t("Browse Products before sending an inquiry →")}</Link>
               </div>
 
               <div className={`contactDynamicBlock ${route === "visit" ? "active" : ""}`}>
                 <div className="contactBlockTitle">
-                  <span>SHOWROOM VISIT</span>
-                  <b>Request a consultation window.</b>
+                  <span>{t("SHOWROOM VISIT")}</span>
+                  <b>{t("Request a consultation window.")}</b>
                 </div>
                 <div className="contactFormGrid">
-                  <label>
-                    Preferred Date
-                    <input type="date" value={visitDate} onChange={(event) => setVisitDate(event.target.value)} />
+                  <label>{t("Preferred Date")}<input type="date" value={visitDate} onChange={(event) => setVisitDate(event.target.value)} />
                   </label>
-                  <label>
-                    Preferred Time Window
-                    <select value={visitTime} onChange={(event) => setVisitTime(event.target.value)}>
-                      <option value="10:00 AM – 1:00 PM">10:00 AM – 1:00 PM</option>
-                      <option value="1:00 PM – 4:00 PM">1:00 PM – 4:00 PM</option>
-                      <option value="4:00 PM – 7:00 PM">4:00 PM – 7:00 PM</option>
-                      <option value="7:00 PM – 10:00 PM">7:00 PM – 10:00 PM</option>
+                  <label>{t("Preferred Time Window")}<select value={visitTime} onChange={(event) => setVisitTime(event.target.value)}>
+                      <option value="10:00 AM – 1:00 PM">{t("10:00 AM – 1:00 PM")}</option>
+                      <option value="1:00 PM – 4:00 PM">{t("1:00 PM – 4:00 PM")}</option>
+                      <option value="4:00 PM – 7:00 PM">{t("4:00 PM – 7:00 PM")}</option>
+                      <option value="7:00 PM – 10:00 PM">{t("7:00 PM – 10:00 PM")}</option>
                     </select>
                   </label>
-                  <label>
-                    Visit Purpose
-                    <select value={visitPurpose} onChange={(event) => setVisitPurpose(event.target.value)}>
-                      <option value="Product consultation">Product consultation</option>
-                      <option value="Complete system discussion">Complete system discussion</option>
-                      <option value="Technical consultation">Technical consultation</option>
-                      <option value="Customer support">Customer support</option>
+                  <label>{t("Visit Purpose")}<select value={visitPurpose} onChange={(event) => setVisitPurpose(event.target.value)}>
+                      <option value="Product consultation">{t("Product consultation")}</option>
+                      <option value="Complete system discussion">{t("Complete system discussion")}</option>
+                      <option value="Technical consultation">{t("Technical consultation")}</option>
+                      <option value="Customer support">{t("Customer support")}</option>
                     </select>
                   </label>
                 </div>
                 <div className="visitNote">
-                  This is a consultation request only. It is not a confirmed appointment until Desh Solar confirms it.
+                  {t("This is a consultation request only. It is not a confirmed appointment until Desh Solar confirms it.")}
                 </div>
               </div>
 
               <div className={`contactDynamicBlock ${route === "review" ? "active" : ""}`}>
                 <div className="contactBlockTitle">
-                  <span>CUSTOMER REVIEW</span>
-                  <b>Tell us about your experience with Desh Solar.</b>
+                  <span>{t("CUSTOMER REVIEW")}</span>
+                  <b>{t("Tell us about your experience with Desh Solar.")}</b>
                 </div>
                 <div className="contactReviewForm">
                   <label className="contactNotesLabel contactReviewTextLabel">
-                    Your Review
+                    {t("Your Review")}
                     <textarea
-                      placeholder="Write your review here..."
+                      placeholder={t("Write your review here...")}
                       rows={7}
                       value={reviewText}
                       onChange={(event) => setReviewText(event.target.value)}
@@ -1028,23 +987,21 @@ export default function ContactPageClient() {
                 <>
               <div className="contactUploadArea">
                 <div>
-                  <small>OPTIONAL PROJECT FILES / PHOTOS</small>
-                  <b>Roof photo, electricity bill, existing equipment photo or project note.</b>
-                  <span>After the request is saved, use the file-share button to send these images/files through WhatsApp.</span>
+                  <small>{t("OPTIONAL PROJECT FILES / PHOTOS")}</small>
+                  <b>{t("Roof photo, electricity bill, existing equipment photo or project note.")}</b>
+                  <span>{t("After the request is saved, use the file-share button to send these images/files through WhatsApp.")}</span>
                 </div>
                 <label className="contactUploadButton">
-                  Choose Files
+                  {t("Choose Files")}
                   <input accept="image/*,.pdf" multiple type="file" onChange={handleFiles} />
                 </label>
                 <div className="contactFileNames">
-                  {fileNames.length ? fileNames.join(", ") : "No files selected."}
+                  {fileNames.length ? fileNames.join(", ") : t("No files selected.")}
                 </div>
               </div>
 
-              <label className="contactNotesLabel">
-                Project / Product / Visit Notes
-                <textarea
-                  placeholder="Tell Desh Solar anything else that would help understand the request."
+              <label className="contactNotesLabel">{t("Project / Product / Visit Notes")}<textarea
+                  placeholder={t("Tell Desh Solar anything else that would help understand the request.")}
                   rows={5}
                   value={notes}
                   onChange={(event) => setNotes(event.target.value)}
@@ -1057,20 +1014,20 @@ export default function ContactPageClient() {
                 <label>
                   <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
                   {route === "review"
-                    ? "I agree that Desh Solar may store this review and contact me if follow-up is needed."
-                    : "I agree that Desh Solar may use these details to respond to this request."}
+                    ? t("I agree that Desh Solar may store this review and contact me if follow-up is needed.")
+                    : t("I agree that Desh Solar may use these details to respond to this request.")}
                 </label>
               </div>
 
               <div className="contactSubmitRow">
                 <button className="demoBtn" type="submit" disabled={status === "submitting"}>
                   {status === "submitting"
-                    ? "Preparing WhatsApp…"
+                    ? t("Preparing WhatsApp…")
                     : route === "review"
-                      ? "Submit Review via WhatsApp →"
-                      : "Send Request via WhatsApp →"}
+                      ? t("Submit Review via WhatsApp →")
+                      : t("Send Request via WhatsApp →")}
                 </button>
-                <span className={status === "success" ? "success" : ""}>{statusMessage}</span>
+                <span className={status === "success" ? "success" : ""}>{t(statusMessage)}</span>
               </div>
                 </>
               )}
@@ -1080,25 +1037,25 @@ export default function ContactPageClient() {
           {route !== "support" && (
             <aside className="contactSummaryCard">
               <div className="contactSummarySticky">
-                <small>LIVE REQUEST SUMMARY</small>
-                <h3>{activeMeta.summary}</h3>
+                <small>{t("LIVE REQUEST SUMMARY")}</small>
+                <h3>{t(activeMeta.summary)}</h3>
                 <div className="summaryRows">
-                  <div><span>Name</span><b>{cleanText(name) || "Not provided"}</b></div>
-                  <div><span>Phone</span><b>{cleanText(phone) || "Not provided"}</b></div>
-                  <div><span>Location</span><b>{cleanText(location) || "Not provided"}</b></div>
-                  <div><span>Route</span><b>{activeMeta.title}</b></div>
-                  <div><span>{route === "review" ? "Review" : "Project / Product"}</span><b>{detail}</b></div>
-                  <div><span>Status</span><b>{status === "success" ? "Sent" : "Draft"}</b></div>
+                  <div><span>{t("Name")}</span><b>{cleanText(name) || t("Not provided")}</b></div>
+                  <div><span>{t("Phone")}</span><b>{cleanText(phone) || t("Not provided")}</b></div>
+                  <div><span>{t("Location")}</span><b>{cleanText(location) || t("Not provided")}</b></div>
+                  <div><span>{t("Route")}</span><b>{t(activeMeta.title)}</b></div>
+                  <div><span>{route === "review" ? t("Review") : t("Project / Product")}</span><b>{localizeDetail(detail, t)}</b></div>
+                  <div><span>{t("Status")}</span><b>{status === "success" ? t("Sent") : t("Draft")}</b></div>
                 </div>
                 <div className="summaryNextStep">
-                  <small>NEXT BEST STEP</small>
-                  <b>{activeMeta.next}</b>
+                  <small>{t("NEXT BEST STEP")}</small>
+                  <b>{t(activeMeta.next)}</b>
                 </div>
                 {activeMeta.link && (
                   activeMeta.link.startsWith("#") ? (
-                    <a href={activeMeta.link}>{activeMeta.linkLabel}</a>
+                    <a href={activeMeta.link}>{t(activeMeta.linkLabel)}</a>
                   ) : (
-                    <Link href={activeMeta.link}>{activeMeta.linkLabel}</Link>
+                    <Link href={activeMeta.link}>{t(activeMeta.linkLabel)}</Link>
                   )
                 )}
               </div>
@@ -1109,16 +1066,16 @@ export default function ContactPageClient() {
         {status === "success" && (
           <section className="contactResultPanel" id="contactResultPanel">
             <div>
-              <div className="demoEyebrow">Request Saved</div>
+              <div className="demoEyebrow">{t("Request Saved")}</div>
               <h2>
                 {route === "review"
-                  ? "Your review is ready on WhatsApp."
-                  : "Your structured WhatsApp request is ready."}
+                  ? t("Your review is ready on WhatsApp.")
+                  : t("Your structured WhatsApp request is ready.")}
               </h2>
               <p>
                 {route === "review"
-                  ? "Your review was saved first. Check the prepared WhatsApp message and tap Send to share it with Desh Solar."
-                  : "Your contact details were saved first. Review the prepared WhatsApp message and tap Send. If you selected images or files, share them from the button below as a second step."}
+                  ? t("Your review was saved first. Check the prepared WhatsApp message and tap Send to share it with Desh Solar.")
+                  : t("Your contact details were saved first. Review the prepared WhatsApp message and tap Send. If you selected images or files, share them from the button below as a second step.")}
               </p>
               <div className="contactResultActions">
                 {whatsAppFallbackUrl && (
@@ -1127,25 +1084,21 @@ export default function ContactPageClient() {
                     href={whatsAppFallbackUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Open WhatsApp →
-                  </a>
+                  >{t("Open WhatsApp →")}</a>
                 )}
                 {route !== "review" && selectedFiles.length > 0 && (
                   <button
                     className="demoBtn secondary"
                     type="button"
                     onClick={shareSelectedFiles}
-                  >
-                    Share Selected Files →
-                  </button>
+                  >{t("Share Selected Files →")}</button>
                 )}
               </div>
             </div>
             <div className="contactResultRef">
-              <small>{route === "review" ? "REVIEW REFERENCE" : "REQUEST REFERENCE"}</small>
+              <small>{route === "review" ? t("REVIEW REFERENCE") : t("REQUEST REFERENCE")}</small>
               <b>{reference}</b>
-              <span>{activeMeta.title} • {detail}</span>
+              <span>{t(activeMeta.title)} • {localizeDetail(detail, t)}</span>
             </div>
           </section>
         )}
@@ -1153,12 +1106,12 @@ export default function ContactPageClient() {
         <section className="contactReachGrid">
           <div className="contactPhonePanel">
             <div>
-              <div className="demoEyebrow">Direct Contact</div>
-              <h2>Need to speak with someone?</h2>
-              <p>Call Desh Solar directly during service hours using either contact number.</p>
+              <div className="demoEyebrow">{t("Direct Contact")}</div>
+              <h2>{t("Need to speak with someone?")}</h2>
+              <p>{t("Call Desh Solar directly during service hours using either contact number.")}</p>
             </div>
             <div className="directPhone">
-              <small>DESH SOLAR CONTACT</small>
+              <small>{t("DESH SOLAR CONTACT")}</small>
               <div className="directPhoneNumbers">
                 <a href="tel:0255168220">0255168220</a>
                 <a href="tel:01754477488">01754-477488</a>
@@ -1168,7 +1121,7 @@ export default function ContactPageClient() {
 
           <aside className="contactSocialPanel">
             <div className="directContactSocials">
-              <small>EMAIL &amp; SOCIAL MEDIA</small>
+              <small>{t("EMAIL & SOCIAL MEDIA")}</small>
               <div
                 className="socialLinks footerContactSocials contactOfficeSocials"
                 aria-label="Desh Solar social media and messaging"
@@ -1278,33 +1231,31 @@ export default function ContactPageClient() {
             />
           </div>
           <div className="showroomCopy">
-            <div className="demoEyebrow">Visit Desh Solar</div>
-            <h2>Head Office</h2>
-            <p>Visit our head office for product consultation, complete-system discussion, project planning or customer-support needs.</p>
+            <div className="demoEyebrow">{t("Visit Desh Solar")}</div>
+            <h2>{t("Head Office")}</h2>
+            <p>{t("Visit our head office for product consultation, complete-system discussion, project planning or customer-support needs.")}</p>
             <div className="showroomDetails">
               <div className="showroomAddress">
-                <small>ADDRESS</small>
-                <b>28, Kazi Nazrul Islam Avenue</b>
-                <span>Navana Zohura Square, Abasik Gate, Ground Floor, Bangla Motor, Dhaka-1205</span>
+                <small>{t("ADDRESS")}</small>
+                <b>{t("28, Kazi Nazrul Islam Avenue")}</b>
+                <span>{t("Navana Zohura Square, Abasik Gate, Ground Floor, Bangla Motor, Dhaka-1205")}</span>
               </div>
               <div className="showroomHours">
-                <small>SERVICE HOURS</small>
-                <b>10:00 AM – 11:00 PM</b>
-                <span>7 days/week • Dhaka time</span>
+                <small>{t("SERVICE HOURS")}</small>
+                <b>{t("10:00 AM – 11:00 PM")}</b>
+                <span>{t("7 days/week • Dhaka time")}</span>
                 <strong className={`showroomHoursStatus${serviceOpen === false ? " closed" : ""}`}>
                   <i aria-hidden="true" />
                   {serviceOpen === true
-                    ? "Open now"
+                    ? t("Open now")
                     : serviceOpen === false
-                      ? "Closed now • Opens at 10:00 AM"
-                      : "Service hours"}
+                      ? t("Closed now • Opens at 10:00 AM")
+                      : t("Service hours")}
                 </strong>
               </div>
             </div>
             <div className="demoActions">
-              <button className="demoBtn" type="button" onClick={() => selectRoute("visit", true)}>
-                Request Visit Consultation →
-              </button>
+              <button className="demoBtn" type="button" onClick={() => selectRoute("visit", true)}>{t("Request Visit Consultation →")}</button>
             </div>
           </div>
         </section>
@@ -1312,9 +1263,9 @@ export default function ContactPageClient() {
         <section className="prepareSection">
           <div className="contactSectionHead">
             <div>
-              <div className="demoEyebrow">Before You Contact Us</div>
-              <h2>A little preparation makes the consultation more useful.</h2>
-              <p>Select a project type to see the information that will help Desh Solar understand the requirement faster.</p>
+              <div className="demoEyebrow">{t("Before You Contact Us")}</div>
+              <h2>{t("A little preparation makes the consultation more useful.")}</h2>
+              <p>{t("Select a project type to see the information that will help Desh Solar understand the requirement faster.")}</p>
             </div>
           </div>
           <div className="prepareTabs">
@@ -1325,7 +1276,7 @@ export default function ContactPageClient() {
                 type="button"
                 onClick={() => setPrepareKey(key)}
               >
-                {key.charAt(0).toUpperCase() + key.slice(1)}
+                {t(key.charAt(0).toUpperCase() + key.slice(1))}
               </button>
             ))}
           </div>
@@ -1333,18 +1284,18 @@ export default function ContactPageClient() {
             <div className="prepareChecklist">
               {prepareData[prepareKey].map(([title, body], index) => (
                 <article key={title}>
-                  <span>0{index + 1}</span>
-                  <div><b>{title}</b><p>{body}</p></div>
+                  <span>{locale === "bn" ? toBanglaDigits(`0${index + 1}`) : `0${index + 1}`}</span>
+                  <div><b>{t(title)}</b><p>{t(body)}</p></div>
                 </article>
               ))}
             </div>
             <div className="prepareAction">
-              <small>OPTIONAL</small>
-              <h3>Prepare the technical numbers first.</h3>
-              <p>Use the Engineering Lab or Build Your System to calculate a better preliminary profile before contacting Desh Solar.</p>
+              <small>{t("OPTIONAL")}</small>
+              <h3>{t("Prepare the technical numbers first.")}</h3>
+              <p>{t("Use the Engineering Lab or Build Your System to calculate a better preliminary profile before contacting Desh Solar.")}</p>
               <div className="demoActions">
-                <Link className="demoBtn" href="/engineering-lab">Engineering Lab →</Link>
-                <Link className="demoBtn secondary" href="/build-your-system">Build Your System →</Link>
+                <Link className="demoBtn" href="/engineering-lab">{t("Engineering Lab →")}</Link>
+                <Link className="demoBtn secondary" href="/build-your-system">{t("Build Your System →")}</Link>
               </div>
             </div>
           </div>
@@ -1353,9 +1304,9 @@ export default function ContactPageClient() {
       </div>
 
       <section className="contactFutureBand">
-        <div className="countryMark">BD</div>
-        <small>Desh Solar • Bangladesh</small>
-        <h2>POWERING BANGLADESH FORWARD.</h2>
+        <div className="countryMark">{t("BD")}</div>
+        <small>{t("Desh Solar • Bangladesh")}</small>
+        <h2>{t("POWERING BANGLADESH FORWARD.")}</h2>
       </section>
     </>
   );
