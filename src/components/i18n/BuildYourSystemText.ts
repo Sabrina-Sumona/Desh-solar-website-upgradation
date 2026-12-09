@@ -344,7 +344,45 @@ const bengali: Record<string, string> = {
   "Storage option": "ব্যাটারি বিকল্প",
   "Array option": "সোলার প্যানেল বিকল্প",
   "Not selected": "নির্বাচিত নয়",
-  "Add energy and roof inputs to calculate a panel planning count.": "প্যানেলের সংখ্যা হিসাব করতে বিদ্যুৎ ব্যবহার ও ছাদের তথ্য দিন।"
+  "Add energy and roof inputs to calculate a panel planning count.": "প্যানেলের সংখ্যা হিসাব করতে বিদ্যুৎ ব্যবহার ও ছাদের তথ্য দিন।",
+  "Residential Hybrid System": "আবাসিক হাইব্রিড সোলার সিস্টেম",
+  "Commercial Hybrid Solar System": "বাণিজ্যিক হাইব্রিড সোলার সিস্টেম",
+  "Industrial Solar System": "শিল্পকারখানার সোলার সিস্টেম",
+  "Agricultural Solar System": "কৃষি সোলার সিস্টেম",
+  "Residential loads with comfort, kitchen, electronics and utility equipment. Add only the appliances that need solar or backup.": "বাসার আরাম, রান্নাঘর, ইলেকট্রনিক্স ও অন্যান্য যন্ত্রের লোড। শুধু সোলার বা ব্যাকআপে চালানোর প্রয়োজন এমন যন্ত্র যোগ করুন।",
+  "Common residential comfort loads.": "বাসায় ব্যবহৃত সাধারণ আরামদায়ক যন্ত্র।",
+  "Kitchen and household utility loads.": "রান্নাঘর ও গৃহস্থালির অন্যান্য যন্ত্র।",
+  "Entertainment, internet and personal computing.": "বিনোদন, ইন্টারনেট ও ব্যক্তিগত কম্পিউটার।",
+  "Water and other occasional household loads.": "পানি ও গৃহস্থালির মাঝে মাঝে ব্যবহৃত যন্ত্র।",
+  "Define property loads → backup hours → roof potential → electricity context → verify inverter, battery and PV compatibility.": "স্থাপনার লোড → ব্যাকআপের সময় → ছাদের সম্ভাবনা → বিদ্যুৎ ব্যবহার → ইনভার্টার, ব্যাটারি ও সোলার সামঞ্জস্য যাচাই।",
+  "Essential loads → startup surge → backup hours → inverter + storage architecture.": "জরুরি লোড → চালুর সময় অতিরিক্ত লোড → ব্যাকআপের সময় → ইনভার্টার ও ব্যাটারি পরিকল্পনা।",
+  "Pump rating → operating hours → solar window → irrigation system architecture.": "পাম্পের ক্ষমতা → কাজের সময় → সূর্যালোকের সময় → সেচের সিস্টেম পরিকল্পনা।",
+  "No estimated storage requirement": "ব্যাটারির আনুমানিক চাহিদা নেই",
+  "Storage target not established": "ব্যাটারির লক্ষ্য নির্ধারিত হয়নি",
+  "Add loads and backup hours to calculate the storage target.": "ব্যাটারির লক্ষ্য নির্ধারণ করতে যন্ত্রের লোড ও ব্যাকআপের সময় যোগ করুন।",
+  "System preview": "সিস্টেমের প্রিভিউ",
+  "Step 1 of 7": "ধাপ ১ / ৭",
+  "Step 2 of 7": "ধাপ ২ / ৭",
+  "Step 3 of 7": "ধাপ ৩ / ৭",
+  "Step 4 of 7": "ধাপ ৪ / ৭",
+  "Step 5 of 7": "ধাপ ৫ / ৭",
+  "Step 6 of 7": "ধাপ ৬ / ৭",
+  "Step 7 of 7": "ধাপ ৭ / ৭",
+  "Panel selection": "প্যানেল নির্বাচন",
+  "Battery selection": "ব্যাটারি নির্বাচন",
+  "Inverter selection": "ইনভার্টার নির্বাচন",
+  "Solar + load + battery": "সোলার + লোড + ব্যাটারি",
+  "PV": "সোলার প্যানেল",
+  "System": "সিস্টেম",
+  "Planning summary": "পরিকল্পনার সারসংক্ষেপ",
+  "Monthly units": "মাসিক ইউনিট",
+  "Solar planning preview": "সোলার পরিকল্পনার প্রিভিউ",
+  "Current system": "বর্তমান সিস্টেম",
+  "Planning panels": "পরিকল্পিত প্যানেল",
+  "Estimated peak power": "আনুমানিক সর্বোচ্চ ক্ষমতা",
+  "Total selected products": "মোট নির্বাচিত পণ্য",
+  "Selected product cost": "নির্বাচিত পণ্যের মূল্য",
+  "View product →": "পণ্য দেখুন →"
 };
 
 const bnDigits = "০১২৩৪৫৬৭৮৯";
@@ -355,15 +393,35 @@ function digits(value: string): string {
 function translate(value: string): string {
   const exact = bengali[value];
   if (exact) return exact;
-  // Dynamic UI strings are formatted without changing calculation values.
+
+  // Only localize clearly numeric *display text*. Do not alter product names,
+  // model numbers, SKU strings, form values, or the actual calculation data.
   if (/^Step [0-9]+ of 7$/.test(value)) {
     return digits(value.replace("Step ", "ধাপ ").replace(" of 7", " / ৭"));
   }
-  if (/^Step [0-9]+ •/.test(value)) {
-    return digits(value.replace(/^Step /, "ধাপ "));
+  if (/^Step [0-9]+ •/.test(value)) return digits(value.replace(/^Step /, "ধাপ "));
+  if (/^[0-9]+(?:\.[0-9]+)?\s*hours?$/.test(value)) {
+    return digits(value.replace(/hours?$/, "ঘণ্টা"));
   }
-  if (/^[0-9]+ hours?$/.test(value)) return digits(value.replace("hours", "ঘণ্টা").replace("hour", "ঘণ্টা"));
-  if (/^[0-9]+ h$/.test(value)) return digits(value.replace(" h", " ঘণ্টা"));
+  if (/^[0-9]+(?:\.[0-9]+)?\s*h$/.test(value)) {
+    return digits(value.replace(/h$/, "ঘণ্টা"));
+  }
+  if (/^[0-9]+(?:\.[0-9]+)?\s*panels?$/.test(value)) {
+    return digits(value.replace(/panels?$/, "প্যানেল"));
+  }
+  // Keep official units in Latin script: W, kW, kWp, kWh, HP, sq ft.
+  if (/^[৳\s0-9.,%×+\-/]+(?:\s*(?:W|kW|kWp|kWh|kWh\/day|kWh\/month|kWh\/year|Wh|HP|sq ft|hours?|h|panels?|class|\/mo|\/month))?(?:\s*\/\s*[0-9]+)?$/i.test(value)) {
+    return digits(value)
+      .replace(/\bhours?\b/g, "ঘণ্টা")
+      .replace(/\bpanels?\b/g, "প্যানেল")
+      .replace(/\bclass\b/g, "শ্রেণি");
+  }
+  if (/^[0-9]+(?:\.[0-9]+)?%\s*daytime$/.test(value)) {
+    return digits(value.replace("daytime", "দিনের ব্যবহার"));
+  }
+  if (/^[0-9]+(?:\.[0-9]+)?\s*(?:kW|kWp|kWh)\s*class$/i.test(value)) {
+    return digits(value.replace("class", "শ্রেণি"));
+  }
   return value;
 }
 

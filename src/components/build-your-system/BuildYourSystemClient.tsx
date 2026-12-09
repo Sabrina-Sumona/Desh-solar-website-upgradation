@@ -330,6 +330,15 @@ const batteryCapacityKWh = (product: Product | null) => {
   return null;
 };
 
+// Guard the system builder against catalogue items that are tool battery packs,
+// which must never be presented as stationary solar storage.
+const isSolarStorageBattery = (product: Product | null): boolean => {
+  if (!product || product.category !== "battery") return false;
+  if (/\b(drill|screwdriver|grinder|impact wrench|power tool|cordless)\b/i.test(product.name)) return false;
+  const capacity = batteryCapacityKWh(product);
+  return capacity !== null && capacity >= 0.1;
+};
+
 const productLooksThreePhase = (product: Product | null) => {
   if (!product) return false;
   const haystack = `${product.name} ${product.search}`.toLowerCase();
@@ -794,7 +803,7 @@ export default function BuildYourSystemClient() {
   );
 
   const builderBattery = useMemo(
-    () => products.find((product) => product.id === builderSelection.batteryId) ?? null,
+    () => products.find((product) => product.id === builderSelection.batteryId && isSolarStorageBattery(product)) ?? null,
     [builderSelection.batteryId],
   );
 
@@ -979,7 +988,8 @@ export default function BuildYourSystemClient() {
     if (!builderPicker) return [];
 
     const list = products.filter(
-      (product) => product.category === builderPicker,
+      (product) => product.category === builderPicker &&
+        (builderPicker !== "battery" || isSolarStorageBattery(product)),
     );
 
     if (builderPicker === "panel") {
@@ -1172,7 +1182,7 @@ export default function BuildYourSystemClient() {
 
   const recommendedBatteryProduct = () => {
     const candidates = products
-      .filter((product) => product.category === "battery")
+      .filter((product) => isSolarStorageBattery(product))
       .map((product) => ({
         product,
         capacity: batteryCapacityKWh(product),
@@ -1238,9 +1248,7 @@ export default function BuildYourSystemClient() {
       [...catalogSystemProducts]
         .reverse()
         .find(
-          (product) =>
-            product.category ===
-            "battery",
+          (product) => isSolarStorageBattery(product),
         ) ?? null;
 
     const panel =
@@ -1363,6 +1371,7 @@ export default function BuildYourSystemClient() {
     } else if (product.category === "inverter") {
       nextSelection.inverterId = product.id;
     } else if (product.category === "battery") {
+      if (!isSolarStorageBattery(product)) return;
       const capacity = batteryCapacityKWh(product);
 
       nextSelection.batteryId = product.id;
