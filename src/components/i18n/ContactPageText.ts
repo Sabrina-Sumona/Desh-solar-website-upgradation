@@ -227,7 +227,6 @@ export const contactBn: Record<string, string> = {
   "File share opened. Choose WhatsApp and select the Desh Solar conversation to send the images/files.": "ফাইল শেয়ার চালু হয়েছে। WhatsApp-এ দেশ সোলারের কথোপকথন বেছে নিন।",
   "Could not open file sharing. Open WhatsApp and attach the selected images manually.": "ফাইল শেয়ার চালু হয়নি। WhatsApp-এ ফাইল সংযুক্ত করুন।",
   "Choose Files": "ফাইল নির্বাচন করুন",
-  "EMAIL & SOCIAL MEDIA": "ইমেইল ও সামাজিক যোগাযোগমাধ্যম",
   "Roof photo, electricity bill, existing equipment photo or project note.": "ছাদের ছবি, বিদ্যুৎ বিল, বিদ্যমান যন্ত্রপাতির ছবি বা প্রকল্পের নোট।",
   "Tell us about your experience with Desh Solar.": "দেশ সোলারের সঙ্গে আপনার অভিজ্ঞতা জানান।",
   "This is a consultation request only. It is not a confirmed appointment until Desh Solar confirms it.": "এটি শুধু পরামর্শের অনুরোধ। দেশ সোলার নিশ্চিত না করা পর্যন্ত সাক্ষাতের সময় চূড়ান্ত নয়।",
