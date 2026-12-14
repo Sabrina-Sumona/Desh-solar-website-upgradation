@@ -723,7 +723,7 @@ export default async function ProductDetailsPage({
 
                     <h3>
                       <Link href={`/products/${related.id}`}>
-                        {related.name}
+                        <LocalizedProductText value={related.name} productTitle />
                       </Link>
                     </h3>
 
