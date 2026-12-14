@@ -1,0 +1,120 @@
+﻿field,english,affected_products,phaseB_mapping,review_status
+warranty,Confirm current manufacturer / Desh Solar warranty,543,প্রস্তুতকারক / দেশ সোলারের বর্তমান ওয়ারেন্টি নিশ্চিত করুন,mapped_foundation
+role,Conversion + Control,173,রূপান্তর ও নিয়ন্ত্রণ,mapped_foundation
+bestFor,Solar Conversion,173,সৌরবিদ্যুৎ রূপান্তর,mapped_foundation
+bestFor,System Integration,173,সিস্টেম সমন্বয়,mapped_foundation
+bestFor,Energy Storage,103,শক্তি সংরক্ষণ,mapped_foundation
+subcategory,Lithium Battery,92,লিথিয়াম ব্যাটারি,mapped_foundation
+bestFor,Lithium Battery,92,লিথিয়াম ব্যাটারি,mapped_foundation
+role,Backup Conversion + Control,79,ব্যাকআপ রূপান্তর ও নিয়ন্ত্রণ,mapped_foundation
+bestFor,Home / Office Backup,79,বাসা / অফিসের ব্যাকআপ,mapped_foundation
+bestFor,Power Continuity,79,নিরবচ্ছিন্ন বিদ্যুৎ,mapped_foundation
+role,Balance of System,75,সিস্টেমের সহায়ক উপকরণ,mapped_foundation
+bestFor,Balance of System,75,সিস্টেমের সহায়ক উপকরণ,mapped_foundation
+bestFor,Solar Installation,75,সোলার স্থাপন,mapped_foundation
+subcategory,On-Grid Inverter,61,অন-গ্রিড ইনভার্টার,mapped_foundation
+bestFor,On-Grid Inverter,61,অন-গ্রিড ইনভার্টার,mapped_foundation
+subcategory,Off-Grid Hybrid Inverter,47,অফ-গ্রিড হাইব্রিড ইনভার্টার,mapped_foundation
+bestFor,Off-Grid Hybrid Inverter,47,অফ-গ্রিড হাইব্রিড ইনভার্টার,mapped_foundation
+subcategory,On-Grid Hybrid Inverter,47,অন-গ্রিড হাইব্রিড ইনভার্টার,mapped_foundation
+bestFor,On-Grid Hybrid Inverter,47,অন-গ্রিড হাইব্রিড ইনভার্টার,mapped_foundation
+subcategory,Solar IPS,45,সোলার আইপিএস,mapped_foundation
+bestFor,Solar IPS,45,সোলার আইপিএস,mapped_foundation
+role,Portable Storage,32,বহনযোগ্য শক্তি সংরক্ষণ,mapped_foundation
+bestFor,Mobile Power,27,চলমান অবস্থায় বিদ্যুৎ,mapped_foundation
+bestFor,Outdoor / Emergency,27,বাইরের ব্যবহার / জরুরি পরিস্থিতি,mapped_foundation
+bestFor,Portable Backup,27,বহনযোগ্য ব্যাকআপ,mapped_foundation
+subcategory,Portable Power Station,27,বহনযোগ্য পাওয়ার স্টেশন,mapped_foundation
+subcategory,Bifacial Solar Panel,24,বাইফেসিয়াল সোলার প্যানেল,mapped_foundation
+bestFor,Bifacial Solar Panel,24,বাইফেসিয়াল সোলার প্যানেল,mapped_foundation
+subcategory,Charge Controller,17,চার্জ কন্ট্রোলার,mapped_foundation
+bestFor,Charge Controller,17,চার্জ কন্ট্রোলার,mapped_foundation
+categoryLabel,Lithium Battery,16,লিথিয়াম ব্যাটারি,mapped_foundation
+subcategory,Solar Accessory,14,সোলারের আনুষঙ্গিক উপকরণ,mapped_foundation
+bestFor,Solar Accessory,14,সোলারের আনুষঙ্গিক উপকরণ,mapped_foundation
+subcategory,Home IPS,11,বাসার আইপিএস,mapped_foundation
+bestFor,Home IPS,11,বাসার আইপিএস,mapped_foundation
+bestFor,Hybrid Backup,10,হাইব্রিড ব্যাকআপ,mapped_foundation
+subcategory,Connector,9,কানেক্টর,mapped_foundation
+bestFor,Connector,9,কানেক্টর,mapped_foundation
+role,Complete Solar Pump Solution,7,সম্পূর্ণ সোলার পাম্প সমাধান,mapped_foundation
+role,Control + Conversion,7,নিয়ন্ত্রণ ও রূপান্তর,mapped_foundation
+bestFor,Home Backup,7,বাসার ব্যাকআপ,mapped_foundation
+bestFor,Irrigation,7,সেচ,mapped_foundation
+bestFor,Solar Pumping,7,সোলার পাম্পিং,mapped_foundation
+subcategory,Tubular Battery,7,টিউবুলার ব্যাটারি,mapped_foundation
+bestFor,12V Systems,6,12V সিস্টেম,mapped_foundation
+subcategory,DC Cable,6,DC কেবল,mapped_foundation
+bestFor,DC Cable,6,DC কেবল,mapped_foundation
+bestFor,Tubular Battery,6,টিউবুলার ব্যাটারি,mapped_foundation
+bestFor,Compact Storage,5,স্বল্প জায়গার শক্তি সংরক্ষণ,mapped_foundation
+subcategory,AC Circuit Breaker,3,AC সার্কিট ব্রেকার,mapped_foundation
+bestFor,AC Circuit Breaker,3,AC সার্কিট ব্রেকার,mapped_foundation
+subcategory,AVR / Voltage Stabilizer,3,AVR / ভোল্টেজ স্ট্যাবিলাইজার,mapped_foundation
+bestFor,AVR / Voltage Stabilizer,3,AVR / ভোল্টেজ স্ট্যাবিলাইজার,mapped_foundation
+subcategory,DC MCB,3,DC MCB,mapped_foundation
+bestFor,DC MCB,3,DC MCB,mapped_foundation
+bestFor,Emergency Backup,3,জরুরি ব্যাকআপ,mapped_foundation
+bestFor,Hybrid,3,হাইব্রিড,mapped_foundation
+bestFor,Small Business,3,ছোট ব্যবসা,mapped_foundation
+bestFor,Small Loads,3,স্বল্প লোড,mapped_foundation
+subcategory,Solar Lighting,3,সোলার আলোকসজ্জা,mapped_foundation
+bestFor,Solar Lighting,3,সোলার আলোকসজ্জা,mapped_foundation
+bestFor,Three Phase,3,থ্রি ফেজ,mapped_foundation
+subcategory,AC MCB,2,AC MCB,mapped_foundation
+bestFor,AC MCB,2,AC MCB,mapped_foundation
+bestFor,Bifacial,2,বাইফেসিয়াল,mapped_foundation
+subcategory,DC SPD,2,DC SPD,mapped_foundation
+bestFor,DC SPD,2,DC SPD,mapped_foundation
+bestFor,High-output PV,2,উচ্চ ক্ষমতার PV,mapped_foundation
+bestFor,Higher Ah,2,বেশি Ah,mapped_foundation
+bestFor,Home Hybrid,2,বাসার হাইব্রিড,mapped_foundation
+bestFor,Large Home,2,বড় বাসা,mapped_foundation
+bestFor,Large Portable Backup,2,বড় বহনযোগ্য ব্যাকআপ,mapped_foundation
+bestFor,Large Storage,2,বড় শক্তি সংরক্ষণ,mapped_foundation
+bestFor,Long Backup,2,দীর্ঘ ব্যাকআপ,mapped_foundation
+subcategory,Mounting Structure,2,মাউন্টিং কাঠামো,mapped_foundation
+bestFor,Mounting Structure,2,মাউন্টিং কাঠামো,mapped_foundation
+bestFor,Single Phase,2,সিঙ্গেল ফেজ,mapped_foundation
+subcategory,VA / Voltage Protector,2,VA / ভোল্টেজ প্রটেক্টর,mapped_foundation
+bestFor,VA / Voltage Protector,2,VA / ভোল্টেজ প্রটেক্টর,mapped_foundation
+warranty,12-year product / 30-year linear listed,1,,needs_review
+bestFor,12V-class applications,1,12V শ্রেণির ব্যবহার,mapped_foundation
+warranty,18 months listed,1,,needs_review
+bestFor,24V Systems,1,24V সিস্টেম,mapped_foundation
+warranty,25 years listed,1,,needs_review
+bestFor,48/51V Class,1,48/51V শ্রেণি,mapped_foundation
+bestFor,4kWh Storage,1,4kWh শক্তি সংরক্ষণ,mapped_foundation
+warranty,5 years listed,1,,needs_review
+subcategory,AC SPD,1,AC SPD,mapped_foundation
+bestFor,AC SPD,1,AC SPD,mapped_foundation
+subcategory,ATS,1,ATS,mapped_foundation
+bestFor,ATS,1,ATS,mapped_foundation
+subcategory,Cable Management,1,কেবল ব্যবস্থাপনা,mapped_foundation
+bestFor,Cable Management,1,কেবল ব্যবস্থাপনা,mapped_foundation
+bestFor,Compact Battery,1,ছোট আকারের ব্যাটারি,mapped_foundation
+subcategory,DC Circuit Breaker,1,DC সার্কিট ব্রেকার,mapped_foundation
+bestFor,DC Circuit Breaker,1,DC সার্কিট ব্রেকার,mapped_foundation
+subcategory,DC Fuse,1,DC ফিউজ,mapped_foundation
+bestFor,DC Fuse,1,DC ফিউজ,mapped_foundation
+subcategory,DC MCCB,1,DC MCCB,mapped_foundation
+bestFor,DC MCCB,1,DC MCCB,mapped_foundation
+bestFor,Emergency Power,1,জরুরি বিদ্যুৎ,mapped_foundation
+subcategory,Fuse Holder,1,ফিউজ হোল্ডার,mapped_foundation
+bestFor,Fuse Holder,1,ফিউজ হোল্ডার,mapped_foundation
+bestFor,General PV,1,সাধারণ PV,mapped_foundation
+bestFor,Home Essentials,1,বাসার জরুরি প্রয়োজন,mapped_foundation
+subcategory,Hybrid Solar Inverter,1,হাইব্রিড সোলার ইনভার্টার,mapped_foundation
+bestFor,Hybrid Solar Inverter,1,হাইব্রিড সোলার ইনভার্টার,mapped_foundation
+subcategory,Lightning Protection,1,বজ্রপাত সুরক্ষা,mapped_foundation
+bestFor,Lightning Protection,1,বজ্রপাত সুরক্ষা,mapped_foundation
+bestFor,Mid-size Storage,1,মাঝারি শক্তি সংরক্ষণ,mapped_foundation
+bestFor,N-Type TOPCon,1,N-Type TOPCon,mapped_foundation
+subcategory,Online UPS,1,অনলাইন UPS,mapped_foundation
+bestFor,Online UPS,1,অনলাইন UPS,mapped_foundation
+bestFor,Small Backup,1,স্বল্প ব্যাকআপ,mapped_foundation
+bestFor,Smaller arrays,1,ছোট সোলার অ্যারে,mapped_foundation
+subcategory,Solar Tools,1,সোলার সরঞ্জাম,mapped_foundation
+bestFor,Solar Tools,1,সোলার সরঞ্জাম,mapped_foundation
+subcategory,UPS Battery,1,UPS ব্যাটারি,mapped_foundation
+bestFor,UPS Battery,1,UPS ব্যাটারি,mapped_foundation
