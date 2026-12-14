@@ -41,6 +41,18 @@ type CartItem = {
   qty: number;
 };
 
+function localizedCatalogGenericLabel(label: string, locale: "en" | "bn") {
+  if (locale !== "bn") return label;
+  const labels: Record<string, string> = {
+    "Complete System": "সম্পূর্ণ সিস্টেম",
+    "Complete Systems": "সম্পূর্ণ সিস্টেম",
+    "COMPLETE SYSTEM": "সম্পূর্ণ সিস্টেম",
+    "Combo Package": "কম্বো প্যাকেজ",
+    "Pump Package": "পাম্প প্যাকেজ",
+    "Other": "অন্যান্য",
+  };
+  return labels[label.trim()] ?? label;
+}
 const CART_KEY = "deshSolarCartV1";
 const PRODUCTS_PER_PAGE = 24;
 const PRODUCTS_PER_PAGE_FIVE_COLUMNS = 25;
@@ -404,15 +416,15 @@ function ProductCard({
           sizes="(max-width: 639px) 145px, (max-width: 899px) 50vw, (max-width: 1279px) 33vw, 25vw"
         />
         <span className="realProductBadge">
-          {t(product.categoryLabel || categoryLabels[product.category])}
+          {localizedCatalogGenericLabel(t(product.categoryLabel || categoryLabels[product.category]), locale)}
         </span>
       </Link>
 
       <div className="realProductBody">
         <div className="plProductHeader">
           <div>
-            <span>{t(product.categoryLabel || categoryLabels[product.category])}</span>
-            <b>{product.brandLabel}</b>
+            <span>{localizedCatalogGenericLabel(t(product.categoryLabel || categoryLabels[product.category]), locale)}</span>
+            <b>{localizedCatalogGenericLabel(product.brandLabel, locale)}</b>
           </div>
 
           <span className="plRating" aria-label="Desh Solar catalogue product">
@@ -1235,7 +1247,7 @@ export default function ProductsCatalog({
             <option value="all">{t("All brands")}</option>
             {brands.map((item) => (
               <option key={item.value} value={item.value}>
-                {t(item.label)}
+                {localizedCatalogGenericLabel(t(item.label), locale)}
               </option>
             ))}
           </select>
