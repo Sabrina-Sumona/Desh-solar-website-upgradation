@@ -301,6 +301,16 @@ function numericPower(value: string) {
   return match ? Number(match[0]) : 0;
 }
 
+function localizePackageTitle(title: string): string {
+  // Presentation only. Keep IDs, product catalog names and electrical ratings unchanged.
+  return title
+    .replace(/Off-Grid Hybrid Solar Power System/gi, "à¦…à¦«-à¦—à§à¦°à¦¿à¦¡ à¦¹à¦¾à¦‡à¦¬à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
+    .replace(/On-Grid Hybrid Solar Power System/gi, "à¦…à¦¨-à¦—à§à¦°à¦¿à¦¡ à¦¹à¦¾à¦‡à¦¬à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
+    .replace(/Off-Grid Solar Power System/gi, "à¦…à¦«-à¦—à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
+    .replace(/On-Grid Solar Power System/gi, "à¦…à¦¨-à¦—à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
+    .replace(/Hybrid Solar Power System/gi, "à¦¹à¦¾à¦‡à¦¬à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
+    .replace(/Solar Pump Package/gi, "à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦®à§à¦ª à¦ªà§à¦¯à¦¾à¦•à§‡à¦œ");
+}
 function ProductCard({
   product,
   onQuickView,
@@ -433,7 +443,7 @@ function ProductCard({
         </div>
 
         <h3>
-          <Link href={`/products/${product.id}`}>{product.name}</Link>
+          <Link href={`/products/${product.id}`}>{locale === "bn" && catalogMode === "packages" ? localizePackageTitle(product.name) : product.name}</Link>
         </h3>
 
         <div className="realProductPrice">
