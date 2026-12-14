@@ -3,6 +3,9 @@
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const translations: Record<string,string> = {
+  // DESHSOLAR_PLANNING_SENTENCES_V2
+  "Use panel wattage as one part of array design; roof geometry, string voltage and inverter MPPT limits still determine the final layout.": "সোলার প্যানেলের ক্ষমতা সম্পূর্ণ পরিকল্পনার একটি অংশ মাত্র। চূড়ান্ত প্যানেল বিন্যাস নির্ধারণে ছাদের আকৃতি, স্ট্রিং ভোল্টেজ এবং ইনভার্টারের MPPT সীমাও বিবেচনা করতে হবে।",
+  "Use panel wattage as one part of array design. Roof geometry, string voltage and inverter MPPT limits still determine the final layout.": "সোলার প্যানেলের ক্ষমতা সম্পূর্ণ পরিকল্পনার একটি অংশ মাত্র। চূড়ান্ত প্যানেল বিন্যাস নির্ধারণে ছাদের আকৃতি, স্ট্রিং ভোল্টেজ এবং ইনভার্টারের MPPT সীমাও বিবেচনা করতে হবে।",
   "SOLAR PANEL TECHNICAL VIEW": "সোলার প্যানেলের কারিগরি বিবরণ",
   "Generation details that matter.": "বিদ্যুৎ উৎপাদনের গুরুত্বপূর্ণ তথ্য।",
   "This view keeps verified catalogue facts separate from the model-specific electrical values that should be confirmed from the final datasheet.": "এখানে যাচাইকৃত ক্যাটালগের তথ্য আলাদা দেখানো হয়েছে। মডেলভিত্তিক বৈদ্যুতিক তথ্য চূড়ান্ত ডেটাশিট থেকে নিশ্চিত করুন।",
