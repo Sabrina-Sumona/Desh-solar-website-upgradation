@@ -358,8 +358,8 @@ function localizePackageTitle(title: string): string {
     .replace(/\bWith\b/gi, "\u09b8\u09b9")
     .replace(/\bKit\b/gi, "\u0995\u09bf\u099f")
     // Convert standalone numbers and rating digits, not digits embedded in product/model IDs.
-    .replace(/(^|[^A-Za-z0-9])([0-9]+(?:\.[0-9]+)?)(?=\s*(?:kWh|kW|kWp|HP|Ah|W|V|C)\b)/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, d => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]))
-    .replace(/(^|[^A-Za-z0-9])([0-9]+)(?=\s*(?:\u09ab\u09cd\u09af\u09be\u09a8|\u09b2\u09be\u0987\u099f))/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, d => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]));
+    .replace(/(^|[^A-Za-z0-9])([0-9]+(?:\.[0-9]+)?)(?=\s*(?:kWh|kW|kWp|HP|Ah|W|V|C)\b)/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, (d: string) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]))
+    .replace(/(^|[^A-Za-z0-9])([0-9]+)(?=\s*(?:\u09ab\u09cd\u09af\u09be\u09a8|\u09b2\u09be\u0987\u099f))/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, (d: string) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]));
 }
 
 function localizeProductTitle(title: string): string {
