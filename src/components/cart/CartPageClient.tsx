@@ -1,6 +1,8 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { localizeCatalogUiTitle, localizeCatalogUiText } from "@/lib/i18n/catalogUiLocalization";
+import { localizeDisplayNumber } from "@/lib/i18n/catalogLocalization";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -95,6 +97,14 @@ function dispatchCartChange(items: CartItem[]) {
 
 export default function CartPageClient() {
   const { t, locale } = useLocale();
+  // DESHSOLAR_CART_PAGE_BN_V1: display only, never store translated cart data.
+  const displayNumber = (value: number) => localizeDisplayNumber(value, locale);
+  const displayMoney = (value: number) => locale === "bn"
+    ? `৳ ${Math.round(value).toLocaleString("bn-BD")}` : money(value);
+  const displayPrice = (value: string) => locale === "bn"
+    ? localizeDisplayNumber(t(value).replace(/^Tk\s*/i, "৳ "), locale) : value;
+  const displayName = (value: string) => localizeCatalogUiTitle(value, locale);
+  const displayCategory = (value: string) => localizeCatalogUiText(t(value), locale);
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
@@ -238,7 +248,7 @@ export default function CartPageClient() {
               <div>
                 <small>{t("CART ITEMS")}</small>
                 <h2>
-                  {itemCount}{" "}
+                  {displayNumber(itemCount)}{" "}
                   {itemCount === 1 ? t("item") : t("items")}
                 </h2>
               </div>
@@ -296,7 +306,7 @@ export default function CartPageClient() {
 
                     <div className={styles.itemInfo}>
                       <div className={styles.itemTopline}>
-                        <span>{item.category}</span>
+                        <span>{displayCategory(item.category)}</span>
 
                         {item.quoteOnly && (
                           <b>{t("Quote Required")}</b>
@@ -307,7 +317,7 @@ export default function CartPageClient() {
                         <Link
                           href={`/products/${item.id}`}
                         >
-                          {item.name}
+                          {displayName(item.name)}
                         </Link>
                       </h3>
 
@@ -323,7 +333,7 @@ export default function CartPageClient() {
                           >
                             {item.quoteOnly
                               ? t("Contact for price")
-                              : item.priceText}
+                              : displayPrice(item.priceText)}
                           </strong>
                         </div>
 
@@ -333,7 +343,7 @@ export default function CartPageClient() {
                           <div className={styles.quantity}>
                             <button
                               type="button"
-                              aria-label={`Decrease quantity of ${item.name}`}
+                              aria-label={locale === "bn" ? `পরিমাণ কমান: ${displayName(item.name)}` : `Decrease quantity of ${item.name}`}
                               onClick={() =>
                                 setQuantity(
                                   item.id,
@@ -344,11 +354,11 @@ export default function CartPageClient() {
                               −
                             </button>
 
-                            <span>{item.qty}</span>
+                            <span>{displayNumber(item.qty)}</span>
 
                             <button
                               type="button"
-                              aria-label={`Increase quantity of ${item.name}`}
+                              aria-label={locale === "bn" ? `পরিমাণ বাড়ান: ${displayName(item.name)}` : `Increase quantity of ${item.name}`}
                               onClick={() =>
                                 setQuantity(
                                   item.id,
@@ -366,7 +376,7 @@ export default function CartPageClient() {
                           <strong>
                             {item.quoteOnly
                               ? t("Quote")
-                              : money(
+                              : displayMoney(
                                   item.price * item.qty
                                 )}
                           </strong>
@@ -384,7 +394,7 @@ export default function CartPageClient() {
                             removeItem(item.id)
                           }
                         >
-                          Remove
+                          {t("Remove")}
                         </button>
                       </div>
                     </div>
@@ -399,8 +409,8 @@ export default function CartPageClient() {
             <h2>{t("Cart total")}</h2>
 
             <div className={styles.summaryRow}>
-              <span>Products</span>
-              <strong>{itemCount}</strong>
+              <span>{t("Products")}</span>
+              <strong>{displayNumber(itemCount)}</strong>
             </div>
 
             <div className={styles.summaryRow}>
