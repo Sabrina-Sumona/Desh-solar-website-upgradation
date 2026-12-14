@@ -269,6 +269,32 @@ export default function ContactPageClient() {
   const [whatsAppFallbackUrl, setWhatsAppFallbackUrl] = useState("");
   const [serviceOpen, setServiceOpen] = useState<boolean | null>(null);
 
+  // DESHSOLAR_CONTACT_PRODUCT_DEEPLINK_V1: opening Quick View's Ask About Product selects the product inquiry.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("source")?.trim().toLowerCase() !== "product") return;
+
+    setRoute("product");
+
+    // Form values are text only. The destination form still requires user submission.
+    const model = params.get("product")?.trim().slice(0, 240);
+    if (model) setProductModel(model);
+
+    const category = params.get("productType")?.trim().toLowerCase();
+    const categoryByType: Record<string, string> = {
+      panel: "Solar Panel",
+      inverter: "Inverter",
+      battery: "Lithium Battery",
+      system: "Complete Solar System",
+      ips: "Accessories / Other",
+      portable: "Accessories / Other",
+      component: "Accessories / Other",
+    };
+    if (category && categoryByType[category]) {
+      setProductCategory(categoryByType[category]);
+    }
+  }, []);
+
   const activeMeta = routeMeta[route];
 
   useEffect(() => {
