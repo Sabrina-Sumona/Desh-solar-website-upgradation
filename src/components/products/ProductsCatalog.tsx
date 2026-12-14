@@ -534,8 +534,8 @@ function ProductCard({
             <b>{localizedCatalogGenericLabel(product.brandLabel, locale)}</b>
           </div>
 
-          <span className="plRating" aria-label="Desh Solar catalogue product">
-            DESH SOLAR
+          <span className="plRating" aria-label={locale === "bn" ? "\u09a6\u09c7\u09b6 \u09b8\u09cb\u09b2\u09be\u09b0" : "Desh Solar catalogue product"}>
+            {locale === "bn" ? "\u09a6\u09c7\u09b6 \u09b8\u09cb\u09b2\u09be\u09b0" : "DESH SOLAR"}
           </span>
         </div>
 
