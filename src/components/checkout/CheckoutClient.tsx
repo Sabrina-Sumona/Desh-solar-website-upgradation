@@ -701,7 +701,7 @@ export default function CheckoutClient() {
                         event.target.value
                       )
                     }
-                    placeholder={locale === "bn" ? "01XXXXXXXXX অথবা +8801XXXXXXXXX" : "01XXXXXXXXX or +8801XXXXXXXXX"}
+                    placeholder={locale === "bn" ? "০১XXXXXXXXX অথবা +৮৮০১XXXXXXXXX" : "01XXXXXXXXX or +8801XXXXXXXXX"}
                     autoComplete="tel"
                     inputMode="tel"
                   />
