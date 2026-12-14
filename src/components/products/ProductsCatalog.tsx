@@ -303,7 +303,7 @@ function numericPower(value: string) {
 
 function localizePackageTitle(title: string): string {
   // Display-only translation: product IDs, catalog names, specs and units stay unchanged.
-  return title
+  const translated = title
     .replace(/\bSolar\s+Submersible\s+Pump\s+Complete\s+Solution\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09b8\u09be\u09ac\u09ae\u09be\u09b0\u09cd\u09b8\u09bf\u09ac\u09b2 \u09aa\u09be\u09ae\u09cd\u09aa\u09c7\u09b0 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09b8\u09ae\u09be\u09a7\u09be\u09a8")
     .replace(/\bSolar\s+Submersible\s+Pump\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09b8\u09be\u09ac\u09ae\u09be\u09b0\u09cd\u09b8\u09bf\u09ac\u09b2 \u09aa\u09be\u09ae\u09cd\u09aa")
     .replace(/\bOff[-\\s]?Grid\s+Hybrid\s+Solar\s+Power\s+System\b/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
@@ -336,6 +336,30 @@ function localizePackageTitle(title: string): string {
     .replace(/\bPower\s+System\b/gi, "\u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
     .replace(/\bSystem\b/gi, "\u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
     .replace(/\bVariant\b/gi, "\u09ad\u09cd\u09af\u09be\u09b0\u09bf\u09af\u09bc\u09c7\u09a8\u09cd\u099f");
+  // DESHSOLAR_PACKAGE_TITLE_V4: display-only post-processing; original catalog unchanged.
+  return translated
+    .replace(/\bComplete\s+Combo\s+Package\b/gi, "\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u0995\u09ae\u09cd\u09ac\u09cb \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c")
+    .replace(/\bCombo\s+Package\b/gi, "\u0995\u09ae\u09cd\u09ac\u09cb \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c")
+    .replace(/\bBattery\s+Pack\b/gi, "\u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf \u09aa\u09cd\u09af\u09be\u0995")
+    .replace(/\bAll[-\s]+in[-\s]+One\b/gi, "\u0985\u09b2-\u0987\u09a8-\u0993\u09af\u09bc\u09be\u09a8")
+    .replace(/\bSafety\s+Protection\s+Device\b/gi, "\u09a8\u09bf\u09b0\u09be\u09aa\u09a4\u09cd\u09a4\u09be \u09b8\u09c1\u09b0\u0995\u09cd\u09b7\u09be \u09af\u09a8\u09cd\u09a4\u09cd\u09b0")
+    .replace(/\bLi[-\s]?ion\b/gi, "\u09b2\u09bf-\u0986\u09af\u09bc\u09a8")
+    .replace(/\bLithium\b/gi, "\u09b2\u09bf\u09a5\u09bf\u09af\u09bc\u09be\u09ae")
+    .replace(/\bInverter\b/gi, "\u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0")
+    .replace(/\bBattery\b/gi, "\u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf")
+    .replace(/\bRouter\b/gi, "\u09b0\u09be\u0989\u099f\u09be\u09b0")
+    .replace(/\bLight\b/gi, "\u09b2\u09be\u0987\u099f")
+    .replace(/\bFan\b/gi, "\u09ab\u09cd\u09af\u09be\u09a8")
+    .replace(/\bHome\b/gi, "\u09b9\u09cb\u09ae")
+    .replace(/\bFull\b/gi, "\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3")
+    .replace(/\bComplete\b/gi, "\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3")
+    .replace(/\bCombo\b/gi, "\u0995\u09ae\u09cd\u09ac\u09cb")
+    .replace(/\bPackage\b/gi, "\u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c")
+    .replace(/\bWith\b/gi, "\u09b8\u09b9")
+    .replace(/\bKit\b/gi, "\u0995\u09bf\u099f")
+    // Convert standalone numbers and rating digits, not digits embedded in product/model IDs.
+    .replace(/(^|[^A-Za-z0-9])([0-9]+(?:\.[0-9]+)?)(?=\s*(?:kWh|kW|kWp|HP|Ah|W|V|C)\b)/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, d => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]))
+    .replace(/(^|[^A-Za-z0-9])([0-9]+)(?=\s*(?:\u09ab\u09cd\u09af\u09be\u09a8|\u09b2\u09be\u0987\u099f))/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, d => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]));
 }
 
 function ProductCard({
