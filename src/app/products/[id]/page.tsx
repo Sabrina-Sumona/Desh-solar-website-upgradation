@@ -719,7 +719,7 @@ export default async function ProductDetailsPage({
                   </Link>
 
                   <div className="pdRelatedBody">
-                    <small>{related.brandLabel}</small>
+                    <small><LocalizedProductText value={related.brandLabel} /></small>{/* DESHSOLAR_RELATED_ROLE_LABELS_V4 */}
 
                     <h3>
                       <Link href={`/products/${related.id}`}>
@@ -729,7 +729,7 @@ export default async function ProductDetailsPage({
 
                     <div className="pdRelatedMeta">
                       <b><LocalizedProductText value={related.priceText} price /></b>
-                      <span>{related.power}</span>
+                      <span><LocalizedProductText value={related.power} rating /></span>
                     </div>
 
                     <Link

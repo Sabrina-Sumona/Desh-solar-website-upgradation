@@ -46,7 +46,7 @@ function localizeDetailTitle(value: string): string {
 }
 
 /** Display-only localization. Keeps the server-rendered product data unchanged. */
-export default function LocalizedProductText({value, price = false, productTitle = false}: {value: string; price?: boolean; productTitle?: boolean}) {
+export default function LocalizedProductText({value, price = false, productTitle = false, rating = false}: {value: string; price?: boolean; productTitle?: boolean; rating?: boolean}) {
   const {locale,t} = useLocale();
   if (locale !== "bn") return <>{value}</>;
   if (price) return <>{value.replace(/^Tk\s*/i, "৳ ").replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)])}</>;
@@ -56,6 +56,10 @@ export default function LocalizedProductText({value, price = false, productTitle
     return <>{rating} অফ-গ্রিড হাইব্রিড সোলার পাওয়ার সিস্টেম</>;
   }
 
+  // DESHSOLAR_RELATED_ROLE_LABELS_V4: localized rating is presentation-only; retain W/kW/kWh units.
+  if (rating) {
+    return <>{value.replace(/[0-9]/g, (digit) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(digit)])}</>;
+  }
   if (productTitle) return <>{localizeDetailTitle(value)}</>;
 
   const packageLabels: Record<string, string> = {
@@ -97,5 +101,9 @@ export default function LocalizedProductText({value, price = false, productTitle
     const digits = "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef";
     return <>{value.replace(/[0-9]/g, (digit) => digits[Number(digit)])}</>;
   }
-  return <>{packageLabels[value] ?? t(value)}</>;
+  // DESHSOLAR_RELATED_ROLE_LABELS_V4: existing label dictionary may be called with mixed casing/spacing.
+  const matchedLabel = Object.keys(packageLabels).find(
+    (label) => label.trim().toLowerCase() === normalizedLabel
+  );
+  return <>{packageLabels[value] ?? (matchedLabel ? packageLabels[matchedLabel] : t(value))}</>;
 }
