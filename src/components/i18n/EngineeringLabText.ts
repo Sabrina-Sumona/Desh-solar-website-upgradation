@@ -2,6 +2,13 @@
 
 /** UI-only translations. Model values, IDs, numeric inputs and calculations remain unchanged. */
 const engineeringBn: Record<string, string> = {
+  // DESHSOLAR_ENGINEERING_DYNAMIC_BN_FIX_V2
+  "INVERTERS": "ইনভার্টারসমূহ",
+  "LITHIUM BATTERIES": "লিথিয়াম ব্যাটারি",
+  "PROTECTION": "সুরক্ষা",
+  "MONITORING": "পর্যবেক্ষণ",
+  "Panels define the physical generation surface. Engineers look beyond wattage to array voltage, current, temperature behaviour, mounting area and inverter operating limits.": "সোলার প্যানেল বিদ্যুৎ উৎপাদনের মূল অংশ। শুধু ওয়াটের পরিমাণ নয়, অ্যারের ভোল্টেজ, কারেন্ট, তাপমাত্রার প্রভাব, স্থাপনের জায়গা ও ইনভার্টারের কার্যক্ষমতার সীমাও যাচাই করতে হয়।",
+
   "Tools & Technology": "টুলস ও প্রযুক্তি",
   "Desh Solar": "দেশ সোলার",
   "Engineering Lab.": "ইঞ্জিনিয়ারিং ল্যাব।",
