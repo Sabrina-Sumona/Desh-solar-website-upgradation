@@ -552,6 +552,16 @@ function ProductCard({
           </div>
         </div>
 
+        {/* DESHSOLAR_CATALOG_IN_STOCK_V1 */}
+        <div
+          className="pqvdAvailability"
+          aria-label={t("Availability: In Stock")}
+          style={{ margin: 0 }}
+        >
+          <span aria-hidden="true" />
+          <strong>{t("In Stock")}</strong>
+        </div>
+
         <div className="piCardActionGrid">
           <button
             type="button"

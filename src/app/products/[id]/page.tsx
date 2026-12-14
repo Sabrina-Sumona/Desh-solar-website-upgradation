@@ -529,7 +529,7 @@ export default async function ProductDetailsPage({
 
                 <div className="pdAvailability">
                   <small><LocalizedProductText value="AVAILABILITY" /></small>
-                  <b><LocalizedProductText value={product.priceText.startsWith("Tk ") ? "Confirm availability" : "In Stock"} /></b>
+                  <b><LocalizedProductText value="In Stock" /></b>
                 </div>
               </div>
 
