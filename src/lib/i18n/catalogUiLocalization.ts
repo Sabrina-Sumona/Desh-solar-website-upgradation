@@ -171,6 +171,7 @@ export function localizeCatalogUiText(value: string, locale: "en"|"bn"): string 
 }
 
 const TITLE_PHRASES: ReadonlyArray<readonly [RegExp,string]> = [
+  [/(?<![A-Za-z0-9-])(?:Lithium\s+Iron\s+Phosphate)(?![A-Za-z0-9-])/gi, "লিথিয়াম আয়রন ফসফেট"],
   [/\bPortable\s+Power\s+Station\b/gi, "বহনযোগ্য পাওয়ার স্টেশন"],
   [/\bPortable\s+Solar\s+Panel\b/gi, "পোর্টেবল সোলার প্যানেল"],
   [/\bFoldable\s+Solar\s+Panel\b/gi, "ভাঁজযোগ্য সোলার প্যানেল"],
@@ -216,7 +217,6 @@ const TITLE_PHRASES: ReadonlyArray<readonly [RegExp,string]> = [
   [/(?<![A-Za-z0-9-])(?:Triple\s+Utility\s+Meter\s+Distribution)(?![A-Za-z0-9-])/gi, "তিনটি ইউটিলিটি মিটার সংযোগ"],
   [/(?<![A-Za-z0-9-])(?:Solar\s+System)(?![A-Za-z0-9-])/gi, "সোলার সিস্টেম"],
   [/(?<![A-Za-z0-9-])(?:Complete\s+Solution)(?![A-Za-z0-9-])/gi, "সম্পূর্ণ সমাধান"],
-  [/(?<![A-Za-z0-9-])(?:Lithium\s+Iron\s+Phosphate)(?![A-Za-z0-9-])/gi, "লিথিয়াম আয়রন ফসফেট"],
   [/(?<![A-Za-z0-9-])(?:High\s+Voltage)(?![A-Za-z0-9-])/gi, "উচ্চ ভোল্টেজ"],
   [/(?<![A-Za-z0-9-])(?:Energy\s+Storage)(?![A-Za-z0-9-])/gi, "শক্তি সংরক্ষণ"],
   [/(?<![A-Za-z0-9-])(?:Power\s+Station)(?![A-Za-z0-9-])/gi, "পাওয়ার স্টেশন"],

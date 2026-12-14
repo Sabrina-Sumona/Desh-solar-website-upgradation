@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { localizeCatalogUiText, localizeCatalogUiTitle } from "@/lib/i18n/catalogUiLocalization";
+import { localizeDisplayNumber } from "@/lib/i18n/catalogLocalization";
 import {
   useEffect,
   useMemo,
@@ -112,16 +115,56 @@ function writeCart(items: CartItem[]) {
   );
 }
 
-function formatMoney(value: number) {
-  return `৳ ${new Intl.NumberFormat("en-BD", {
+type DrawerLocale = "en" | "bn";
+
+// DESHSOLAR_CART_DRAWER_BN_V1: display-only translations for drawer-specific copy.
+const drawerBn: Readonly<Record<string, string>> = {
+  "Your Cart": "আপনার কার্ট",
+  "Close cart preview": "কার্টের সংক্ষিপ্ত বিবরণ বন্ধ করুন",
+  "Quote required": "দর জানতে হবে",
+  "YOUR CART IS EMPTY": "আপনার কার্ট খালি",
+  "Start with the products you need.": "প্রয়োজনীয় পণ্য দিয়ে শুরু করুন।",
+  "Add products to your cart and they will appear here instantly.": "কার্টে পণ্য যোগ করলে সঙ্গে সঙ্গে এখানে দেখা যাবে।",
+  "NO IMAGE": "ছবি নেই",
+  "Request quote": "দর জানতে হবে",
+  "Priced subtotal": "মূল্য উল্লেখিত পণ্যের উপমোট",
+  "Quote-only products are not included in the priced subtotal.": "যেসব পণ্যের দর জানতে হবে, সেগুলো এই উপমোটে অন্তর্ভুক্ত নয়।",
+  "View Cart": "কার্ট দেখুন",
+  "Product": "পণ্য",
+};
+
+function formatMoney(value: number, locale: DrawerLocale) {
+  const formatted = `৳ ${new Intl.NumberFormat("en-BD", {
     maximumFractionDigits: 0,
   }).format(value)}`;
+  return localizeDisplayNumber(formatted, locale);
 }
 
 export default function CartQuickDrawer({
   open,
   onClose,
 }: CartQuickDrawerProps) {
+  const { locale, t } = useLocale();
+  const label = (value: string) => locale === "bn" ? (drawerBn[value] ?? t(value)) : value;
+  const title = (value: string) => localizeCatalogUiTitle(value, locale);
+  const category = (value: string) => {
+    const translated = localizeCatalogUiText(value, locale);
+    return translated === value ? label(value) : translated;
+  };
+  const priceText = (value: string) => locale === "bn"
+    ? localizeDisplayNumber(label(value).replace(/^Tk\s*/i, "৳ "), locale)
+    : value;
+  const itemAction = (action: "view" | "remove" | "decrease" | "increase", name: string) => {
+    if (locale !== "bn") {
+      if (action === "view") return `View ${name}`;
+      if (action === "remove") return `Remove ${name} from cart`;
+      return `${action === "decrease" ? "Decrease" : "Increase"} quantity of ${name}`;
+    }
+    const display = title(name);
+    if (action === "view") return `${display} দেখুন`;
+    if (action === "remove") return `${display} কার্ট থেকে সরান`;
+    return `${display} এর পরিমাণ ${action === "decrease" ? "কমান" : "বাড়ান"}`;
+  };
   const [items, setItems] = useState<CartItem[]>([]);
   const closeButtonRef =
     useRef<HTMLButtonElement>(null);
@@ -293,7 +336,7 @@ export default function CartQuickDrawer({
       <button
         type="button"
         className="cartQuickBackdrop"
-        aria-label="Close cart preview"
+        aria-label={label("Close cart preview")}
         onClick={onClose}
       />
 
@@ -306,9 +349,9 @@ export default function CartQuickDrawer({
       >
         <div className="cartQuickHead">
           <div>
-            <small>SHOPPING CART</small>
+            <small>{label("SHOPPING CART")}</small>
             <h2 id="cartQuickTitle">
-              Your Cart
+              {label("Your Cart")}
             </h2>
           </div>
 
@@ -317,7 +360,7 @@ export default function CartQuickDrawer({
             type="button"
             className="cartQuickClose"
             onClick={onClose}
-            aria-label="Close cart preview"
+            aria-label={label("Close cart preview")}
           >
             ×
           </button>
@@ -325,16 +368,16 @@ export default function CartQuickDrawer({
 
         <div className="cartQuickSummary">
           <span>
-            {count}{" "}
-            {count === 1 ? "item" : "items"}
+            {localizeDisplayNumber(count, locale)}{" "}
+            {label(count === 1 ? "item" : "items")}
           </span>
 
           {items.length > 0 && (
             <b>
               {hasQuoteItems &&
               pricedItemCount === 0
-                ? "Quote required"
-                : formatMoney(subtotal)}
+                ? label("Quote required")
+                : formatMoney(subtotal, locale)}
             </b>
           )}
         </div>
@@ -357,20 +400,19 @@ export default function CartQuickDrawer({
                 </svg>
               </span>
 
-              <small>YOUR CART IS EMPTY</small>
+              <small>{label("YOUR CART IS EMPTY")}</small>
               <h3>
-                Start with the products you need.
+                {label("Start with the products you need.")}
               </h3>
               <p>
-                Add products to your cart and they
-                will appear here instantly.
+                {label("Add products to your cart and they will appear here instantly.")}
               </p>
 
               <Link
                 href="/products"
                 onClick={onClose}
               >
-                Browse Products →
+                {label("Browse Products →")}
               </Link>
             </div>
           ) : (
@@ -384,38 +426,38 @@ export default function CartQuickDrawer({
                     className="cartQuickItemImage"
                     href={`/products/${item.id}`}
                     onClick={onClose}
-                    aria-label={`View ${item.name}`}
+                    aria-label={itemAction("view", item.name)}
                   >
                     {item.image ? (
                       <Image
                         src={item.image}
-                        alt={item.name}
+                        alt={title(item.name)}
                         width={180}
                         height={140}
                         sizes="88px"
                       />
                     ) : (
-                      <span>NO IMAGE</span>
+                      <span>{label("NO IMAGE")}</span>
                     )}
                   </Link>
 
                   <div className="cartQuickItemBody">
-                    <small>{item.category}</small>
+                    <small>{category(item.category)}</small>
 
                     <h3>
                       <Link
                         href={`/products/${item.id}`}
                         onClick={onClose}
                       >
-                        {item.name}
+                        {title(item.name)}
                       </Link>
                     </h3>
 
                     <div className="cartQuickPriceRow">
                       <strong>
                         {item.quoteOnly
-                          ? "Request quote"
-                          : item.priceText}
+                          ? label("Request quote")
+                          : priceText(item.priceText)}
                       </strong>
 
                       {!item.quoteOnly &&
@@ -423,7 +465,8 @@ export default function CartQuickDrawer({
                           <span>
                             {formatMoney(
                               item.price *
-                                item.qty
+                                item.qty,
+                              locale
                             )}
                           </span>
                         )}
@@ -441,15 +484,15 @@ export default function CartQuickDrawer({
                           }
                           aria-label={
                             item.qty === 1
-                              ? `Remove ${item.name} from cart`
-                              : `Decrease quantity of ${item.name}`
+                              ? itemAction("remove", item.name)
+                              : itemAction("decrease", item.name)
                           }
                         >
                           −
                         </button>
 
                         <strong>
-                          {item.qty}
+                          {localizeDisplayNumber(item.qty, locale)}
                         </strong>
 
                         <button
@@ -461,7 +504,7 @@ export default function CartQuickDrawer({
                             )
                           }
                           disabled={item.qty >= 99}
-                          aria-label={`Increase quantity of ${item.name}`}
+                          aria-label={itemAction("increase", item.name)}
                         >
                           +
                         </button>
@@ -474,7 +517,7 @@ export default function CartQuickDrawer({
                           removeItem(item.id)
                         }
                       >
-                        Remove
+                        {label("Remove")}
                       </button>
                     </div>
                   </div>
@@ -489,23 +532,22 @@ export default function CartQuickDrawer({
             <div className="cartQuickTotals">
               <span>
                 {hasQuoteItems
-                  ? "Priced subtotal"
-                  : "Subtotal"}
+                  ? label("Priced subtotal")
+                  : label("Subtotal")}
               </span>
 
               <strong>
                 {hasQuoteItems &&
                 pricedItemCount === 0
-                  ? "Quote required"
-                  : formatMoney(subtotal)}
+                  ? label("Quote required")
+                  : formatMoney(subtotal, locale)}
               </strong>
             </div>
 
             {hasQuoteItems &&
               pricedItemCount > 0 && (
                 <p>
-                  Quote-only products are not
-                  included in the priced subtotal.
+                  {label("Quote-only products are not included in the priced subtotal.")}
                 </p>
               )}
 
@@ -514,7 +556,7 @@ export default function CartQuickDrawer({
               href="/cart"
               onClick={onClose}
             >
-              View Cart
+              {label("View Cart")}
               <span>→</span>
             </Link>
           </div>
