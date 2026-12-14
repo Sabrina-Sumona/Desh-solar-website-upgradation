@@ -21,9 +21,24 @@ function localizeDetailTitle(value: string): string {
     [/\bPanel\b/gi, "\u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2"],
     [/\bInverter\b/gi, "\u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0"],
     [/\bBattery\b/gi, "\u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf"],
+    // DESHSOLAR_DETAIL_IPS_V2: display-only phrases, original product metadata unchanged.
+    [/\bLithium\s+IPS\b/gi, "\u09b2\u09bf\u09a5\u09bf\u09af\u09bc\u09be\u09ae IPS"],
+    [/\bCombo\s+Package\b/gi, "\u0995\u09ae\u09cd\u09ac\u09cb \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c"],
+    [/\bComplete\s+Solution\b/gi, "\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09b8\u09ae\u09be\u09a7\u09be\u09a8"],
+    [/\bRouter\b/gi, "\u09b0\u09be\u0989\u099f\u09be\u09b0"],
+    [/\bLight\b/gi, "\u09b2\u09be\u0987\u099f"],
+    [/\bFan\b/gi, "\u09ab\u09cd\u09af\u09be\u09a8"],
+    [/\bLithium\b/gi, "\u09b2\u09bf\u09a5\u09bf\u09af\u09bc\u09be\u09ae"],
+    [/\bComplete\b/gi, "\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3"],
+    [/\bCombo\b/gi, "\u0995\u09ae\u09cd\u09ac\u09cb"],
+    [/\bPackage\b/gi, "\u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c"],
+    [/\bWith\b/gi, "\u09b8\u09b9"],
   ];
   let display = value;
   for (const [pattern, translation] of substitutions) display = display.replace(pattern, translation);
+  // Localize quantities in titles (e.g. 4 Fan + 5 Light), never numeric model identifiers.
+  display = display.replace(/\b(\d+)(?=\s+(?:\u09ab\u09cd\u09af\u09be\u09a8|\u09b2\u09be\u0987\u099f))/g,
+    (n) => n.replace(/[0-9]/g, (d) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]));
   // Convert numeric ratings only; do not alter embedded alphanumeric model IDs.
   display = display.replace(/\b\d+(?:\.\d+)?(?=(?:kWh|kW|W|V|HP)\b)/g,
     (number) => number.replace(/[0-9]/g, (digit) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(digit)]));
@@ -53,6 +68,9 @@ export default function LocalizedProductText({value, price = false, productTitle
     "Other": "অন্যান্য",
     "PV Generation": "সৌরবিদ্যুৎ উৎপাদন",
     "Solar Projects": "সোলার প্রকল্প",
+    "Solar Package": "\u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c",
+    "Complete Solution": "\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09b8\u09ae\u09be\u09a7\u09be\u09a8",
+    "System Planning": "\u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae \u09aa\u09b0\u09bf\u0995\u09b2\u09cd\u09aa\u09a8\u09be",
   };
   return <>{packageLabels[value] ?? t(value)}</>;
 }
