@@ -362,6 +362,52 @@ function localizePackageTitle(title: string): string {
     .replace(/(^|[^A-Za-z0-9])([0-9]+)(?=\s*(?:\u09ab\u09cd\u09af\u09be\u09a8|\u09b2\u09be\u0987\u099f))/gi, (_m, prefix, value) => prefix + value.replace(/[0-9]/g, d => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(d)]));
 }
 
+function localizeProductTitle(title: string): string {
+  // Display-only. Keep product name, ID, brand and technical specifications unchanged in catalog data.
+  let result = title;
+  result = result.replace(/\bPortable\s+Solar\s+Panel\b/gi, "\u09aa\u09cb\u09b0\u09cd\u099f\u09c7\u09ac\u09b2 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2");
+  result = result.replace(/\bFoldable\s+Solar\s+Panel\b/gi, "\u09ad\u09be\u0981\u099c\u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2");
+  result = result.replace(/\bBifacial\s+Solar\s+Panel\b/gi, "\u09ac\u09be\u0987\u09ab\u09c7\u09b8\u09bf\u09af\u09bc\u09be\u09b2 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2");
+  result = result.replace(/\bMonocrystalline\s+Solar\s+Panel\b/gi, "\u09ae\u09a8\u09cb\u0995\u09cd\u09b0\u09bf\u09b8\u09cd\u099f\u09be\u09b2\u09be\u0987\u09a8 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2");
+  result = result.replace(/\bHybrid\s+Solar\s+Inverter\b/gi, "\u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0");
+  result = result.replace(/\bOff\-Grid\s+Solar\s+Inverter\b/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0");
+  result = result.replace(/\bOn\-Grid\s+Solar\s+Inverter\b/gi, "\u0985\u09a8-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0");
+  result = result.replace(/\bSolar\s+Charge\s+Controller\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u099a\u09be\u09b0\u09cd\u099c \u0995\u09a8\u09cd\u099f\u09cd\u09b0\u09cb\u09b2\u09be\u09b0");
+  result = result.replace(/\bMPPT\s+Charge\s+Controller\b/gi, "MPPT \u099a\u09be\u09b0\u09cd\u099c \u0995\u09a8\u09cd\u099f\u09cd\u09b0\u09cb\u09b2\u09be\u09b0");
+  result = result.replace(/\bSolar\s+Power\s+Station\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09cd\u099f\u09c7\u09b6\u09a8");
+  result = result.replace(/\bPower\s+Station\b/gi, "\u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09cd\u099f\u09c7\u09b6\u09a8");
+  result = result.replace(/\bDeep\s+Cycle\s+Battery\b/gi, "\u09a1\u09bf\u09aa \u09b8\u09be\u0987\u0995\u09c7\u09b2 \u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf");
+  result = result.replace(/\bLithium\s+Battery\b/gi, "\u09b2\u09bf\u09a5\u09bf\u09af\u09bc\u09be\u09ae \u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf");
+  result = result.replace(/\bTubular\s+Battery\b/gi, "\u099f\u09bf\u0989\u09ac\u09c1\u09b2\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf");
+  result = result.replace(/\bSolar\s+Panel\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2");
+  result = result.replace(/\bSolar\s+Inverter\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0");
+  result = result.replace(/\bSolar\s+Battery\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf");
+  result = result.replace(/\bCharge\s+Controller\b/gi, "\u099a\u09be\u09b0\u09cd\u099c \u0995\u09a8\u09cd\u099f\u09cd\u09b0\u09cb\u09b2\u09be\u09b0");
+  result = result.replace(/\bSolar\s+Pump\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u09ae\u09cd\u09aa");
+  result = result.replace(/\bPower\s+Bank\b/gi, "\u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u0982\u0995");
+  result = result.replace(/\bPortable\b/gi, "\u09aa\u09cb\u09b0\u09cd\u099f\u09c7\u09ac\u09b2");
+  result = result.replace(/\bFoldable\b/gi, "\u09ad\u09be\u0981\u099c\u09af\u09cb\u0997\u09cd\u09af");
+  result = result.replace(/\bBifacial\b/gi, "\u09ac\u09be\u0987\u09ab\u09c7\u09b8\u09bf\u09af\u09bc\u09be\u09b2");
+  result = result.replace(/\bMonocrystalline\b/gi, "\u09ae\u09a8\u09cb\u0995\u09cd\u09b0\u09bf\u09b8\u09cd\u099f\u09be\u09b2\u09be\u0987\u09a8");
+  result = result.replace(/\bPolycrystalline\b/gi, "\u09aa\u09b2\u09bf\u0995\u09cd\u09b0\u09bf\u09b8\u09cd\u099f\u09be\u09b2\u09be\u0987\u09a8");
+  result = result.replace(/\bOff\-Grid\b/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1");
+  result = result.replace(/\bOn\-Grid\b/gi, "\u0985\u09a8-\u0997\u09cd\u09b0\u09bf\u09a1");
+  result = result.replace(/\bHybrid\b/gi, "\u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1");
+  result = result.replace(/\bInverter\b/gi, "\u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0");
+  result = result.replace(/\bBattery\b/gi, "\u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf");
+  result = result.replace(/\bPanel\b/gi, "\u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2");
+  result = result.replace(/\bController\b/gi, "\u0995\u09a8\u09cd\u099f\u09cd\u09b0\u09cb\u09b2\u09be\u09b0");
+  result = result.replace(/\bSolar\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0");
+  result = result.replace(/\bWith\b/gi, "\u09b8\u09b9");
+  result = result.replace(/\bFor\b/gi, "\u099c\u09a8\u09cd\u09af");
+  result = result.replace(/\bCombo\s+Package\b/gi, "\u0995\u09ae\u09cd\u09ac\u09cb \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c");
+  result = result.replace(/\bPackage\b/gi, "\u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c");
+  // Localize isolated capacity numbers, but never rewrite alphanumeric model numbers.
+  result = result.replace(/(^|[^A-Za-z0-9])([0-9]+(?:\.[0-9]+)?)(?=\s*(?:kWh|kWp|kW|W|HP|Ah|V)\b)/g,
+    (_match, prefix: string, quantity: string) => prefix + quantity.replace(/[0-9]/g, (digit) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(digit)]));
+  return result;
+}
+
 function ProductCard({
   product,
   onQuickView,
@@ -494,7 +540,7 @@ function ProductCard({
         </div>
 
         <h3>
-          <Link href={`/products/${product.id}`}>{locale === "bn" && catalogMode === "packages" ? localizePackageTitle(product.name) : product.name}</Link>
+          <Link href={`/products/${product.id}`}>{locale === "bn" ? (catalogMode === "packages" ? localizePackageTitle(product.name) : localizeProductTitle(product.name)) : product.name}</Link>
         </h3>
 
         <div className="realProductPrice">
