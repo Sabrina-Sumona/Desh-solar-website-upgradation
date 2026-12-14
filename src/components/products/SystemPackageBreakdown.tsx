@@ -1,3 +1,7 @@
+"use client";
+
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { translatePackageDetail } from "@/components/i18n/PackageDetailText";
 import type { Product } from "@/data/products";
 import { getCustomerSystemPackageProfile } from "@/lib/products/systemPackage";
 
@@ -11,6 +15,9 @@ export default function SystemPackageBreakdown({
   product,
 }: SystemPackageBreakdownProps) {
   const profile = getCustomerSystemPackageProfile(product);
+  const { locale } = useLocale();
+  const loc = (text: string) => locale === "bn" ? translatePackageDetail(text) : text;
+  const digits = (text: string) => locale === "bn" ? text.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : text;
 
   if (!profile) {
     return null;
@@ -23,21 +30,21 @@ export default function SystemPackageBreakdown({
           <div>
             <span className={styles.eyebrow}>
               {profile.isPump
-                ? "YOUR SOLAR PUMP PACKAGE"
-                : "YOUR COMPLETE SOLAR SYSTEM"}
+                ? loc("YOUR SOLAR PUMP PACKAGE")
+                : loc("YOUR COMPLETE SOLAR SYSTEM")}
             </span>
 
-            <h2>{profile.title}</h2>
+            <h2>{loc(profile.title)}</h2>
           </div>
 
-          <p>{profile.intro}</p>
+          <p>{loc(profile.intro)}</p>
         </div>
 
         <div className={styles.factGrid}>
           {profile.facts.map((fact) => (
             <article key={fact.label}>
-              <small>{fact.label}</small>
-              <b>{fact.value}</b>
+              <small>{loc(fact.label)}</small>
+              <b>{loc(fact.value)}</b>
             </article>
           ))}
         </div>
@@ -49,35 +56,34 @@ export default function SystemPackageBreakdown({
               key={component.key}
             >
               <span className={styles.componentNumber}>
-                {component.number}
+                {digits(component.number)}
               </span>
 
-              <h3>{component.title}</h3>
-              <strong>{component.value}</strong>
-              <p>{component.description}</p>
+              <h3>{loc(component.title)}</h3>
+              <strong>{loc(component.value)}</strong>
+              <p>{loc(component.description)}</p>
             </article>
           ))}
         </div>
 
         <div className={styles.beforePanel}>
           <div>
-            <small>BEFORE INSTALLATION</small>
-            <h3>We finalize the system for your actual site.</h3>
+            <small>{loc("BEFORE INSTALLATION")}</small>
+            <h3>{loc("We finalize the system for your actual site.")}</h3>
           </div>
 
           <div className={styles.beforeList}>
             {profile.beforeInstallation.map((item, index) => (
               <div key={item}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{item}</p>
+                <span>{digits(String(index + 1).padStart(2, "0"))}</span>
+                <p>{loc(item)}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className={styles.note}>
-          Final component models and quantities may vary based on system
-          design, site conditions and product availability.
+          {loc("Final component models and quantities may vary based on system design, site conditions and product availability.")}
         </div>
       </div>
     </section>
