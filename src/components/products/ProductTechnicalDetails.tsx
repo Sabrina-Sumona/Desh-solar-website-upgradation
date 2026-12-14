@@ -614,7 +614,7 @@ export default function ProductTechnicalDetails({
         <div className="pdTechnicalLayout">
           <div className="pdTechnicalFacts">
             {content.facts.map((fact) => (
-              <article className="pdTechnicalFact" key=<PackageDetailText value={fact.label} />>
+              <article className="pdTechnicalFact" key={fact.label}>
                 <small><PackageDetailText value={fact.label} /></small>
                 <b><PackageDetailText value={fact.value} /></b>
 
