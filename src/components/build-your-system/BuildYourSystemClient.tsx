@@ -3159,7 +3159,7 @@ export default function BuildYourSystemClient() {
       </div>
 
       <section className="futureBand">
-        <div className="countryMark">BD</div>
+        <div className="countryMark">{locale === "bn" ? "\u09ac\u09bf\u09a1\u09bf" : "BD"}</div>
         <small>Desh Solar • Bangladesh</small>
         <h2>POWERING BANGLADESH FORWARD.</h2>
       </section>
