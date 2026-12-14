@@ -71,7 +71,7 @@ export default function ProductQuickView({
    */
 
   const askHref =
-    `/contact-us?source=product` +
+    `/contact?source=product` +
     `&product=${encodeURIComponent(product.name)}` +
     `&productType=${encodeURIComponent(product.category)}`;
 
