@@ -482,7 +482,7 @@ export default async function ProductDetailsPage({
             <span>→</span>
             <Link href="/products"><LocalizedProductText value="Products" /></Link>
             <span>→</span>
-            <b>{product.name}</b>
+            <b><LocalizedProductText value={product.name} /></b>
           </nav>
 
           <div className="pdHeroGrid">
@@ -492,10 +492,10 @@ export default async function ProductDetailsPage({
 
             <div className="pdHeroContent">
               <div className="pdEyebrow">
-                {product.brandLabel} · {product.categoryLabel}
+                <LocalizedProductText value={product.brandLabel} /> · <LocalizedProductText value={product.categoryLabel} />
               </div>
 
-              <h1>{product.name}</h1>
+              <h1><LocalizedProductText value={product.name} /></h1>
               {product.image.startsWith('/assets/products/desh-solar-brand-concept-') && (
                 <p style={{color: '#986600', fontSize: '0.85rem', margin: '0.5rem 0'}}>
                   <LocalizedProductText value="AI-generated illustration for reference only. This is not a manufacturer photograph or an exact-model depiction." />

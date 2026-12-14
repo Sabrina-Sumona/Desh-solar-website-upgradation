@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { Product } from "@/data/products";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import LocalizedProductText from "@/components/i18n/LocalizedProductText";
 import { getProductGalleryImages } from "@/lib/products/productGallery";
 
 import styles from "./ProductImageGallery.module.css";
@@ -100,7 +101,7 @@ function ProductImageGalleryContent({
           />
 
           <span className={styles.categoryBadge}>
-            {t(product.categoryLabel)}
+            <LocalizedProductText value={product.categoryLabel} />
           </span>
 
           <span className={styles.zoomHint}>
