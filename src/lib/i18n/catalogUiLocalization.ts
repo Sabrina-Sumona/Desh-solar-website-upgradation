@@ -207,6 +207,37 @@ const TITLE_PHRASES: ReadonlyArray<readonly [RegExp,string]> = [
   [/\bPackage\b/gi, "প্যাকেজ"],
   [/\bConnector\b/gi, "কানেক্টর"],
   [/\bVariant\b/gi, "ভ্যারিয়েন্ট"],
+  // DESHSOLAR_CV4_SAFE_TITLES — bounded, display-only, model-safe phrase transforms.
+  [/(?<![A-Za-z0-9-])(?:Solar\s+Submersible\s+Pump\s+Complete\s+Solution)(?![A-Za-z0-9-])/gi, "সোলার সাবমার্সিবল পাম্পের সম্পূর্ণ সমাধান"],
+  [/(?<![A-Za-z0-9-])(?:Solar\s+Submersible\s+Pump)(?![A-Za-z0-9-])/gi, "সোলার সাবমার্সিবল পাম্প"],
+  [/(?<![A-Za-z0-9-])(?:Single\s+Phase)(?![A-Za-z0-9-])/gi, "সিঙ্গেল ফেজ"],
+  [/(?<![A-Za-z0-9-])(?:Three[-\s]+Phase)(?![A-Za-z0-9-])/gi, "থ্রি ফেজ"],
+  [/(?<![A-Za-z0-9-])(?:Double\s+Utility\s+Meter\s+Distribution)(?![A-Za-z0-9-])/gi, "দুইটি ইউটিলিটি মিটার সংযোগ"],
+  [/(?<![A-Za-z0-9-])(?:Triple\s+Utility\s+Meter\s+Distribution)(?![A-Za-z0-9-])/gi, "তিনটি ইউটিলিটি মিটার সংযোগ"],
+  [/(?<![A-Za-z0-9-])(?:Solar\s+System)(?![A-Za-z0-9-])/gi, "সোলার সিস্টেম"],
+  [/(?<![A-Za-z0-9-])(?:Complete\s+Solution)(?![A-Za-z0-9-])/gi, "সম্পূর্ণ সমাধান"],
+  [/(?<![A-Za-z0-9-])(?:Lithium\s+Iron\s+Phosphate)(?![A-Za-z0-9-])/gi, "লিথিয়াম আয়রন ফসফেট"],
+  [/(?<![A-Za-z0-9-])(?:High\s+Voltage)(?![A-Za-z0-9-])/gi, "উচ্চ ভোল্টেজ"],
+  [/(?<![A-Za-z0-9-])(?:Energy\s+Storage)(?![A-Za-z0-9-])/gi, "শক্তি সংরক্ষণ"],
+  [/(?<![A-Za-z0-9-])(?:Power\s+Station)(?![A-Za-z0-9-])/gi, "পাওয়ার স্টেশন"],
+  [/(?<![A-Za-z0-9-])(?:Solar\s+Water\s+Pump)(?![A-Za-z0-9-])/gi, "সোলার পানির পাম্প"],
+  [/(?<![A-Za-z0-9-])(?:Pure\s+Sine\s+Wave)(?![A-Za-z0-9-])/gi, "পিওর সাইন ওয়েভ"],
+  [/(?<![A-Za-z0-9-])(?:Sine\s+Wave)(?![A-Za-z0-9-])/gi, "সাইন ওয়েভ"],
+  [/(?<![A-Za-z0-9-])(?:Deep\s+Cycle)(?![A-Za-z0-9-])/gi, "ডিপ সাইকেল"],
+  [/(?<![A-Za-z0-9-])(?:Tubular\s+Battery)(?![A-Za-z0-9-])/gi, "টিউবুলার ব্যাটারি"],
+  [/(?<![A-Za-z0-9-])(?:Lithium\s+Battery)(?![A-Za-z0-9-])/gi, "লিথিয়াম ব্যাটারি"],
+  [/(?<![A-Za-z0-9-])(?:Solar\s+Hybrid)(?![A-Za-z0-9-])/gi, "সোলার হাইব্রিড"],
+  [/(?<![A-Za-z0-9-])(?:Battery\s+Pack)(?![A-Za-z0-9-])/gi, "ব্যাটারি প্যাক"],
+  [/(?<![A-Za-z0-9-])(?:Solar\s+Installation)(?![A-Za-z0-9-])/gi, "সোলার স্থাপনা"],
+  [/(?<![A-Za-z0-9-])(?:Roof\s+Mounting)(?![A-Za-z0-9-])/gi, "ছাদে স্থাপন"],
+  [/(?<![A-Za-z0-9-])(?:Off\s+Grid)(?![A-Za-z0-9-])/gi, "অফ-গ্রিড"],
+  [/(?<![A-Za-z0-9-])(?:On\s+Grid)(?![A-Za-z0-9-])/gi, "অন-গ্রিড"],
+  [/(?<![A-Za-z0-9-])(?:Built[-\s]+in)(?![A-Za-z0-9-])/gi, "বিল্ট-ইন"],
+  [/(?<![A-Za-z0-9-])(?:Portable\s+UPS)(?![A-Za-z0-9-])/gi, "বহনযোগ্য UPS"],
+  [/(?<![A-Za-z0-9-])(?:Complete\s+Combo\s+Package)(?![A-Za-z0-9-])/gi, "সম্পূর্ণ কম্বো প্যাকেজ"],
+  [/(?<![A-Za-z0-9-])(?:Battery)(?![A-Za-z0-9-])/gi, "ব্যাটারি"],
+  [/(?<![A-Za-z0-9-])(?:Inverter)(?![A-Za-z0-9-])/gi, "ইনভার্টার"],
+  [/(?<![A-Za-z0-9-])(?:UPS)(?![A-Za-z0-9-])/gi, "UPS"],
 ];
 /** Conservative title transforms. Brand/model tokens are never rewritten. */
 export function localizeCatalogUiTitle(title: string, locale:"en"|"bn"):string {
@@ -214,7 +245,7 @@ export function localizeCatalogUiTitle(title: string, locale:"en"|"bn"):string {
   let result=title;
   for(const [rule,bn] of TITLE_PHRASES) result=result.replace(rule,bn);
   // Only ratings delimited by spaces or punctuation; model identifiers like LVTS-64314 remain ASCII.
-  result=result.replace(/(^|[^A-Za-z0-9])([0-9]+(?:\.[0-9]+)?)(?=\s*(?:kWh|Wh|kW|W|Ah|V|VA|HP)\b)/gi, (_all,prefix,quantity)=>prefix+bdNumber(quantity));
+  result=result.replace(/(?<![A-Za-z0-9._-])([0-9]+(?:\.[0-9]+)?)(?=\s*(?:kWh|Wh|kW|W|Ah|V|VA|HP)\b)/gi, (_all,quantity)=>bdNumber(quantity));
   return result;
 }
 export function localizeCatalogUiField(value:string,field:"role"|"bestFor"|"categoryLabel"|"subcategory"|"warranty",locale:"en"|"bn"):string {
