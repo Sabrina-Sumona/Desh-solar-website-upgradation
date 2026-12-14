@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { localizeCatalogUiText, localizeCatalogUiTitle } from "@/lib/i18n/catalogUiLocalization";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -294,6 +295,24 @@ function buildWhatsAppMessage(
 
 export default function CheckoutClient() {
   const { t, locale } = useLocale();
+  // DESHSOLAR_CHECKOUT_BN_V1: display-only formatting; order data and WhatsApp remain canonical.
+  const displayNumber = (value: number | string) => locale === "bn"
+    ? String(value).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]) : String(value);
+  const displayMoney = (value: number) => locale === "bn"
+    ? `৳ ${Math.round(value).toLocaleString("bn-BD")}` : money(value);
+  const displayName = (value: string) => localizeCatalogUiTitle(value, locale);
+  const displayCategory = (value: string) => localizeCatalogUiText(t(value), locale);
+  const errorTranslations: Record<string, string> = {
+    "Please enter your full name.": "আপনার পূর্ণ নাম লিখুন।",
+    "Please enter your phone number.": "আপনার ফোন নম্বর লিখুন।",
+    "Enter a valid Bangladesh mobile number.": "বাংলাদেশের একটি বৈধ মোবাইল নম্বর লিখুন।",
+    "Enter a valid email address.": "একটি বৈধ ইমেইল ঠিকানা লিখুন।",
+    "Please enter your district or area.": "আপনার জেলা বা এলাকার নাম লিখুন।",
+    "Please confirm the order and contact-details notice.": "অর্ডার ও যোগাযোগের তথ্যসংক্রান্ত নোটিশে সম্মতি দিন।",
+    "Could not save your contact information. Please try again.": "আপনার যোগাযোগের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+    "Too many order requests were sent from this connection. Please wait a few minutes and try again.": "এই সংযোগ থেকে অনেক অর্ডার অনুরোধ পাঠানো হয়েছে। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+  };
+  const displayError = (value: string) => locale === "bn" ? (errorTranslations[value] ?? t(value)) : value;
   const [items, setItems] = useState<CartItem[]>([]);
   const [form, setForm] =
     useState<CheckoutForm>(INITIAL_FORM);
@@ -638,7 +657,7 @@ export default function CheckoutClient() {
 
             <section className={styles.panel}>
               <header className={styles.panelHeader}>
-                <span>01</span>
+                <span>{displayNumber("01")}</span>
                 <div>
                   <small>{t("CONTACT DETAILS")}</small>
                   <h2>{t("Who should we contact?")}</h2>
@@ -648,7 +667,7 @@ export default function CheckoutClient() {
               <div className={styles.fields}>
                 <label>
                   <span>
-                    Full Name <b>*</b>
+                    {t("Full Name")} <b>*</b>
                   </span>
                   <input
                     type="text"
@@ -664,14 +683,14 @@ export default function CheckoutClient() {
                   />
                   {errors.name && (
                     <small className={styles.error}>
-                      {errors.name}
+                      {displayError(errors.name)}
                     </small>
                   )}
                 </label>
 
                 <label>
                   <span>
-                    Phone Number <b>*</b>
+                    {t("Phone Number")} <b>*</b>
                   </span>
                   <input
                     type="tel"
@@ -682,13 +701,13 @@ export default function CheckoutClient() {
                         event.target.value
                       )
                     }
-                    placeholder="01XXXXXXXXX or +8801XXXXXXXXX"
+                    placeholder={locale === "bn" ? "01XXXXXXXXX অথবা +8801XXXXXXXXX" : "01XXXXXXXXX or +8801XXXXXXXXX"}
                     autoComplete="tel"
                     inputMode="tel"
                   />
                   {errors.phone && (
                     <small className={styles.error}>
-                      {errors.phone}
+                      {displayError(errors.phone)}
                     </small>
                   )}
                 </label>
@@ -709,7 +728,7 @@ export default function CheckoutClient() {
                   />
                   {errors.email && (
                     <small className={styles.error}>
-                      {errors.email}
+                      {displayError(errors.email)}
                     </small>
                   )}
                 </label>
@@ -718,7 +737,7 @@ export default function CheckoutClient() {
 
             <section className={styles.panel}>
               <header className={styles.panelHeader}>
-                <span>02</span>
+                <span>{displayNumber("02")}</span>
                 <div>
                   <small>{t("LOCATION")}</small>
                   <h2>{t("Where will the system be delivered?")}</h2>
@@ -728,7 +747,7 @@ export default function CheckoutClient() {
               <div className={styles.fields}>
                 <label>
                   <span>
-                    District / Area <b>*</b>
+                    {t("District / Area")} <b>*</b>
                   </span>
                   <input
                     type="text"
@@ -744,14 +763,14 @@ export default function CheckoutClient() {
                   />
                   {errors.district && (
                     <small className={styles.error}>
-                      {errors.district}
+                      {displayError(errors.district)}
                     </small>
                   )}
                 </label>
 
                 <label className={styles.fullField}>
                   <span>
-                    Full Address <small>{t("(Optional)")}</small>
+                    {t("Full Address")} <small>{t("(Optional)")}</small>
                   </span>
                   <textarea
                     value={form.address}
@@ -771,7 +790,7 @@ export default function CheckoutClient() {
 
             <section className={styles.panel}>
               <header className={styles.panelHeader}>
-                <span>03</span>
+                <span>{displayNumber("03")}</span>
                 <div>
                   <small>{t("SERVICE PREFERENCE")}</small>
                   <h2>{t("How can Desh Solar help?")}</h2>
@@ -850,7 +869,7 @@ export default function CheckoutClient() {
             <header>
               <small>{t("ORDER SUMMARY")}</small>
               <h2>
-                {itemCount}{" "}
+                {displayNumber(itemCount)}{" "}
                 {itemCount === 1 ? t("item") : t("items")}
               </h2>
               <Link href="/cart">{t("Edit Cart →")}</Link>
@@ -877,17 +896,17 @@ export default function CheckoutClient() {
                   </Link>
 
                   <div>
-                    <small>{item.category}</small>
-                    <h3>{item.name}</h3>
+                    <small>{displayCategory(item.category)}</small>
+                    <h3>{displayName(item.name)}</h3>
                     <span>
-                      Qty {item.qty}
+                      {t("Qty")} {displayNumber(item.qty)}
                     </span>
                   </div>
 
                   <strong>
                     {item.quoteOnly
                       ? t("Quote")
-                      : money(
+                      : displayMoney(
                           item.price * item.qty
                         )}
                   </strong>
@@ -897,8 +916,8 @@ export default function CheckoutClient() {
 
             <div className={styles.totalArea}>
               <div>
-                <span>Products</span>
-                <strong>{itemCount}</strong>
+                <span>{t("Products")}</span>
+                <strong>{displayNumber(itemCount)}</strong>
               </div>
 
               <div>
@@ -907,7 +926,7 @@ export default function CheckoutClient() {
                     ? t("Fixed-price subtotal")
                     : t("Subtotal")}
                 </span>
-                <strong>{money(subtotal)}</strong>
+                <strong>{displayMoney(subtotal)}</strong>
               </div>
             </div>
 
@@ -944,7 +963,7 @@ export default function CheckoutClient() {
 
               {errors.agree && (
                 <small className={styles.error}>
-                  {errors.agree}
+                  {displayError(errors.agree)}
                 </small>
               )}
 
@@ -961,7 +980,7 @@ export default function CheckoutClient() {
 
               {leadSaveError && (
                 <small className={styles.error}>
-                  {leadSaveError}
+                  {displayError(leadSaveError)}
                 </small>
               )}
 
