@@ -240,8 +240,33 @@ const TITLE_PHRASES: ReadonlyArray<readonly [RegExp,string]> = [
   [/(?<![A-Za-z0-9-])(?:UPS)(?![A-Za-z0-9-])/gi, "UPS"],
 ];
 /** Conservative title transforms. Brand/model tokens are never rewritten. */
+// DESHSOLAR_CV5_EXACT_TITLES: reviewed exact product display names; source metadata unchanged.
+const CV5_TITLE_OVERRIDES: Readonly<Record<string,string>> = {
+  "6 mm Ultraviolet (UV) protection Solar Dc Cable per meter": "৬ mm অতিবেগুনি (UV) রশ্মি প্রতিরোধী সোলার DC কেবল (প্রতি মিটার)",
+  "8mm Magnetic Nut Screw Bit Driver Socket for Drill Machine | Heavy Duty Tool": "8mm ম্যাগনেটিক নাট স্ক্রু বিট ড্রাইভার সকেট (ড্রিল মেশিনের জন্য) | ভারী কাজের সরঞ্জাম",
+  "Dc Surge Protection Device": "DC সার্জ সুরক্ষা যন্ত্র",
+  "Electric Cable Casing [Tray] 2\" x 1\" PVC": "বৈদ্যুতিক কেবল কেসিং [ট্রে] 2\" x 1\" PVC",
+  "Heavy-Duty Corrosion-Resistant Pure Copper Lightning Arrester": "ভারী কাজের ক্ষয়রোধী বিশুদ্ধ তামার বজ্রনিরোধক",
+  "Imported 4RM (4mm²) UV Resistance Tinned Pure Copper PV Cable (Red+Black) Pair": "আমদানিকৃত 4RM (4mm²) UV প্রতিরোধী টিন-প্রলেপযুক্ত বিশুদ্ধ তামার PV কেবল (লাল+কালো) জোড়া",
+  "Imported 6RM (6mm²) UV Resistance Tinned Pure Copper PV Cable (Red+Black) Pair": "আমদানিকৃত 6RM (6mm²) UV প্রতিরোধী টিন-প্রলেপযুক্ত বিশুদ্ধ তামার PV কেবল (লাল+কালো) জোড়া",
+  "Luminous Optimus 2800 Pure Sinewave": "Luminous Optimus 2800 পিওর সাইন ওয়েভ",
+  "Secure 3 Phase Net Meter Saral 305": "Secure থ্রি ফেজ নেট মিটার Saral 305",
+  "TOMZN TOB1-63H 2P AC MCB Miniature Circuit Breaker 6A-63A Overload & Short Circuit Protection": "TOMZN TOB1-63H 2P AC MCB মিনিয়েচার সার্কিট ব্রেকার 6A-63A অতিরিক্ত লোড ও শর্ট সার্কিট সুরক্ষা",
+  "TOMZN TOB1L-63HD RCBO 2P Residual Current Circuit Breaker - Overload, Short Circuit, Earth Fault & Surge Protection": "TOMZN TOB1L-63HD RCBO 2P রেসিডুয়াল কারেন্ট সার্কিট ব্রেকার — অতিরিক্ত লোড, শর্ট সার্কিট, আর্থ ফল্ট ও সার্জ সুরক্ষা",
+  "TOMZN TOB3L-32F RCBO 1P+N Residual Current Circuit Breaker - Overload, Short Circuit & Earth Fault Protection": "TOMZN TOB3L-32F RCBO 1P+N রেসিডুয়াল কারেন্ট সার্কিট ব্রেকার — অতিরিক্ত লোড, শর্ট সার্কিট ও আর্থ ফল্ট সুরক্ষা",
+  "TOTAL 50m Laser Distance Detector": "TOTAL 50m লেজার দূরত্ব পরিমাপক",
+  "TOTAL 70m Laser Distance Detector": "TOTAL 70m লেজার দূরত্ব পরিমাপক",
+  "TOTAL Digital AC Clamp Meter": "TOTAL ডিজিটাল AC ক্ল্যাম্প মিটার",
+  "TOTAL Digital AC DC Clamp Meter": "TOTAL ডিজিটাল AC/DC ক্ল্যাম্প মিটার",
+  "TOTAL T-handle Wrench Screwdriver Set 24 Pcs": "TOTAL টি-হ্যান্ডেল রেঞ্চ স্ক্রুড্রাইভার সেট 24 পিস",
+  "WIFI - VOLTAGE PROTECTION CURRENT PROTECTION": "Wi-Fi — ভোল্টেজ ও কারেন্ট সুরক্ষা",
+  "XT60i to MC4 – 12AWG Heavy-Duty Power Cable": "XT60i থেকে MC4 — 12AWG ভারী কাজের পাওয়ার কেবল"
+};
+
 export function localizeCatalogUiTitle(title: string, locale:"en"|"bn"):string {
   if(locale!=="bn")return title;
+  const approvedTitle = CV5_TITLE_OVERRIDES[title];
+  if (approvedTitle !== undefined) return approvedTitle;
   let result=title;
   for(const [rule,bn] of TITLE_PHRASES) result=result.replace(rule,bn);
   // Only ratings delimited by spaces or punctuation; model identifiers like LVTS-64314 remain ASCII.
