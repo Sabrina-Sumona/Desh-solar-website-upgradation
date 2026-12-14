@@ -2,8 +2,36 @@
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
+
+// DESHSOLAR_DETAIL_TITLE_V1: title-only display localization, never mutates catalog data.
+function localizeDetailTitle(value: string): string {
+  const substitutions: Array<[RegExp, string]> = [
+    [/\bGermany\s+Cell\b/gi, "\u099c\u09be\u09b0\u09cd\u09ae\u09be\u09a8\u09bf \u09b8\u09c7\u09b2"],
+    [/\bPortable\s+Solar\s+Panel\b/gi, "\u09aa\u09cb\u09b0\u09cd\u099f\u09c7\u09ac\u09b2 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2"],
+    [/\bFoldable\s+Solar\s+Panel\b/gi, "\u09ad\u09be\u0981\u099c\u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2"],
+    [/\bSolar\s+Panel\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2"],
+    [/\bHybrid\s+Solar\s+Inverter\b/gi, "\u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0"],
+    [/\bSolar\s+Inverter\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0"],
+    [/\bLithium\s+Battery\b/gi, "\u09b2\u09bf\u09a5\u09bf\u09af\u09bc\u09be\u09ae \u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf"],
+    [/\bSolar\s+Charge\s+Controller\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u099a\u09be\u09b0\u09cd\u099c \u0995\u09a8\u09cd\u099f\u09cd\u09b0\u09cb\u09b2\u09be\u09b0"],
+    [/\bOff-Grid\b/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1"],
+    [/\bHybrid\b/gi, "\u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1"],
+    [/\bMono\b/gi, "\u09ae\u09a8\u09cb"],
+    [/\bSolar\b/gi, "\u09b8\u09cb\u09b2\u09be\u09b0"],
+    [/\bPanel\b/gi, "\u09aa\u09cd\u09af\u09be\u09a8\u09c7\u09b2"],
+    [/\bInverter\b/gi, "\u0987\u09a8\u09ad\u09be\u09b0\u09cd\u099f\u09be\u09b0"],
+    [/\bBattery\b/gi, "\u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf"],
+  ];
+  let display = value;
+  for (const [pattern, translation] of substitutions) display = display.replace(pattern, translation);
+  // Convert numeric ratings only; do not alter embedded alphanumeric model IDs.
+  display = display.replace(/\b\d+(?:\.\d+)?(?=(?:kWh|kW|W|V|HP)\b)/g,
+    (number) => number.replace(/[0-9]/g, (digit) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(digit)]));
+  return display;
+}
+
 /** Display-only localization. Keeps the server-rendered product data unchanged. */
-export default function LocalizedProductText({value, price = false}: {value: string; price?: boolean}) {
+export default function LocalizedProductText({value, price = false, productTitle = false}: {value: string; price?: boolean; productTitle?: boolean}) {
   const {locale,t} = useLocale();
   if (locale !== "bn") return <>{value}</>;
   if (price) return <>{value.replace(/^Tk\s*/i, "৳ ").replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)])}</>;
@@ -13,6 +41,8 @@ export default function LocalizedProductText({value, price = false}: {value: str
     return <>{rating} অফ-গ্রিড হাইব্রিড সোলার পাওয়ার সিস্টেম</>;
   }
 
+  if (productTitle) return <>{localizeDetailTitle(value)}</>;
+
   const packageLabels: Record<string, string> = {
     "COMPLETE SYSTEM": "সম্পূর্ণ সিস্টেম",
     "Complete System": "সম্পূর্ণ সিস্টেম",
@@ -21,6 +51,8 @@ export default function LocalizedProductText({value, price = false}: {value: str
     "Large Backup": "বড় ব্যাকআপ",
     "Pump Package": "পাম্প প্যাকেজ",
     "Other": "অন্যান্য",
+    "PV Generation": "সৌরবিদ্যুৎ উৎপাদন",
+    "Solar Projects": "সোলার প্রকল্প",
   };
   return <>{packageLabels[value] ?? t(value)}</>;
 }
