@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { localizeCatalogUiText, localizeCatalogUiTitle } from "@/lib/i18n/catalogUiLocalization";
 
 
 // DESHSOLAR_DETAIL_TITLE_V1: title-only display localization, never mutates catalog data.
@@ -60,7 +61,10 @@ export default function LocalizedProductText({value, price = false, productTitle
   if (rating) {
     return <>{value.replace(/[0-9]/g, (digit) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(digit)])}</>;
   }
-  if (productTitle) return <>{localizeDetailTitle(value)}</>;
+  if (productTitle) return <>{localizeDetailTitle(localizeCatalogUiTitle(value, locale))}</>;
+
+  const unifiedText = localizeCatalogUiText(value, locale);
+  if (unifiedText !== value) return <>{unifiedText}</>;
 
   const packageLabels: Record<string, string> = {
     "COMPLETE SYSTEM": "সম্পূর্ণ সিস্টেম",

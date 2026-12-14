@@ -2,6 +2,8 @@
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
+import { localizeCatalogUiText } from "@/lib/i18n/catalogUiLocalization";
+
 const translations: Record<string,string> = {
   // DESHSOLAR_PLANNING_SENTENCES_V2
   "Use panel wattage as one part of array design; roof geometry, string voltage and inverter MPPT limits still determine the final layout.": "সোলার প্যানেলের ক্ষমতা সম্পূর্ণ পরিকল্পনার একটি অংশ মাত্র। চূড়ান্ত প্যানেল বিন্যাস নির্ধারণে ছাদের আকৃতি, স্ট্রিং ভোল্টেজ এবং ইনভার্টারের MPPT সীমাও বিবেচনা করতে হবে।",
@@ -121,6 +123,9 @@ function bnNum(text: string) { return text.replace(/\d/g, (n) => digits[Number(n
 /** Presentation-only: original product facts and electrical quantities are not modified. */
 export function translatePackageDetail(value: string, locale: "bn" | "en"): string {
   if (locale !== "bn") return value;
+  // DESHSOLAR_PHASEC_CENTRAL_I18N_V1: approved shared terms have priority across every technical category.
+  const centralized = localizeCatalogUiText(value, locale);
+  if (centralized !== value) return centralized;
   if (translations[value]) return translations[value];
   let s = value;
   // Translate only recognized interface phrases; keep exact product model identifiers.

@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import ProductQuickView from "@/components/products/ProductQuickView";
 import ProductCompare from "@/components/products/ProductCompare";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { localizeCatalogUiTitle } from "@/lib/i18n/catalogUiLocalization";
 import {
   Suspense,
   useCallback,
@@ -540,7 +541,7 @@ function ProductCard({
         </div>
 
         <h3>
-          <Link href={`/products/${product.id}`}>{locale === "bn" ? (catalogMode === "packages" ? localizePackageTitle(product.name) : localizeProductTitle(product.name)) : product.name}</Link>
+          <Link href={`/products/${product.id}`}>{locale === "bn" ? (localizeCatalogUiTitle(catalogMode === "packages" ? localizePackageTitle(product.name) : localizeProductTitle(product.name), locale)) : product.name}</Link>
         </h3>
 
         <div className="realProductPrice">
