@@ -90,7 +90,7 @@ const translations: Record<string,string> = {
   "View My System →": "আমার সিস্টেম দেখুন →",
   "BUILD YOUR SYSTEM": "আপনার সিস্টেম তৈরি করুন",
   "Could not update My System": "আমার সিস্টেম আপডেট করা যায়নি",
-  "Please check browser storage and try again.": "ব্রাউজারের স্টোরেজ যাচাই করে আবার চেষ্টা করুন।"
+  "Please check browser storage and try again.": "ব্রাউজারের স্টোরেজ যাচাই করে আবার চেষ্টা করুন।",
   // DESHSOLAR_PLANNING_BN_V1 — translation-only entries.
   "Portable": "পোর্টেবল",
   "Compact PV": "ছোট আকারের সৌর প্যানেল",
