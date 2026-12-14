@@ -606,7 +606,7 @@ export default async function ProductDetailsPage({
                         : ""
                     }`}
                   >
-                    <span>0{index + 1}</span>
+                    <span><LocalizedProductText value={`0${index + 1}`} /></span>
                     <b><LocalizedProductText value={node.label} /></b>
                   </div>
 

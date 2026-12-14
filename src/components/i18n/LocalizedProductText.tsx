@@ -81,5 +81,13 @@ export default function LocalizedProductText({value, price = false, productTitle
     "Home": "\u09ac\u09be\u09b8\u09be",
     "Portable": "\u09ac\u09b9\u09a8\u09af\u09cb\u0997\u09cd\u09af",
   };
+  // DESHSOLAR_ROLE_TAG_STEPS_V2: tolerant UI-label lookup only, never mutate product metadata.
+  const normalizedLabel = value.trim().toLocaleLowerCase("en");
+  if (normalizedLabel === "home") return <>{"\u09ac\u09be\u09b8\u09be"}</>;
+  if (normalizedLabel === "portable") return <>{"\u09ac\u09b9\u09a8\u09af\u09cb\u0997\u09cd\u09af"}</>;
+  if (/^0[1-4]$/.test(value)) {
+    const digits = "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef";
+    return <>{value.replace(/[0-9]/g, (digit) => digits[Number(digit)])}</>;
+  }
   return <>{packageLabels[value] ?? t(value)}</>;
 }
