@@ -302,14 +302,21 @@ function numericPower(value: string) {
 }
 
 function localizePackageTitle(title: string): string {
-  // Presentation only. Keep IDs, product catalog names and electrical ratings unchanged.
+  // Display only. Preserve catalog data, model ratings, IDs, and electrical units.
   return title
-    .replace(/Off-Grid Hybrid Solar Power System/gi, "à¦…à¦«-à¦—à§à¦°à¦¿à¦¡ à¦¹à¦¾à¦‡à¦¬à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
-    .replace(/On-Grid Hybrid Solar Power System/gi, "à¦…à¦¨-à¦—à§à¦°à¦¿à¦¡ à¦¹à¦¾à¦‡à¦¬à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
-    .replace(/Off-Grid Solar Power System/gi, "à¦…à¦«-à¦—à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
-    .replace(/On-Grid Solar Power System/gi, "à¦…à¦¨-à¦—à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
-    .replace(/Hybrid Solar Power System/gi, "à¦¹à¦¾à¦‡à¦¬à§à¦°à¦¿à¦¡ à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦“à¦¯à¦¼à¦¾à¦° à¦¸à¦¿à¦¸à§à¦Ÿà§‡à¦®")
-    .replace(/Solar Pump Package/gi, "à¦¸à§‹à¦²à¦¾à¦° à¦ªà¦¾à¦®à§à¦ª à¦ªà§à¦¯à¦¾à¦•à§‡à¦œ");
+    .replace(/Off\-Grid\ Hybrid\ Solar\ Power\ System/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/On\-Grid\ Hybrid\ Solar\ Power\ System/gi, "\u0985\u09a8-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/Off\-Grid\ Solar\ Power\ System/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/On\-Grid\ Solar\ Power\ System/gi, "\u0985\u09a8-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/Hybrid\ Solar\ Power\ System/gi, "\u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u0993\u09af\u09bc\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/Off\-Grid\ Hybrid\ Solar\ System/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/On\-Grid\ Hybrid\ Solar\ System/gi, "\u0985\u09a8-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b9\u09be\u0987\u09ac\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/Off\-Grid\ Solar\ System/gi, "\u0985\u09ab-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/On\-Grid\ Solar\ System/gi, "\u0985\u09a8-\u0997\u09cd\u09b0\u09bf\u09a1 \u09b8\u09cb\u09b2\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae")
+    .replace(/Single\ Phase/gi, "\u09b8\u09bf\u0999\u09cd\u0997\u09c7\u09b2 \u09ab\u09c7\u099c")
+    .replace(/Triple\ Utility\ Meter\ Distribution/gi, "\u09a4\u09bf\u09a8\u099f\u09bf \u0987\u0989\u099f\u09bf\u09b2\u09bf\u099f\u09bf \u09ae\u09bf\u099f\u09be\u09b0 \u09b8\u0982\u09af\u09cb\u0997")
+    .replace(/Double\ Utility\ Meter\ Distribution/gi, "\u09a6\u09c1\u099f\u09bf \u0987\u0989\u099f\u09bf\u09b2\u09bf\u099f\u09bf \u09ae\u09bf\u099f\u09be\u09b0 \u09b8\u0982\u09af\u09cb\u0997")
+    .replace(/Solar\ Pump\ Package/gi, "\u09b8\u09cb\u09b2\u09be\u09b0 \u09aa\u09be\u09ae\u09cd\u09aa \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c");
 }
 function ProductCard({
   product,
