@@ -127,7 +127,28 @@ const EXTRA: Readonly<Record<string,string>> = {
   "Long Backup": "দীর্ঘ ব্যাকআপ",
   "Large Backup": "দীর্ঘ ব্যাকআপ",
   "The catalogue positions this product for the use cases above. Match those use cases with your actual project requirement before final selection.": "ক্যাটালগে উল্লেখিত ব্যবহারের সঙ্গে আপনার প্রকল্পের প্রকৃত চাহিদা মিলিয়ে চূড়ান্ত সিদ্ধান্ত নিন।",
-  "Solar equipment should be evaluated as part of the whole energy path rather than as an isolated product.": "সোলার উপকরণকে একক পণ্য হিসেবে নয়, পুরো বিদ্যুৎ ব্যবস্থার অংশ হিসেবে বিবেচনা করুন।"
+  "Solar equipment should be evaluated as part of the whole energy path rather than as an isolated product.": "সোলার উপকরণকে একক পণ্য হিসেবে নয়, পুরো বিদ্যুৎ ব্যবস্থার অংশ হিসেবে বিবেচনা করুন।",
+  // DESHSOLAR_CV3_REVIEW_QUEUE: high-frequency reviewed phrases; catalog metadata unchanged.
+  "Battery": "ব্যাটারি",
+  "Components & Protection": "উপকরণ ও সুরক্ষা",
+  "PV Generation": "সৌরবিদ্যুৎ উৎপাদন",
+  "Solar Projects": "সোলার প্রকল্প",
+  "See current listing": "বর্তমান পণ্যের তথ্য দেখুন",
+  "Complete System": "সম্পূর্ণ সিস্টেম",
+  "Complete Solution": "সম্পূর্ণ সমাধান",
+  "Solar Package": "সোলার প্যাকেজ",
+  "System Planning": "সিস্টেম পরিকল্পনা",
+  "agriculture": "কৃষিকাজ",
+  "Agriculture": "কৃষিকাজ",
+  "Outdoor": "বাইরের ব্যবহার",
+  "Compact PV": "ছোট আকারের সৌর প্যানেল",
+  "Residential": "আবাসিক",
+  "Higher portable output": "বহনযোগ্য ব্যবহারে বেশি আউটপুট",
+  "Roof-efficient PV": "ছাদের জায়গা সাশ্রয়ী সৌর প্যানেল",
+  "12-year product / 30-year linear listed": "তালিকায় পণ্যের ওয়ারেন্টি ১২ বছর / রৈখিক কর্মক্ষমতা ওয়ারেন্টি ৩০ বছর উল্লেখ আছে",
+  "18 months listed": "তালিকায় ১৮ মাস উল্লেখ আছে",
+  "25 years listed": "তালিকায় ২৫ বছর উল্লেখ আছে",
+  "5 years listed": "তালিকায় ৫ বছর উল্লেখ আছে",
 };
 const BASE = new Map<string,string>(catalogDictionary().map(([a,b])=>[a.toLocaleLowerCase("en"),b]));
 const EXACT = new Map<string,string>(Object.entries(EXTRA).map(([a,b])=>[a.toLocaleLowerCase("en"),b]));
@@ -165,6 +186,27 @@ const TITLE_PHRASES: ReadonlyArray<readonly [RegExp,string]> = [
   [/\bHybrid\b/gi, "হাইব্রিড"],
   [/\bComplete\s+Solar\s+System\b/gi, "সম্পূর্ণ সোলার সিস্টেম"],
   [/\bCombo\s+Package\b/gi, "কম্বো প্যাকেজ"],
+  // DESHSOLAR_CV3_REVIEW_QUEUE: title phrases that do not rewrite manufacturer/model identifiers.
+  [/\bSingle\s+Phase\b/gi, "সিঙ্গেল ফেজ"],
+  [/\bThree\s+Phase\b/gi, "থ্রি ফেজ"],
+  [/\bTriple\s+Utility\s+Meter\s+Distribution\b/gi, "তিনটি ইউটিলিটি মিটার সংযোগ"],
+  [/\bDouble\s+Utility\s+Meter\s+Distribution\b/gi, "দুটি ইউটিলিটি মিটার সংযোগ"],
+  [/\bSolar\s+Submersible\s+Pump\b/gi, "সোলার সাবমার্সিবল পাম্প"],
+  [/\bSolar\s+System\b/gi, "সোলার সিস্টেম"],
+  [/\bComplete\s+Solution\b/gi, "সম্পূর্ণ সমাধান"],
+  [/\bTubular\s+Battery\b/gi, "টিউবুলার ব্যাটারি"],
+  [/\bLithium\s+IPS\b/gi, "লিথিয়াম IPS"],
+  [/\bInverter\b/gi, "ইনভার্টার"],
+  [/\bBattery\b/gi, "ব্যাটারি"],
+  [/\bLithium\b/gi, "লিথিয়াম"],
+  [/\bComplete\b/gi, "সম্পূর্ণ"],
+  [/\bWith\b/gi, "সহ"],
+  [/\bFan\b/gi, "ফ্যান"],
+  [/\bLight\b/gi, "লাইট"],
+  [/\bRouter\b/gi, "রাউটার"],
+  [/\bPackage\b/gi, "প্যাকেজ"],
+  [/\bConnector\b/gi, "কানেক্টর"],
+  [/\bVariant\b/gi, "ভ্যারিয়েন্ট"],
 ];
 /** Conservative title transforms. Brand/model tokens are never rewritten. */
 export function localizeCatalogUiTitle(title: string, locale:"en"|"bn"):string {
