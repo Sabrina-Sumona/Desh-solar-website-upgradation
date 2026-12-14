@@ -91,6 +91,26 @@ const translations: Record<string,string> = {
   "BUILD YOUR SYSTEM": "আপনার সিস্টেম তৈরি করুন",
   "Could not update My System": "আমার সিস্টেম আপডেট করা যায়নি",
   "Please check browser storage and try again.": "ব্রাউজারের স্টোরেজ যাচাই করে আবার চেষ্টা করুন।"
+  // DESHSOLAR_PLANNING_BN_V1 — translation-only entries.
+  "Portable": "পোর্টেবল",
+  "Compact PV": "ছোট আকারের সৌর প্যানেল",
+  "Outdoor": "বাইরের ব্যবহার",
+  "Available setup area (sq ft)": "স্থাপনের জন্য উপলব্ধ জায়গা (sq ft)",
+  "Usable roof area (sq ft)": "ছাদের ব্যবহারযোগ্য জায়গা (sq ft)",
+  "Confirm panel wattage before estimating fit": "স্থাপনার হিসাবের আগে প্যানেলের ক্ষমতা নিশ্চিত করুন",
+  "Final panel count also depends on real geometry, spacing, orientation and electrical design.": "প্যানেলের মোট সংখ্যা প্রকৃত মাপ, ফাঁক, অবস্থান এবং বৈদ্যুতিক নকশার ওপরও নির্ভর করে।",
+  "Confirm rated inverter output": "ইনভার্টারের নির্ধারিত আউটপুট নিশ্চিত করুন",
+  "Within a conservative planning range": "সতর্কতামূলক পরিকল্পনার সীমার মধ্যে",
+  "Near rated output — review surge": "নির্ধারিত ক্ষমতার কাছাকাছি — চালুর সময় অতিরিক্ত লোড যাচাই করুন",
+  "Above rated output — consider larger class": "নির্ধারিত ক্ষমতার বেশি — উচ্চতর ক্ষমতার মডেল বিবেচনা করুন",
+  "Estimated running load (W)": "আনুমানিক চলমান লোড (W)",
+  "Running-load comparison only. Startup surge, phase, PV input and product limits still require review.": "এটি শুধু চলমান লোডের তুলনা। চালুর সময় অতিরিক্ত লোড, ফেজ, PV ইনপুট ও পণ্যের সীমা আলাদাভাবে যাচাই করতে হবে।",
+  "Illustrative backup load (W)": "উদাহরণস্বরূপ ব্যাকআপ লোড (W)",
+  "Confirm usable battery energy before estimating runtime": "সম্ভাব্য ব্যাকআপ সময় হিসাবের আগে ব্যাটারির ব্যবহারযোগ্য শক্তি নিশ্চিত করুন",
+  "Actual runtime depends on usable energy, load duty cycle, conversion losses and product limits.": "প্রকৃত ব্যাকআপ সময় ব্যবহারযোগ্য শক্তি, লোডের ধরন, রূপান্তরজনিত ক্ষতি ও পণ্যের সীমার ওপর নির্ভর করে।",
+  "Uses nominal energy × 85% illustrative factor. Actual runtime depends on load duty cycle and product limits.": "উদাহরণ হিসেবে নামমাত্র শক্তির ৮৫% ব্যবহার করা হয়েছে। প্রকৃত ব্যাকআপ সময় লোডের ধরন ও পণ্যের সীমার ওপর নির্ভর করে।",
+  "Product dimensions are not confirmed for this exact listing, so this uses the fallback ~65 sq ft per kWp planning allowance. Final layout requires a site review.": "এই পণ্যের সঠিক মাপ নিশ্চিত নয়। তাই পরিকল্পনার জন্য প্রতি kWp-তে আনুমানিক ৬৫ sq ft ধরা হয়েছে। চূড়ান্ত নকশার আগে সরেজমিন যাচাই প্রয়োজন।",
+  "Solar Projects": "সোলার প্রকল্প",
 };
 const digits = "০১২৩৪৫৬৭৮৯";
 function bnNum(text: string) { return text.replace(/\d/g, (n) => digits[Number(n)]); }
@@ -107,6 +127,17 @@ export function translatePackageDetail(value: string, locale: "bn" | "en"): stri
   // Translate quantities and checklist indexes, never arbitrary model/SKU identifiers.
   const unitless = s.replace(/(?:kWh|kWp|kW|Wh|Ah|sq ft|ft|kg|W|V|A|Hz|%)/g, "");
   if (/^[\d\s.,×/()+~–-]+$/.test(unitless)) return bnNum(s);
+  // DESHSOLAR_PLANNING_BN_V1: localize calculated descriptions, not the numerical model.
+  if (/^~[0-9]+ panels \u2022 ~[0-9.]+ kWp$/.test(s)) {
+    return bnNum(s.replace(/panels/g, "টি প্যানেল"));
+  }
+  if (/^~[0-9.]+ hours illustrative$/.test(s)) {
+    return bnNum(s.replace('hours illustrative', "ঘণ্টা (আনুমানিক)"));
+  }
+  const portable = s.match(/^Uses this product's unfolded face area \(~([0-9.]+) sq ft\) plus a small setup allowance\. Final placement depends on orientation, stand angle and shading\.$/);
+  if (portable) return bnNum("এই পণ্যের খোলা অবস্থার পৃষ্ঠতল" + ' (~' + portable[1] + ' sq ft) ' + "এবং সামান্য অতিরিক্ত জায়গা ধরে হিসাব করা হয়েছে। চূড়ান্ত স্থাপন অবস্থান, স্ট্যান্ডের কোণ ও ছায়ার ওপর নির্ভর করবে।");
+  const fixed = s.match(/^Uses this product's face area \(~([0-9.]+) sq ft\) plus a ~20% planning allowance for spacing and layout\. Final design still requires roof setbacks, access paths, shading and string checks\.$/);
+  if (fixed) return bnNum("পণ্যের পৃষ্ঠতল" + ' (~' + fixed[1] + ' sq ft) ' + "ও জায়গার বিন্যাসের জন্য আনুমানিক ২০% অতিরিক্ত স্থান ধরা হয়েছে। চূড়ান্ত নকশায় ছাদের সীমানা, চলাচলের পথ, ছায়া এবং স্ট্রিং যাচাই প্রয়োজন।");
   return s;
 }
 

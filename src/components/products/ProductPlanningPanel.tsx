@@ -1,5 +1,6 @@
 "use client";
 import PackageDetailText from "@/components/i18n/PackageDetailDisplay";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 import { useMemo, useState } from "react";
 import type { Product } from "@/data/products";
@@ -24,6 +25,7 @@ export default function ProductPlanningPanel({
   variant = "details",
 }: ProductPlanningPanelProps) {
   const profile = getProductPlanningProfile(product);
+  const { locale } = useLocale(); // DESHSOLAR_PLANNING_BN_V1
 
   const [value, setValue] = useState(
     profile.tool === "portable"
@@ -223,11 +225,11 @@ export default function ProductPlanningPanel({
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                value={value}
+                value={locale === "bn" ? String(value).replace(/[0-9]/g, (digit) => "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef"[Number(digit)]) : value}
                 aria-label={planning.label}
                 onChange={(event) => {
                   const digits =
-                    event.target.value.replace(
+                    event.target.value.replace(/[\u09e6-\u09ef]/g, (digit) => String("\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef".indexOf(digit))).replace(
                       /\D/g,
                       ""
                     );
