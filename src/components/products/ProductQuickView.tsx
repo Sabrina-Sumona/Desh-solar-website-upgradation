@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import LocalizedProductText from "@/components/i18n/LocalizedProductText";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -114,9 +115,10 @@ export default function ProductQuickView({
             />
           </div>
 
-          <div className="pqvdEyebrow">{t(profile.role)}</div>
+          {/* DESHSOLAR_QUICKVIEW_BN_V1 */}
+          <div className="pqvdEyebrow"><LocalizedProductText value={profile.role} /></div>
 
-          <h2 id="pqvd-title">{product.name}</h2>
+          <h2 id="pqvd-title"><LocalizedProductText value={product.name} productTitle /></h2>
 
           <div
             className="pqvdAvailability"
@@ -126,17 +128,17 @@ export default function ProductQuickView({
             <strong>{t("In Stock")}</strong>
           </div>
 
-          <p className="pqvdLead">{t(profile.why)}</p>
+          <p className="pqvdLead"><LocalizedProductText value={profile.why} /></p>
 
           <div className="pqvdTags">
             {product.bestFor.map((item) => (
-              <span key={item}>{item}</span>
+              <span key={item}><LocalizedProductText value={item} /></span>
             ))}
           </div>
 
           <div className="pqvdSection">
             <small>{t("SYSTEM ROLE")}</small>
-            <h3>{t(profile.role)}</h3>
+            <h3><LocalizedProductText value={profile.role} /></h3>
 
             <div
               className="pqvdMiniFlow"
