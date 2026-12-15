@@ -4,6 +4,9 @@ import { useEffect, useRef } from "react";
 // DESHSOLAR_GENERATION_V2_INTEGRATION
 import { generationMarkup, bindNormalGeneration, initialGenerationState } from "@/lib/engineering-v2/normalGenerationUi";
 import "@/styles/engineering-generation-v2.css";
+// DESHSOLAR_BATTERY_V2_INTEGRATION
+import { batteryMarkup, bindBatteryV2, initialBatteryState } from "@/lib/engineering-v2/batteryV2Ui";
+import "@/styles/engineering-battery-v2.css";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { translateEngineeringText, translateEngineeringDom, translateEngineeringMarkup } from "@/components/i18n/EngineeringLabText";
 import "@/styles/engineering-lab-bangla-inputs.css";
@@ -41,32 +44,7 @@ const PAGE_HTML = String.raw`
 </div>
 <div class="toolWorkspace">
 <!--DESHSOLAR_GENERATION_V2_PANEL-->
-<article class="toolPanel" data-panel="battery">
-<div class="toolForm">
-<div class="demoEyebrow">Battery Backup Lab</div>
-<h3>Estimate runtime or required storage.</h3>
-<div class="modeButtons">
-<button class="active" data-bat-mode="runtime" type="button">Battery → Runtime</button>
-<button data-bat-mode="required" type="button">Hours → Battery</button>
-</div>
-<div class="labFields">
-<label>Backup load (W)<input id="batLoad" min="50" type="number" value="1500"/></label>
-<label data-runtime-input="">Battery capacity (kWh)<input id="batCapacity" min=".5" step=".1" type="number" value="5.12"/></label>
-<label data-required-input="" hidden="">Backup target (h)<input id="batHours" min=".5" step=".5" type="number" value="4"/></label>
-<label>Usable battery (%)<input id="batUsable" max="95" min="50" type="number" value="85"/></label>
-<label>Efficiency (%)<input id="batEff" max="98" min="60" type="number" value="90"/></label>
-</div>
-<p class="toolDisclaimer">Real runtime depends on chemistry, current limits, BMS, temperature, age and inverter behaviour.</p>
-</div>
-<div class="toolResult">
-<small id="batResultLabel">ESTIMATED BACKUP</small><strong id="batResult">—</strong>
-<div class="batteryMeter"><i id="batteryFill"></i><span>BATTERY</span></div>
-<div class="resultTiles">
-<div><small>Load</small><b id="batLoadOut">—</b></div>
-<div><small>Usable Energy</small><b id="batEnergy">—</b></div>
-</div>
-</div>
-</article>
+<!--DESHSOLAR_BATTERY_V2_PANEL-->
 <article class="toolPanel" data-panel="inverter">
 <div class="toolForm">
 <div class="demoEyebrow">Inverter Sizing Tool</div>
@@ -259,6 +237,7 @@ export default function EngineeringLabClient() {
   const { locale } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const generationState = useRef(initialGenerationState());
+  const batteryState = useRef(initialBatteryState());
 
   useEffect(() => {
     const root = rootRef.current;
@@ -361,64 +340,8 @@ export default function EngineeringLabClient() {
     // Location-based normal generation. Existing five tools remain unchanged.
     const cleanupGeneration = bindNormalGeneration(root, locale, generationState.current);
 
-    // Battery backup calculator
-    let batteryMode: "runtime" | "required" = "runtime";
-
-    const battery = () => {
-      const load = Math.max(1, numberValue("batLoad", 1500));
-      const usable = clamp(numberValue("batUsable", 85), 20, 100) / 100;
-      const efficiency = clamp(numberValue("batEff", 90), 20, 100) / 100;
-
-      text("batLoadOut", `${Math.round(load).toLocaleString()} W`);
-
-      if (batteryMode === "runtime") {
-        const capacity = Math.max(0.1, numberValue("batCapacity", 5.12));
-        const usableEnergy = capacity * usable * efficiency;
-        const hours = usableEnergy / (load / 1000);
-
-        text("batResultLabel", "ESTIMATED BACKUP");
-        text("batResult", `${hours.toFixed(1)} h`);
-        text("batEnergy", `${usableEnergy.toFixed(1)} kWh`);
-
-        const fill = $<HTMLElement>("#batteryFill");
-        if (fill) fill.style.width = `${clamp(usable * 100, 5, 100)}%`;
-      } else {
-        const hours = Math.max(0.1, numberValue("batHours", 4));
-        const required = ((load / 1000) * hours) / (usable * efficiency);
-
-        text("batResultLabel", "REQUIRED BATTERY");
-        text("batResult", `${required.toFixed(1)} kWh`);
-        text("batEnergy", `${((load / 1000) * hours).toFixed(1)} kWh load`);
-
-        const fill = $<HTMLElement>("#batteryFill");
-        if (fill) fill.style.width = `${clamp((hours / 12) * 100, 8, 100)}%`;
-      }
-    };
-
-    $$<HTMLButtonElement>("[data-bat-mode]").forEach((button) => {
-      button.onclick = () => {
-        batteryMode = button.dataset.batMode === "required" ? "required" : "runtime";
-
-        $$<HTMLButtonElement>("[data-bat-mode]").forEach((item) =>
-          item.classList.toggle("active", item === button),
-        );
-        $$<HTMLElement>("[data-runtime-input]").forEach((item) => {
-          item.hidden = batteryMode !== "runtime";
-        });
-        $$<HTMLElement>("[data-required-input]").forEach((item) => {
-          item.hidden = batteryMode !== "required";
-        });
-        battery();
-      };
-    });
-
-    ["batLoad", "batCapacity", "batHours", "batUsable", "batEff"].forEach(
-      (id) => {
-        const input = field(id);
-        if (input) input.oninput = battery;
-      },
-    );
-    battery();
+    // Battery V2: runtime and required storage.
+    const cleanupBattery = bindBatteryV2(root, locale, batteryState.current);
 
     // Inverter sizing
     const inverter = () => {
@@ -954,6 +877,7 @@ export default function EngineeringLabClient() {
 
     return () => {
       cleanupGeneration();
+      cleanupBattery();
       root.removeEventListener("input", onNumericInput, true);
       root.removeEventListener("change", onNumericInput, true);
       translateChanges.disconnect();
@@ -967,7 +891,7 @@ export default function EngineeringLabClient() {
       className="engineeringLabRoot"
       data-locale={locale}
       dangerouslySetInnerHTML={{
-        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale))}</div>`,
+        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale))}</div>`,
       }}
     />
   );
