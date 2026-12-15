@@ -7,6 +7,9 @@ import "@/styles/engineering-generation-v2.css";
 // DESHSOLAR_BATTERY_V2_INTEGRATION
 import { batteryMarkup, bindBatteryV2, initialBatteryState } from "@/lib/engineering-v2/batteryV2Ui";
 import "@/styles/engineering-battery-v2.css";
+// DESHSOLAR_LOAD_V5_INTEGRATION
+import { loadSizingMarkup, bindLoadSizingV2, initialLoadState } from "@/lib/engineering-v2/loadSizingV2Ui";
+import "@/styles/engineering-load-v2.css";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { translateEngineeringText, translateEngineeringDom, translateEngineeringMarkup } from "@/components/i18n/EngineeringLabText";
 import "@/styles/engineering-lab-bangla-inputs.css";
@@ -45,27 +48,7 @@ const PAGE_HTML = String.raw`
 <div class="toolWorkspace">
 <!--DESHSOLAR_GENERATION_V2_PANEL-->
 <!--DESHSOLAR_BATTERY_V2_PANEL-->
-<article class="toolPanel" data-panel="inverter">
-<div class="toolForm">
-<div class="demoEyebrow">Inverter Sizing Tool</div>
-<h3>Include startup surge, not only running load.</h3>
-<div class="labFields">
-<label>Running load (W)<input id="invRun" type="number" value="3200"/></label>
-<label>Largest motor / compressor (W)<input id="invMotor" type="number" value="1200"/></label>
-<label>Startup multiplier<input id="invSurge" max="5" min="1" step=".1" type="number" value="2.3"/></label>
-<label>Planning margin (%)<input id="invMargin" max="50" min="0" type="number" value="15"/></label>
-</div>
-<p class="toolDisclaimer">Final selection must also verify phase, MPPT, battery limits and model-specific surge capability.</p>
-</div>
-<div class="toolResult">
-<small>PLANNING INVERTER CLASS</small><strong id="invClass">—</strong>
-<div class="resultTiles">
-<div><small>Running</small><b id="invRunOut">—</b></div>
-<div><small>Planning Peak</small><b id="invPeak">—</b></div>
-<div><small>Surge Extra</small><b id="invExtra">—</b></div>
-</div>
-</div>
-</article>
+<!--DESHSOLAR_INVERTER_V5_PANEL-->
 <article class="toolPanel" data-panel="roof">
 <div class="toolForm">
 <div class="demoEyebrow">Roof + Panel Lab</div>
@@ -93,30 +76,7 @@ const PAGE_HTML = String.raw`
 <div class="panelField" id="roofVisual" aria-hidden="true"></div>
 </div>
 </article>
-<article class="toolPanel" data-panel="load">
-<div class="toolForm">
-<div class="demoEyebrow">Quick Load Calculator</div>
-<h3>Build a fast connected-load profile.</h3>
-<div class="quickLoads">
-<label>Fans<input data-quick-load="" data-s="1.3" data-w="75" min="0" type="number" value="4"/></label>
-<label>LED Lights<input data-quick-load="" data-s="1" data-w="12" min="0" type="number" value="8"/></label>
-<label>1.5 Ton AC<input data-quick-load="" data-s="2.3" data-w="1700" min="0" type="number" value="1"/></label>
-<label>Refrigerator<input data-quick-load="" data-s="3" data-w="180" min="0" type="number" value="1"/></label>
-<label>Desktop PCs<input data-quick-load="" data-s="1.2" data-w="250" min="0" type="number" value="2"/></label>
-<label>Water Pump<input data-quick-load="" data-s="3" data-w="750" min="0" type="number" value="0"/></label>
-<label>Other load (W)<input id="otherLoad" min="0" type="number" value="0"/></label>
-</div>
-<a class="inlineLabLink" href="/build-your-system">Continue with the full property-based appliance builder →</a>
-</div>
-<div class="toolResult">
-<small>CONNECTED RUNNING LOAD</small><strong id="loadRun">—</strong>
-<div class="resultTiles">
-<div><small>Planning Surge</small><b id="loadPeak">—</b></div>
-<div><small>Inverter Class</small><b id="loadClass">—</b></div>
-<div><small>Device Count</small><b id="loadCount">—</b></div>
-</div>
-</div>
-</article>
+<!--DESHSOLAR_LOAD_V5_PANEL-->
 <article class="toolPanel" data-panel="compat">
 <div class="toolForm">
 <div class="demoEyebrow">Compatibility Explorer</div>
@@ -238,6 +198,7 @@ export default function EngineeringLabClient() {
   const rootRef = useRef<HTMLDivElement>(null);
   const generationState = useRef(initialGenerationState());
   const batteryState = useRef(initialBatteryState());
+  const loadSizingState = useRef(initialLoadState());
 
   useEffect(() => {
     const root = rootRef.current;
@@ -275,14 +236,6 @@ export default function EngineeringLabClient() {
 
     const clamp = (value: number, min: number, max: number) =>
       Math.max(min, Math.min(max, value));
-
-    const inverterClasses = [
-      1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 20, 25, 30, 40, 50,
-    ];
-
-    const nextClass = (value: number) =>
-      inverterClasses.find((item) => item >= value) ??
-      Math.ceil(value / 10) * 10;
 
     // Engineering tool tabs + deep links
     const toolKeys = new Set([
@@ -343,26 +296,8 @@ export default function EngineeringLabClient() {
     // Battery V2: runtime and required storage.
     const cleanupBattery = bindBatteryV2(root, locale, batteryState.current);
 
-    // Inverter sizing
-    const inverter = () => {
-      const running = Math.max(0, numberValue("invRun", 3200));
-      const motor = Math.max(0, numberValue("invMotor", 1200));
-      const surge = Math.max(1, numberValue("invSurge", 2.3));
-      const margin = Math.max(0, numberValue("invMargin", 15)) / 100;
-      const extra = motor * Math.max(0, surge - 1);
-      const peak = (running + extra) * (1 + margin);
-
-      text("invClass", `${nextClass(peak / 1000)} kW`);
-      text("invRunOut", `${(running / 1000).toFixed(1)} kW`);
-      text("invPeak", `${(peak / 1000).toFixed(1)} kW`);
-      text("invExtra", `${(extra / 1000).toFixed(1)} kW`);
-    };
-
-    ["invRun", "invMotor", "invSurge", "invMargin"].forEach((id) => {
-      const input = field(id);
-      if (input) input.oninput = inverter;
-    });
-    inverter();
+    // Inverter sizing and load calculator share a single V5 state.
+    const cleanupLoadSizing = bindLoadSizingV2(root, locale, loadSizingState.current);
 
     // Roof + panel planning: same shared model as Build Your System.
     // The main kWp output is theoretical ROOF capacity, independent of panel
@@ -440,40 +375,6 @@ export default function EngineeringLabClient() {
     });
     showRoofAreaMode();
     roof();
-
-    // Quick connected-load calculator
-    const load = () => {
-      let running = 0;
-      let count = 0;
-      let extraSurge = 0;
-
-      $$<HTMLInputElement>("[data-quick-load]").forEach((input) => {
-        const quantity = Math.max(0, Number.parseInt(input.value || "0", 10) || 0);
-        const watts = Number.parseFloat(input.dataset.w ?? "0") || 0;
-        const surge = Number.parseFloat(input.dataset.s ?? "1") || 1;
-
-        running += quantity * watts;
-        count += quantity;
-        if (quantity) {
-          extraSurge = Math.max(extraSurge, watts * Math.max(0, surge - 1));
-        }
-      });
-
-      running += Math.max(0, numberValue("otherLoad", 0));
-      const peak = running + extraSurge;
-
-      text("loadRun", `${(running / 1000).toFixed(2)} kW`);
-      text("loadPeak", `${(peak / 1000).toFixed(2)} kW`);
-      text("loadClass", `${nextClass((peak * 1.15) / 1000)} kW`);
-      text("loadCount", count);
-    };
-
-    $$<HTMLInputElement>("[data-quick-load]").forEach((input) => {
-      input.oninput = load;
-    });
-    const otherLoad = field("otherLoad");
-    if (otherLoad) otherLoad.oninput = load;
-    load();
 
     // Broad compatibility screening
     const compatibility = () => {
@@ -878,6 +779,7 @@ export default function EngineeringLabClient() {
     return () => {
       cleanupGeneration();
       cleanupBattery();
+      cleanupLoadSizing();
       root.removeEventListener("input", onNumericInput, true);
       root.removeEventListener("change", onNumericInput, true);
       translateChanges.disconnect();
@@ -891,7 +793,7 @@ export default function EngineeringLabClient() {
       className="engineeringLabRoot"
       data-locale={locale}
       dangerouslySetInnerHTML={{
-        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale))}</div>`,
+        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale)).replace("<!--DESHSOLAR_INVERTER_V5_PANEL-->", loadSizingMarkup(locale, "inverter")).replace("<!--DESHSOLAR_LOAD_V5_PANEL-->", loadSizingMarkup(locale, "load"))}</div>`,
       }}
     />
   );
