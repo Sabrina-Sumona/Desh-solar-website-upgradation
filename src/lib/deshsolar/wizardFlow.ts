@@ -12,11 +12,11 @@ const standard: readonly GoalOption[] = [
 ];
 const plant: GoalOption = ["Solar Energy Plant", "☀", "Solar Energy Plant", "Collect site and grid connection information for a generation project."];
 const ev: readonly GoalOption[] = [
-  ["Reduce Grid Use", "★", "Reduce Electricity Bill", "Prioritize solar generation and daytime grid offset."],
-  ["ESS", "★", "ESS Energy Storage System", "Plan energy storage for charging demand."],
-  ["ESS + Energy Export", "★★", "ESS + Energy Export", "Plan storage and energy export together."],
-  ["Swapping Station", "★★", "Swapping Station", "Plan battery swapping infrastructure."],
-  ["DC to DC Charging", "★★★", "DC to DC Charging", "Plan a dedicated DC charging architecture."],
+  ["Reduce Grid Use", "↓", "Reduce Electricity Bill", "Prioritize solar generation and daytime grid offset."],
+  ["ESS", "▣", "ESS Energy Storage System", "Plan energy storage for charging demand."],
+  ["ESS + Energy Export", "↗", "ESS + Energy Export", "Plan storage and energy export together."],
+  ["Swapping Station", "⇄", "Swapping Station", "Plan battery swapping infrastructure."],
+  ["DC to DC Charging", "↯", "DC to DC Charging", "Plan a dedicated DC charging architecture."],
 ];
 export function goalsFor(property: PropertyType): readonly GoalOption[] {
   return property === "EV Charging Station" ? ev : property === "Solar Energy Plant" ? [...standard, plant] : standard;
