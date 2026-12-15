@@ -217,7 +217,7 @@
 .engineeringLabRoot .planningPill,.engineeringLabRoot .timeBadge{flex:0 0 auto;padding:9px 12px;border-radius:999px;border:1px solid rgba(104,201,245,.13);background:rgba(104,201,245,.025);color:#8bb0bf;font-size:7px;font-weight:850}
 .engineeringLabRoot .timeBadge small{display:block;font-size:6px}
 .engineeringLabRoot .timeBadge b{display:block;margin-top:3px;color:#b8f58f;font-size:15px}
-.engineeringLabRoot .toolTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.engineeringLabRoot .toolTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:10px}
 .engineeringLabRoot .toolTab{min-height:88px;padding:11px;border-radius:15px;border:1px solid rgba(255,255,255,.07);background:#08171f;color:#dbe6ea;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer}
 .engineeringLabRoot .toolTab span{font-size:19px;color:#8ff160}
 .engineeringLabRoot .toolTab b{margin-top:5px;font-size:9px}

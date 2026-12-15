@@ -2,6 +2,9 @@
 
 /** UI-only translations. Model values, IDs, numeric inputs and calculations remain unchanged. */
 const engineeringBn: Record<string, string> = {
+  "Five fast planning tools are available immediately. Outputs are educational estimates, not final engineering approval.": "এখানে পাঁচটি দ্রুত পরিকল্পনা টুল রয়েছে। ফলাফল প্রাথমিক ধারণার জন্য, চূড়ান্ত প্রকৌশল অনুমোদন নয়।",
+  "Load & Inverter Sizing": "লোড ও ইনভার্টারের ক্ষমতা নির্ধারণ",
+  "Appliances / capacity / surge": "যন্ত্রপাতি / ক্ষমতা / স্টার্টআপ সার্জ",
   // DESHSOLAR_ENGINEERING_DYNAMIC_BN_FIX_V2
   "INVERTERS": "ইনভার্টারসমূহ",
   "LITHIUM BATTERIES": "লিথিয়াম ব্যাটারি",

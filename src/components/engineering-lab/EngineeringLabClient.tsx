@@ -35,16 +35,15 @@ const PAGE_HTML = String.raw`
 <div>
 <div class="demoEyebrow">Quick Engineering Tools</div>
 <h2>Start with the calculation you need.</h2>
-<p>Six fast planning tools are available immediately. Outputs are educational estimates, not final engineering approval.</p>
+<p>Five fast planning tools are available immediately. Outputs are educational estimates, not final engineering approval.</p>
 </div>
 <span class="planningPill">Planning Mode • Technical review required</span>
 </div>
 <div class="toolTabs">
 <button class="toolTab active" data-tool="generation"><span>☀</span><b>Generation</b><small>Daily / monthly / annual</small></button>
 <button class="toolTab" data-tool="battery"><span>▣</span><b>Battery Backup</b><small>Runtime / storage need</small></button>
-<button class="toolTab" data-tool="inverter"><span>↯</span><b>Inverter Sizing</b><small>Running + surge</small></button>
+<button class="toolTab" data-tool="inverter"><span>↯</span><b>Load &amp; Inverter Sizing</b><small>Appliances / capacity / surge</small></button>
 <button class="toolTab" data-tool="roof"><span>▤</span><b>Roof / Panel</b><small>PV potential</small></button>
-<button class="toolTab" data-tool="load"><span>⌂</span><b>Load Calculator</b><small>Quick appliance load</small></button>
 <button class="toolTab" data-tool="compat"><span>◇</span><b>Compatibility</b><small>Architecture screening</small></button>
 </div>
 <div class="toolWorkspace">
@@ -52,7 +51,6 @@ const PAGE_HTML = String.raw`
 <!--DESHSOLAR_BATTERY_V2_PANEL-->
 <!--DESHSOLAR_INVERTER_V5_PANEL-->
 <!--DESHSOLAR_ROOF_V6_PANEL-->
-<!--DESHSOLAR_LOAD_V5_PANEL-->
 <article class="toolPanel" data-panel="compat">
 <div class="toolForm">
 <div class="demoEyebrow">Compatibility Explorer</div>
@@ -220,11 +218,12 @@ export default function EngineeringLabClient() {
       "battery",
       "inverter",
       "roof",
-      "load",
       "compat",
     ]);
 
-    const activateTool = (key: string, scrollToTools = false) => {
+    const activateTool = (requestedKey: string, scrollToTools = false) => {
+      // DESHSOLAR_UNIFIED_LOAD_V61 — preserve existing #load links.
+      const key = requestedKey === "load" ? "inverter" : requestedKey;
       if (!toolKeys.has(key)) return;
 
       $$<HTMLButtonElement>(".toolTab").forEach((item) =>
@@ -260,7 +259,7 @@ export default function EngineeringLabClient() {
 
     const activateToolFromHash = (scrollToTools = true) => {
       const key = window.location.hash.replace(/^#/, "").toLowerCase();
-      if (toolKeys.has(key)) activateTool(key, scrollToTools);
+      if (key === "load" || toolKeys.has(key)) activateTool(key, scrollToTools);
     };
 
     const handleHashChange = () => activateToolFromHash(true);
@@ -273,7 +272,7 @@ export default function EngineeringLabClient() {
     // Battery V2: runtime and required storage.
     const cleanupBattery = bindBatteryV2(root, locale, batteryState.current);
 
-    // Inverter sizing and load calculator share a single V5 state.
+    // Inverter sizing and load calculation use one V6.1 panel.
     const cleanupLoadSizing = bindLoadSizingV2(root, locale, loadSizingState.current);
 
     // Roof V2: dimension-based area estimate, with legacy reference preserved.
@@ -697,7 +696,7 @@ export default function EngineeringLabClient() {
       className="engineeringLabRoot"
       data-locale={locale}
       dangerouslySetInnerHTML={{
-        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale)).replace("<!--DESHSOLAR_INVERTER_V5_PANEL-->", loadSizingMarkup(locale, "inverter")).replace("<!--DESHSOLAR_LOAD_V5_PANEL-->", loadSizingMarkup(locale, "load")).replace("<!--DESHSOLAR_ROOF_V6_PANEL-->", roofMarkup(locale))}</div>`,
+        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale)).replace("<!--DESHSOLAR_INVERTER_V5_PANEL-->", loadSizingMarkup(locale)).replace("<!--DESHSOLAR_ROOF_V6_PANEL-->", roofMarkup(locale))}</div>`,
       }}
     />
   );
