@@ -1,0 +1,7 @@
+.engineeringLabRoot [data-roof-v6] [hidden]{display:none!important}
+.engineeringLabRoot [data-roof-v6] .rv6Fields{align-items:start}
+.engineeringLabRoot [data-roof-v6] .rv6Fields input,.engineeringLabRoot [data-roof-v6] .rv6Fields select{width:100%;min-width:0;box-sizing:border-box}
+.engineeringLabRoot [data-roof-v6] .rv6Result .resultTiles>div{min-width:0;overflow-wrap:anywhere}
+.engineeringLabRoot [data-roof-v6] .rv6Caption{font-size:.75rem;opacity:.8;margin-top:8px}
+.engineeringLabRoot [data-roof-v6] #rv6-status:empty{display:none}
+@media(max-width:600px){.engineeringLabRoot [data-roof-v6] .rv6Fields,.engineeringLabRoot [data-roof-v6] .rv6Result .resultTiles{grid-template-columns:minmax(0,1fr)}}
