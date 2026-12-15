@@ -1,0 +1,31 @@
+/* Desh Solar Phase 5A — About page Bengali typography */
+html[lang="bn"] .aboutAdvancedPage h1,
+html[lang="bn"] .aboutAdvancedPage h2,
+html[lang="bn"] .aboutAdvancedPage h3,
+html[lang="bn"] .aboutAdvancedPage .capabilityInspector h3,
+html[lang="bn"] .futureBand h2 {
+  font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+html[lang="bn"] .aboutAdvancedPage h1 { font-size: clamp(2.25rem, 5.2vw, 4.7rem) !important; }
+html[lang="bn"] .aboutAdvancedPage h2 { font-size: clamp(1.9rem, 3.7vw, 3.3rem) !important; }
+html[lang="bn"] .aboutAdvancedPage h3 { font-size: clamp(1.2rem, 2.5vw, 2rem) !important; }
+html[lang="bn"] .aboutAdvancedPage p,
+html[lang="bn"] .aboutAdvancedPage small,
+html[lang="bn"] .aboutAdvancedPage b,
+html[lang="bn"] .aboutAdvancedPage strong { line-height: 1.75; letter-spacing: normal; }
+html[lang="bn"] .aboutAdvancedPage .capabilityCard,
+html[lang="bn"] .aboutAdvancedPage .capabilityInspector,
+html[lang="bn"] .aboutAdvancedPage .whoCopy,
+html[lang="bn"] .aboutAdvancedPage .aboutSectionHead,
+html[lang="bn"] .aboutAdvancedPage .aboutHeroCopy { min-width: 0; height: auto; }
+html[lang="bn"] .aboutAdvancedPage .capabilityCard small,
+html[lang="bn"] .aboutAdvancedPage .capabilityCard b { white-space: normal; overflow-wrap: anywhere; }
+@media(max-width: 700px) {
+  html[lang="bn"] .aboutAdvancedPage h1 {font-size: clamp(2rem, 8vw, 3.25rem) !important;}
+  html[lang="bn"] .aboutAdvancedPage h2 {font-size: clamp(1.65rem, 6.8vw, 2.6rem) !important;}
+}
