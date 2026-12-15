@@ -244,7 +244,8 @@ export default function EngineeringLabClient() {
     };
 
     const setToolHash = (key: string) => {
-      const nextUrl = `${window.location.pathname}${window.location.search}#${key}`;
+      const fragment = key === "inverter" ? "load&inverter" : key;
+      const nextUrl = `${window.location.pathname}${window.location.search}#${fragment}`;
       window.history.replaceState(null, "", nextUrl);
     };
 
@@ -258,8 +259,17 @@ export default function EngineeringLabClient() {
     });
 
     const activateToolFromHash = (scrollToTools = true) => {
-      const key = window.location.hash.replace(/^#/, "").toLowerCase();
-      if (key === "load" || toolKeys.has(key)) activateTool(key, scrollToTools);
+      const fragment = window.location.hash.replace(/^#/, "").toLowerCase();
+      // DESHSOLAR_UNIFIED_LOAD_V611
+      const key = ["load", "inverter", "load&inverter", "load%26inverter"].includes(fragment)
+        ? "inverter"
+        : fragment;
+      if (toolKeys.has(key)) {
+        activateTool(key, scrollToTools);
+        if (key === "inverter" && window.location.hash !== "#load&inverter") {
+          setToolHash(key);
+        }
+      }
     };
 
     const handleHashChange = () => activateToolFromHash(true);
