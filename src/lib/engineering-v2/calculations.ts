@@ -11,14 +11,16 @@ const integer = (n: number, name: string, min = 0) => { finite(n, name, min); if
 const fraction = (n: number, name: string) => finite(n, name, 0, 100) / 100;
 const validResult = (n: number) => finite(n, 'calculated result');
 const periods = (dailyKWh: number) => ({ dailyKWh: validResult(dailyKWh), monthlyKWh30Days: validResult(dailyKWh * 30), annualKWh365Days: validResult(dailyKWh * 365) });
-export type LocationFactor = { district: string; upazila: string; kWhPerKWpDay: number; source: string; status: 'illustrative' | 'reviewed'; baseline: 'net-pv-output' | 'unadjusted-reference' | 'unknown' };
+export type LocationFactor = { district: string; upazila: string; kWhPerKWpDay: number; source: string; status: 'illustrative' | 'reviewed' | 'data-validated'; baseline: 'net-pv-output' | 'unadjusted-reference' | 'unknown' };
 /** Empty until an approved numerical dataset is supplied; never invent district values. */
 export const locationFactors: readonly LocationFactor[] = [];
 export function lookupLocation(district: string, upazila: string) {
   return locationFactors.find(x => x.district === district && x.upazila === upazila) ?? null;
 }
 export function normalGeneration(capacityW: number, location: LocationFactor) {
-  const f = finite(location.kWhPerKWpDay, 'document location factor', 3.5, 4.06);
+  // DESHSOLAR_GENERATION_V2_LOCATION_RANGE: supplied GSA 2.0 regional dataset; do not clamp.
+  const registryBaseline = location.status === 'data-validated' && location.baseline === 'net-pv-output';
+  const f = finite(location.kWhPerKWpDay, 'location factor', registryBaseline ? 3.6364 : 3.5, registryBaseline ? 4.2428 : 4.06);
   return { ...periods(validResult(positive(capacityW, 'capacityW') / 1000 * f)), status: MODEL_STATUS, locationStatus: location.status, baseline: location.baseline };
 }
 export function tiltFactor(signedTiltDeg: number) {

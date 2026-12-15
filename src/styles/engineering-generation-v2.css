@@ -1,0 +1,14 @@
+[data-generation-v2] .generationV2Modes {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center;font-size:12px;}
+[data-generation-v2] .generationV2Modes span {padding:7px 10px;border:1px solid rgba(160,188,195,.26);border-radius:8px;color:#aabec4;}
+[data-generation-v2] .generationV2Modes .generationV2Selected {color:#b8f66a;background:rgba(184,246,106,.09);border-color:rgba(184,246,106,.5);font-weight:700;}
+[data-generation-v2] .generationV2Fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+[data-generation-v2] .generationV2Fields label {min-width:0;}
+[data-generation-v2] .generationV2Fields input,[data-generation-v2] .generationV2Fields select {width:100%;min-width:0;box-sizing:border-box;}
+[data-generation-v2] .generationV2Fields select:disabled {opacity:.6;}
+[data-generation-v2] .generationV2Factor {margin:16px 0 8px;font-size:14px;line-height:1.5;}
+[data-generation-v2] .generationV2Factor strong {color:#b8f66a;font-size:18px;}
+[data-generation-v2] .generationV2Note,[data-generation-v2] .generationV2Source {margin:14px 0 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere;color:#b4c5cb;}
+[data-generation-v2] .generationV2Source a {color:inherit;text-decoration:underline;}
+[data-generation-v2] .resultTiles {grid-template-columns:repeat(auto-fit,minmax(100px,1fr));}
+[data-generation-v2] .toolResult strong,[data-generation-v2] .resultTiles b {overflow-wrap:anywhere;}
+@media(max-width:540px){[data-generation-v2] .generationV2Fields{grid-template-columns:minmax(0,1fr);}}
