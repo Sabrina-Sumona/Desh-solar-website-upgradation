@@ -10,20 +10,8 @@ import { createPortal, flushSync } from "react-dom";
 import { products, type Product } from "@/data/products";
 import { calculatePreliminaryRoof, suggestedUsableRoofPercent } from "@/lib/deshsolar/roofSizing";
 
-type PropertyType =
-  | "Home"
-  | "Business"
-  | "Factory"
-  | "Agriculture"
-  | "Filling Station"
-  | "Other";
-
-type GoalType =
-  | "Reduce Grid Use"
-  | "Backup"
-  | "Solar + Backup"
-  | "Maximum Independence"
-  | "Expert Advice";
+// DESHSOLAR_BYS_V2_PHASE12
+import { goalsFor, normalizeGoal, goalLabel, applicableSteps, adjacentStep, progressPercent, planningPolicy, type PropertyType, type GoalType } from "@/lib/deshsolar/wizardFlow";
 
 type Appliance = {
   name: string;
@@ -95,7 +83,7 @@ type StoredSystemBuildProduct = {
 const stdInverters = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 20, 25, 30, 40, 50];
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthFactors = [0.78, 0.84, 0.94, 1.04, 1.08, 0.94, 0.79, 0.82, 0.89, 0.98, 1, 0.85];
-const stepNames = ["Property", "Goal", "Appliances", "Backup", "Roof", "Electricity", "Your System"];
+const stepNames = ["Property", "Goal", "Appliances", "Backup", "Viable Solar Space", "Electricity", "Your System"];
 
 const applianceLibrary = {
   fan: { name: "Ceiling Fan", watts: 75, surge: 1.3, max: 100 },
@@ -214,6 +202,21 @@ const propertyLoadProfiles: Record<PropertyType, LoadProfile> = {
       { name: "Full Operations", qty: { fuelDispenser: 4, canopy: 16, compressor: 1, pump: 1, ac15: 2, desktop: 2, router: 1, cctv: 1, fridge: 1, signage: 2, pos: 2 } },
       { name: "Critical Backup", qty: { fuelDispenser: 2, canopy: 8, desktop: 1, router: 1, cctv: 1, signage: 1, pos: 1 } },
     ],
+  },
+  "Cold Storage": {
+    title: "Cold storage preliminary load profile",
+    text: "Record auxiliary and refrigeration loads. Actual compressor ratings and duty cycles require engineering review.",
+    groups: [{ icon: "❄", title: "Refrigeration & auxiliaries", note: "Example load blocks only; verify nameplate ratings.", items: ["coldRoom", "compressor", "ventFan", "light", "custom1000", "custom5000"] }], presets: [],
+  },
+  "EV Charging Station": {
+    title: "EV charging project information",
+    text: "Record site auxiliary loads only. Charger demand, ESS and DC architecture require a separate design.",
+    groups: [{ icon: "↯", title: "Site auxiliary loads", note: "Example load blocks only; verify nameplate ratings.", items: ["light", "cctv", "router", "ac15", "custom1000", "custom5000"] }], presets: [],
+  },
+  "Solar Energy Plant": {
+    title: "Solar plant project information",
+    text: "Record site auxiliary loads only. Plant capacity and grid export require a dedicated engineering study.",
+    groups: [{ icon: "☀", title: "Site auxiliary loads", note: "Example load blocks only; verify nameplate ratings.", items: ["light", "cctv", "router", "pump", "custom1000", "custom5000"] }], presets: [],
   },
   Other: {
     title: "Custom / mixed project load profile",
@@ -428,6 +431,16 @@ export default function BuildYourSystemClient() {
   });
 
   const loadProfile = propertyLoadProfiles[property];
+  const policy = planningPolicy(property, goal);
+  const billOnly = policy === "bill";
+  const consultationOnly = policy === "consultation";
+  const limitedPlanning = policy !== "existing";
+  const route = applicableSteps(goal);
+  const chooseGoal = (value: GoalType) => {
+    setGoal(normalizeGoal(property, value));
+    setSystemBuilderOpen(false);
+    setBuilderPicker(null);
+  };
 
   const state: BuilderState = useMemo(
     () => ({ property, goal, bill, units, tariff, phase, dayUse, backupHours, roofArea, roofType, roofUsablePercent, shade, solarOffset, qty }),
@@ -440,7 +453,7 @@ export default function BuildYourSystemClient() {
     let largestSurgeExtra = 0;
     let applianceCount = 0;
 
-    visibleKeys.forEach((key) => {
+    if (state.goal !== "Reduce Grid Use") visibleKeys.forEach((key) => {
       const item = applianceLibrary[key];
       const q = state.qty[key] || 0;
       running += q * item.watts;
@@ -454,7 +467,7 @@ export default function BuildYourSystemClient() {
     if ((state.phase === "Three phase" || state.property === "Factory") && inverterClass < 10) inverterClass = 10;
     if (state.property === "Agriculture" && inverterClass < 3 && running > 0) inverterClass = 3;
 
-    const batteryKWh = running > 0 ? (running * state.backupHours) / 1000 / (0.9 * 0.85) : 0;
+    const batteryKWh = state.goal !== "Reduce Grid Use" && running > 0 ? (running * state.backupHours) / 1000 / (0.9 * 0.85) : 0;
     const effectiveUnits = state.units > 0 ? state.units : state.bill / Math.max(1, state.tariff);
     const dailyUseCalc = effectiveUnits / 30;
     const desiredEnergy = dailyUseCalc * (state.solarOffset / 100);
@@ -490,6 +503,8 @@ export default function BuildYourSystemClient() {
     if (state.goal === "Backup") profile += " — Backup Focus";
     if (state.goal === "Maximum Independence") profile += " — High Independence Focus";
     if (state.goal === "Expert Advice") profile = "Technical Consultation Profile";
+    if (planningPolicy(state.property, state.goal) === "bill") profile = "Solar bill-reduction profile";
+    if (planningPolicy(state.property, state.goal) === "consultation") profile = "Specialized project consultation";
 
     let path = "Define property loads → backup hours → roof potential → electricity context → verify inverter, battery and PV compatibility.";
     if (state.goal === "Reduce Grid Use") path = "Monthly energy → solar offset target → installation area → PV/inverter architecture.";
@@ -497,6 +512,8 @@ export default function BuildYourSystemClient() {
     if (state.property === "Factory") path = "Electrical data → phase + motor surge → roof/site survey → engineered project proposal.";
     if (state.property === "Agriculture") path = "Pump rating → operating hours → solar window → irrigation system architecture.";
     if (state.goal === "Expert Advice") path = "Collect site data → technical consultation → engineered recommendation.";
+    if (planningPolicy(state.property, state.goal) === "bill") path = "Viable solar space → electricity context → preliminary PV estimate → technical review.";
+    if (planningPolicy(state.property, state.goal) === "consultation") path = "Collect project inputs → technical consultation → dedicated system design.";
 
     let pkgTitle = "Custom technical design";
     let pkgText = "Your profile does not closely match a small published package path. A Desh Solar technical review is the appropriate next step.";
@@ -517,6 +534,10 @@ export default function BuildYourSystemClient() {
       pkgText = "Desh Solar currently lists an 18 kW / 48 kWh-class off-grid hybrid package for larger storage needs. Final engineering verification is required.";
     }
 
+    if (planningPolicy(state.property, state.goal) !== "existing") {
+      pkgTitle = "Technical review required";
+      pkgText = "Automatic equipment selection is not available for this planning route.";
+    }
     return {
       running,
       peak,
@@ -548,11 +569,20 @@ export default function BuildYourSystemClient() {
   }, [loadProfile.groups, state]);
 
   const makeProfileText = useCallback(() => {
+    if (limitedPlanning) return [
+      "DESH SOLAR — PRELIMINARY PROJECT INPUTS",
+      `Property: ${state.property}`, `Primary goal: ${goalLabel(state.goal)}`,
+      `Electrical phase: ${state.phase}`, `Entered installation area: ${fmt(state.roofArea)} sq ft`,
+      `Assumed usable area: ${state.roofUsablePercent}%`, `Entered monthly units: ${fmt(state.units)} kWh`,
+      `Entered monthly bill: ৳ ${fmt(state.bill)}`,
+      ...(billOnly ? [`Preliminary PV: ${round1(calc.actualPV)} kWp`, `Estimated monthly generation: ${fmt(calc.monthlyGen)} kWh`, "Backup and appliance sizing not requested."] : [`Recorded auxiliary load: ${fmt(calc.running)} W`, `Requested backup duration: ${round1(state.backupHours)} hours`]),
+      "Equipment selection and final design require technical review.",
+    ].join("\n");
     return [
       "DESH SOLAR — PRELIMINARY SOLAR SYSTEM PROFILE",
       "==============================================",
       `Property: ${state.property}`,
-      `Primary goal: ${state.goal}`,
+      `Primary goal: ${goalLabel(state.goal)}`,
       `Electrical phase: ${state.phase}`,
       `Monthly energy: ~${fmt(calc.effectiveUnits)} kWh`,
       `Monthly bill input: ৳ ${fmt(state.bill)}`,
@@ -580,7 +610,7 @@ export default function BuildYourSystemClient() {
       "",
       "IMPORTANT: This is a preliminary planning estimate only. Final system design, product compatibility, protection, generation, savings and backup runtime require Desh Solar technical verification.",
     ].join("\n");
-  }, [calc, state]);
+  }, [calc, state, limitedPlanning, billOnly]);
 
   useEffect(() => {
     const params =
@@ -595,6 +625,9 @@ export default function BuildYourSystemClient() {
         factory: "Factory",
         agriculture: "Agriculture",
         filling: "Filling Station",
+        "cold-storage": "Cold Storage",
+        "ev-charging": "EV Charging Station",
+        "solar-plant": "Solar Energy Plant",
         other: "Other",
       };
 
@@ -605,6 +638,11 @@ export default function BuildYourSystemClient() {
         both: "Solar + Backup",
         project: "Expert Advice",
         independence: "Maximum Independence",
+        "solar-plant": "Solar Energy Plant",
+        ess: "ESS",
+        "ess-export": "ESS + Energy Export",
+        swapping: "Swapping Station",
+        "dc-to-dc": "DC to DC Charging",
       };
 
     const propertyParam =
@@ -702,8 +740,8 @@ export default function BuildYourSystemClient() {
           );
         }
 
-        if (initialGoal) {
-          setGoal(initialGoal);
+        if (initialGoal || initialProperty) {
+          setGoal(normalizeGoal(initialProperty ?? "Home", initialGoal ?? "Solar + Backup"));
         }
 
         if (billParam > 0) {
@@ -1222,6 +1260,7 @@ export default function BuildYourSystemClient() {
   };
 
   const openSystemBuilder = () => {
+    if (limitedPlanning) return;
     /*
      * Prefer catalogue products explicitly chosen through
      * "Use in My System". Any missing category still receives
@@ -1830,7 +1869,11 @@ export default function BuildYourSystemClient() {
 
   const chooseProperty = (value: PropertyType) => {
     setProperty(value);
+    setGoal(current => normalizeGoal(value, current));
+    setSystemBuilderOpen(false);
+    setBuilderPicker(null);
     setQty(emptyQty());
+    if (["Cold Storage", "EV Charging Station", "Solar Energy Plant"].includes(value)) setPhase("Not sure");
     if (value === "Factory") setPhase("Three phase");
     if (value === "Home" && phase === "Three phase") setPhase("Single phase");
   };
@@ -1872,6 +1915,7 @@ export default function BuildYourSystemClient() {
 
   const showStep = (nextStep: number, scroll = true) => {
     const next = clamp(nextStep, 0, 6);
+    if (!route.includes(next)) return;
     setStep(next);
     if (scroll && window.innerWidth <= 860) {
       window.requestAnimationFrame(() => {
@@ -1898,9 +1942,9 @@ export default function BuildYourSystemClient() {
     wizardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const pct = ((step + 1) / 7) * 100;
+  const pct = progressPercent(goal, step);
   const batteryFill = calc.batteryKWh ? clamp(25 + calc.batteryKWh * 2.2, 25, 100) : 10;
-  const visibleRoofPanels = Math.min(Math.max(calc.panelCount, 0), 30);
+  const visibleRoofPanels = consultationOnly ? 0 : Math.min(Math.max(calc.panelCount, 0), 30);
   const roofColumns = visibleRoofPanels <= 8 ? 4 : visibleRoofPanels <= 18 ? 5 : 6;
   const chartValues = monthFactors.map((factor) => calc.monthlyGen * factor);
   const chartMax = Math.max(...chartValues, 1);
@@ -1931,22 +1975,22 @@ export default function BuildYourSystemClient() {
           <div className="bysIntroVisual">
             <div className="bysSystemPreview">
               <div className="grid" />
-              <div className="bysFlow">
+              {!limitedPlanning && <div className="bysFlow">
                 <div className="bysFlowInner">
                   <div className="bysFlowNode"><i>☀</i><b>Sun</b><small>Energy</small></div>
                   <span className="bysFlowLine" />
-                  <div className="bysFlowNode"><i>▦</i><b>Panels</b><small>{calc.panelCount ? `${calc.panelCount} × 590W` : "— panels"}</small></div>
+                  <div className="bysFlowNode"><i>▦</i><b>Panels</b><small>{!consultationOnly && calc.panelCount ? `${calc.panelCount} × 590W` : "— panels"}</small></div>
                   <span className="bysFlowLine" />
-                  <div className="bysFlowNode"><i>↯</i><b>Inverter</b><small>{calc.running ? `${calc.inverterClass} kW` : "— kW"}</small></div>
+                  <div className="bysFlowNode"><i>↯</i><b>Inverter</b><small>{!limitedPlanning && calc.running ? `${calc.inverterClass} kW` : "— kW"}</small></div>
                   <span className="bysFlowLine" />
-                  <div className="bysFlowNode"><i>▣</i><b>Battery</b><small>{calc.batteryKWh ? `${round1(calc.batteryKWh)} kWh` : "— kWh"}</small></div>
+                  <div className="bysFlowNode"><i>▣</i><b>Battery</b><small>{!limitedPlanning && calc.batteryKWh ? `${round1(calc.batteryKWh)} kWh` : "— kWh"}</small></div>
                   <span className="bysFlowLine" />
                   <div className="bysFlowNode"><i>⌂</i><b>Loads</b><small>{calc.running ? `${fmt(calc.running)} W` : "— W"}</small></div>
                 </div>
-              </div>
+              </div>}
               <div className="bysPreviewStats">
-                <div className="bysPreviewStat"><small>Planning PV</small><b>{calc.actualPV ? `${round1(calc.actualPV)} kWp` : "Waiting for inputs"}</b></div>
-                <div className="bysPreviewStat"><small>Backup target</small><b>{round1(backupHours)} hours</b></div>
+                <div className="bysPreviewStat"><small>Planning PV</small><b>{!consultationOnly && calc.actualPV ? `${round1(calc.actualPV)} kWp` : "Waiting for inputs"}</b></div>
+                <div className="bysPreviewStat"><small>Backup target</small><b>{billOnly ? "Not requested" : consultationOnly ? "Technical review required" : `${round1(backupHours)} hours`}</b></div>
                 <div className="bysPreviewStat"><small>Current step</small><b>{stepNames[step]}</b></div>
               </div>
             </div>
@@ -1958,7 +2002,7 @@ export default function BuildYourSystemClient() {
           <div className="bysMobileProgressBar"><span style={{ width: `${pct}%` }} /></div>
         </div>
 
-        {selectedProduct && (
+        {selectedProduct && !limitedPlanning && (
           <div className="bysSelectedProductBanner show">
             <div><small>Selected from Products</small><b>{selectedProduct.name}</b></div>
             <div className="bysSelectedProductStatus">{selectedProductStatus}</div>
@@ -1973,13 +2017,13 @@ export default function BuildYourSystemClient() {
               ["Goal", "What matters most?"],
               ["Appliances", "Property-based load profile"],
               ["Backup", "How many hours?"],
-              ["Roof", "PV installation potential"],
+              ["Viable Solar Space", "Roof-Top or Government-approved non-agricultural Land"],
               ["Electricity", "Bill, units & phase"],
               ["Your System", "Profile & product paths"],
             ].map(([title, sub], index) => (
-              <button key={title} className={`bysStepNav${step === index ? " active" : ""}${index < step ? " complete" : ""}`} onClick={() => showStep(index, false)} type="button">
+              <button key={title} className={`bysStepNav${step === index ? " active" : ""}${index < step && route.includes(index) ? " complete" : ""}`} disabled={!route.includes(index)} aria-current={step === index ? "step" : undefined} style={!route.includes(index) ? { opacity: 0.45, cursor: "not-allowed" } : undefined} onClick={() => showStep(index, false)} type="button">
                 <span className="bysStepNumber">{String(index + 1).padStart(2, "0")}</span>
-                <span><b>{title}</b><small>{sub}</small></span>
+                <span><b>{title}</b><small>{route.includes(index) ? sub : "Skipped — not required"}</small></span>
               </button>
             ))}
           </aside>
@@ -2000,6 +2044,9 @@ export default function BuildYourSystemClient() {
                   ["Factory", "▥", "Factory / Industry", "Large three-phase loads, motors, machinery and project engineering."],
                   ["Agriculture", "♒", "Agriculture / Irrigation", "Pumps, daytime operation, rural sites and agricultural energy use."],
                   ["Filling Station", "⛽", "Filling Station", "Commercial facility backup, lighting, pumps and integrated solar power."],
+                  ["Cold Storage", "❄", "Cold Storage", "Refrigeration, compressors and backup continuity."],
+                  ["EV Charging Station", "↯", "EV Charging Station", "Charging demand, storage and charging infrastructure."],
+                  ["Solar Energy Plant", "☀", "Solar Energy Plant", "Generation projects, viable land and grid connection."],
                   ["Other", "◇", "Other Project", "Start with a general profile and move into technical consultation."],
                 ].map(([value, icon, title, text]) => (
                   <button type="button" key={value} className={`bysChoiceCard${property === value ? " selected" : ""}`} onClick={() => chooseProperty(value as PropertyType)}>
@@ -2016,14 +2063,8 @@ export default function BuildYourSystemClient() {
                 <p>The builder changes its planning emphasis depending on whether your main priority is savings, backup or maximum continuity.</p>
               </div>
               <div className="bysChoiceGrid">
-                {[
-                  ["Reduce Grid Use", "↓", "Reduce Electricity Bill", "Prioritize solar generation and daytime grid offset."],
-                  ["Backup", "▣", "Backup During Outages", "Prioritize inverter headroom, essential loads and storage."],
-                  ["Solar + Backup", "↯", "Solar + Backup", "Balance generation, battery storage and outage continuity."],
-                  ["Maximum Independence", "∞", "Maximum Energy Independence", "Plan for higher solar contribution and stronger storage coverage."],
-                  ["Expert Advice", "?", "I Need Expert Advice", "Collect the basics and let Desh Solar engineers determine the right architecture."],
-                ].map(([value, icon, title, text]) => (
-                  <button type="button" key={value} className={`bysChoiceCard${goal === value ? " selected" : ""}`} onClick={() => setGoal(value as GoalType)}>
+                {goalsFor(property).map(([value, icon, title, text]) => (
+                  <button type="button" key={value} className={`bysChoiceCard${goal === value ? " selected" : ""}`} onClick={() => chooseGoal(value)}>
                     <span className="bysChoiceIcon">{icon}</span><b>{title}</b><small>{text}</small>
                   </button>
                 ))}
@@ -2036,6 +2077,7 @@ export default function BuildYourSystemClient() {
                 <h2>What needs to stay powered?</h2>
                 <p>Your appliance list now adapts to the property selected in Step 1. Add only the loads that matter; motors and compressors include higher startup multipliers.</p>
               </div>
+              {consultationOnly && <div className="bysDisclaimer">These inputs are for consultation only. Specialized sizing and product recommendations are not available yet.</div>}
               <div className="bysPropertyLoadHeader">
                 <div>
                   <small>{property.toUpperCase()} LOAD PROFILE</small>
@@ -2143,6 +2185,7 @@ export default function BuildYourSystemClient() {
             <section className={`bysStep${step === 3 ? " active" : ""}`}>
               <div className="bysStepHeader">
                 <div className="bysStepKicker">Step 04 • Backup</div>
+                {consultationOnly && <p>These inputs are for consultation only. Specialized sizing and product recommendations are not available yet.</p>}
                 <h2>How long should the selected loads run?</h2>
                 <p>Battery capacity is estimated from the selected load, backup duration and simplified efficiency/reserve assumptions.</p>
               </div>
@@ -2159,19 +2202,20 @@ export default function BuildYourSystemClient() {
               </div>
               <div className="bysBatteryViz">
                 <div className="bysBattery"><div className="bysBatteryFill" style={{ width: `${batteryFill}%` }} /></div>
-                <div className="bysBatteryInfo"><small>Planning storage requirement</small><strong>{round1(calc.batteryKWh)} kWh</strong><p>{calc.running ? `Based on ${fmt(calc.running)} W connected planning load for ${round1(backupHours)} hours, with simplified efficiency and reserve factors.` : "Add appliances to calculate battery capacity."}</p></div>
+                <div className="bysBatteryInfo"><small>Planning storage requirement</small><strong>{consultationOnly ? "Technical review required" : `${round1(calc.batteryKWh)} kWh`}</strong><p>{consultationOnly ? "These inputs are for consultation only. Specialized sizing and product recommendations are not available yet." : calc.running ? `Based on ${fmt(calc.running)} W connected planning load for ${round1(backupHours)} hours, with simplified efficiency and reserve factors.` : "Add appliances to calculate battery capacity."}</p></div>
               </div>
             </section>
 
             <section className={`bysStep${step === 4 ? " active" : ""}`}>
               <div className="bysStepHeader">
-                <div className="bysStepKicker">Step 05 • Roof</div>
+                <div className="bysStepKicker">Step 05 • Viable Solar Space</div>
                 <h2>How much usable installation area is available?</h2>
+                <p>Land eligibility and government approval must be verified separately.</p>
                 <p>Enter total installation area or roof dimensions. Desh Solar first estimates usable space, then calculates a conservative planning capacity. Final placement needs a site survey.</p>
               </div>
               <div className="bysRoofLayout">
                 <div className="bysRoofControls">
-                  <div className="bysField"><label>Roof / installation type</label><select className="bysSelect" value={roofType} onChange={(e) => { const value = e.target.value; setRoofType(value); setRoofUsablePercent(suggestedUsableRoofPercent(value)); }}><option>Flat concrete roof</option><option>Metal / industrial roof</option><option>Ground mount</option><option>Other / not sure</option></select></div>
+                  <div className="bysField"><label>Roof / installation type</label><select className="bysSelect" value={roofType} onChange={(e) => { const value = e.target.value; setRoofType(value); setRoofUsablePercent(suggestedUsableRoofPercent(value)); }}><option>Flat concrete roof</option><option>Metal / industrial roof</option><option value="Ground mount">Government-approved non-agricultural land</option><option>Other / not sure</option></select></div>
                   <div className="bysField"><label>Area input method</label><select className="bysSelect" value={roofAreaMode} onChange={(e) => { const next = e.target.value === "dimensions" ? "dimensions" : "area"; setRoofAreaMode(next); if (next === "dimensions") setRoofArea(roofLength * roofWidth); }}><option value="area">Total area in square feet</option><option value="dimensions">Length × width (feet)</option></select></div>
                   {roofAreaMode === "area" ? (
                     <div className="bysField"><label>Total roof / installation area (sq ft)</label><input className="bysInput" min={0} type="number" value={roofArea} onChange={(e) => setRoofArea(Math.max(0, Number(e.target.value) || 0))} /></div>
@@ -2194,8 +2238,8 @@ export default function BuildYourSystemClient() {
                   <div className="bysPanelField" style={{ gridTemplateColumns: `repeat(${roofColumns}, 1fr)` }}>
                     {Array.from({ length: visibleRoofPanels }).map((_, index) => <span className="bysRoofPanel" key={index} />)}
                   </div>
-                  <div className="bysRoofLabel"><div><span>Estimated usable area</span><b>{fmt(calc.usableRoofArea)} sq ft</b></div><div><span>Roof capacity limit</span><b>{round1(calc.roofPotential)} kWp</b></div><div><span>Energy-sized array</span><b>{calc.panelCount ? `${calc.panelCount} × 590W` : "No panels fit / needed"}</b></div></div>
-                  {calc.roofLimited && <p className="bysFieldHelp" role="status">The roof estimate is smaller than the energy target. The PV recommendation has been capped at the available area; alternatives require technical review.</p>}
+                  <div className="bysRoofLabel"><div><span>Estimated usable area</span><b>{fmt(calc.usableRoofArea)} sq ft</b></div><div><span>Roof capacity limit</span><b>{round1(calc.roofPotential)} kWp</b></div><div><span>Energy-sized array</span><b>{consultationOnly ? "Technical review required" : calc.panelCount ? `${calc.panelCount} × 590W` : "No panels fit / needed"}</b></div></div>
+                  {!consultationOnly && calc.roofLimited && <p className="bysFieldHelp" role="status">The roof estimate is smaller than the energy target. The PV recommendation has been capped at the available area; alternatives require technical review.</p>}
                 </div>
               </div>
             </section>
@@ -2221,7 +2265,26 @@ export default function BuildYourSystemClient() {
                 <h2>Your preliminary solar profile.</h2>
                 <p>This is a planning recommendation, not a final engineering design. Use it to understand system scale and start a more informed Desh Solar consultation.</p>
               </div>
-              <div className="bysResults">
+              {limitedPlanning ? <div className="bysResults">
+                <div className="bysResultHero"><div className="bysResultPrimary">
+                  <small>Planning recommendation</small><h3>{calc.profile}</h3>
+                  {billOnly ? <div className="bysResultMetrics">
+                    <div className="bysResultMetric"><span>PV Planning (energy-sized)</span><b>{round1(calc.actualPV)} kWp</b></div>
+                    <div className="bysResultMetric"><span>Roof Can Fit (maximum)</span><b>{round1(calc.roofPotential)} kWp</b></div>
+                    <div className="bysResultMetric"><span>590W Panel Count</span><b>{calc.panelCount ? `${calc.panelCount} × 590W` : "—"}</b></div>
+                    <div className="bysResultMetric"><span>Estimated monthly generation</span><b>{fmt(calc.monthlyGen)} kWh</b></div>
+                  </div> : <div className="bysWhy"><b>Dedicated project design required</b><p>These inputs are for consultation only. Specialized sizing and product recommendations are not available yet.</p></div>}
+                </div></div>
+                {billOnly && <div className="bysDisclaimer">Appliance and backup sizing are not requested. PV generation is a preliminary estimate; actual savings and inverter selection depend on daytime use, grid connection and engineering review.</div>}
+                <div className="bysResultActions">
+                  <button type="button" onClick={() => window.print()}>Save / Print PDF</button>
+                  <button className="secondary" type="button" onClick={downloadProfile}>Download Profile</button>
+                  <Link href="/contact?source=builder">Request Engineering Review →</Link>
+                  <button className="secondary" type="button" onClick={restart}>Start Again</button>
+                </div>
+                <div className="bysDisclaimer">Technical review required</div>
+              </div> : <div className="bysResults">
+                {(goal === "Solar + Backup" || goal === "Maximum Independence") && <div className="bysDisclaimer">Energy export and full solar independence are planning objectives, not verified outcomes.</div>}
                 <div className="bysResultHero">
                   <div className="bysResultPrimary">
                     <small>Planning recommendation</small><h3>{calc.profile}</h3>
@@ -2300,35 +2363,40 @@ export default function BuildYourSystemClient() {
                 </div>
                 {calc.roofLimited && <div className="bysDisclaimer" role="status">ROOF LIMIT: Estimated usable area cannot accommodate the full calculated energy target. The shown PV recommendation is area-capped; assess another roof, ground installation or adjusted energy target with an engineer.</div>}
                 <div className="bysDisclaimer">This tool is an educational/preliminary planner. Actual solar generation, savings, battery runtime and equipment selection depend on site survey, weather, shading, duty cycle, surge, phase, cable/protection design, battery limits, inverter compatibility and approved engineering. Verify current products, prices, stock, specifications and warranty terms with Desh Solar.</div>
-              </div>
+              </div>}
             </section>
 
             <div className="bysFooterNav">
-              <button type="button" disabled={step === 0} onClick={() => showStep(step - 1)}>← Back</button>
+              <button type="button" disabled={step === 0} onClick={() => showStep(adjacentStep(goal, step, -1))}>← Back</button>
               <span className="bysStepCounter">{locale === "bn" ? `ধাপ ${new Intl.NumberFormat("bn-BD").format(step + 1)} / ৭` : `Step ${step + 1} of 7`}</span>
-              {step !== 6 && <button className="primary" type="button" onClick={() => showStep(step + 1)}>Continue →</button>}
+              {step !== 6 && <button className="primary" type="button" onClick={() => showStep(adjacentStep(goal, step, 1))}>Continue →</button>}
             </div>
           </div>
 
           <aside className="bysLivePanel">
             <div className="bysLiveHead"><small>Live system preview</small><h3>{calc.profile}</h3></div>
-            <div className="bysMiniSystem"><div className="bysMiniFlow"><div className="bysMiniNode">☀</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">▦</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">↯</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">▣</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">⌂</div></div></div>
+            {!limitedPlanning && <div className="bysMiniSystem"><div className="bysMiniFlow"><div className="bysMiniNode">☀</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">▦</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">↯</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">▣</div><span className="bysMiniArrow">→</span><div className="bysMiniNode">⌂</div></div></div>}
             <div className="bysLiveMetrics">
               <div className="bysLiveMetric"><span>Property</span><b>{property}</b></div>
-              <div className="bysLiveMetric"><span>Goal</span><b>{goal}</b></div>
+              <div className="bysLiveMetric"><span>Goal</span><b>{goalLabel(goal)}</b></div>
+              {!limitedPlanning && <>
               <div className="bysLiveMetric"><span>Connected load</span><b>{fmt(calc.running)} W</b></div>
               <div className="bysLiveMetric"><span>Planning surge</span><b>{fmt(calc.peak)} W</b></div>
               <div className="bysLiveMetric"><span>Inverter class</span><b>{calc.inverterClass} kW class</b></div>
               <div className="bysLiveMetric"><span>Battery</span><b>{round1(calc.batteryKWh)} kWh</b></div>
+              </>}
+              {limitedPlanning && <div className="bysLiveMetric"><span>Equipment sizing</span><b>Technical review required</b></div>}
+              {!consultationOnly && <>
               <div className="bysLiveMetric"><span>Recommended PV</span><b>{calc.actualPV > 0 ? `${round1(calc.actualPV)} kWp` : "—"}</b></div>
               <div className="bysLiveMetric"><span>Roof Can Fit</span><b>{round1(calc.roofPotential)} kWp</b></div>
               <div className="bysLiveMetric"><span>Panel count</span><b>{calc.panelCount ? `${calc.panelCount} × 590W` : "—"}</b></div>
+              </>}
             </div>
             <div className="bysLiveProfile"><small>Current planning path</small><b>{calc.path}</b></div>
           </aside>
         </section>
 
-        {systemBuilderOpen && (
+        {systemBuilderOpen && !limitedPlanning && (
           <section
             className="bysBuilderStage"
             id="bysSystemBuilder"
