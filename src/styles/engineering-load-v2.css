@@ -1,0 +1,15 @@
+[data-load-v5] .lv5Add{display:flex;align-items:end;gap:10px;margin:14px 0}
+[data-load-v5] .lv5Add label{flex:1;min-width:0}
+[data-load-v5] label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a7bbc7}
+[data-load-v5] input,[data-load-v5] select{box-sizing:border-box;width:100%;min-width:0;background:#0b171d;color:#eaf2f5;border:1px solid #263a43;border-radius:9px;padding:10px;font:inherit}
+[data-load-v5] input:focus,[data-load-v5] select:focus{outline:1px solid #b8f66a}
+[data-load-v5] .lv5Rows{display:grid;gap:10px}
+[data-load-v5] .lv5Row{border:1px solid #263a43;border-radius:10px;padding:10px;background:#0e1b22}
+[data-load-v5] .lv5RowHead{display:flex;align-items:end;gap:8px;margin-bottom:8px}
+[data-load-v5] .lv5RowHead label{flex:1;min-width:0}
+[data-load-v5] .lv5RowFields{display:grid;grid-template-columns:1.4fr 1fr .7fr 1fr;gap:8px}
+[data-load-v5] .lv5Add button,[data-load-v5] [data-lv5-remove]{border:1px solid #38504a;border-radius:8px;background:#142b27;color:#c2ef9a;padding:10px;cursor:pointer;font:inherit}
+[data-load-v5] [data-lv5-remove]{background:#201c20;color:#f2b6b6;border-color:#51343a}
+[data-load-v5] .lv5Settings{margin-top:16px}
+[data-load-v5] [data-lv5-status][data-state="warning"]{color:#f5ca8a}
+@media(max-width:700px){[data-load-v5] .lv5RowFields{grid-template-columns:1fr 1fr}[data-load-v5] .lv5Add{align-items:stretch;flex-direction:column}}
