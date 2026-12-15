@@ -17,6 +17,9 @@ import "@/styles/engineering-lab-bangla.css";
 // DESHSOLAR_ROOF_V6_INTEGRATION
 import { roofMarkup, bindRoofV2, initialRoofState } from "@/lib/engineering-v2/roofV2Ui";
 import "@/styles/engineering-roof-v2.css";
+// DESHSOLAR_COMPAT_V7_INTEGRATION
+import { compatibilityMarkup, bindCompatibilityV2, initialCompatibilityState } from "@/lib/engineering-v2/compatibilityV2Ui";
+import "@/styles/engineering-compatibility-v2.css";
 
 const PAGE_HTML = String.raw`
 <section class="techIntro">
@@ -51,22 +54,7 @@ const PAGE_HTML = String.raw`
 <!--DESHSOLAR_BATTERY_V2_PANEL-->
 <!--DESHSOLAR_INVERTER_V5_PANEL-->
 <!--DESHSOLAR_ROOF_V6_PANEL-->
-<article class="toolPanel" data-panel="compat">
-<div class="toolForm">
-<div class="demoEyebrow">Compatibility Explorer</div>
-<h3>Screen broad architecture families.</h3>
-<div class="labFields">
-<label>PV approach<select id="compPV"><option value="normal">Residential / commercial PV</option><option value="project">High-output project PV</option><option value="portable">Portable / low-voltage PV</option></select></label>
-<label>Inverter architecture<select id="compInv"><option value="hybrid48">48 V-class hybrid</option><option value="project3p">Project / three-phase</option><option value="portable">Portable power input</option></select></label>
-<label>Battery architecture<select id="compBat"><option value="lv48">Low-voltage lithium</option><option value="project">Project-scale storage</option><option value="none">No battery</option><option value="portable">Portable battery</option></select></label>
-</div>
-<p class="toolDisclaimer">This does not verify voltage, MPPT, current, BMS communication, string design or manufacturer approval.</p>
-</div>
-<div class="toolResult compatibilityPanel">
-<small>ARCHITECTURE REVIEW</small><strong id="compStatus">—</strong><span id="compSummary"></span>
-<div class="compatRows" id="compatRows"></div>
-</div>
-</article>
+<!--DESHSOLAR_COMPAT_V7_PANEL-->
 </div>
 </section>
 <section class="techSection altLab" id="energy-os">
@@ -174,6 +162,7 @@ export default function EngineeringLabClient() {
   const batteryState = useRef(initialBatteryState());
   const loadSizingState = useRef(initialLoadState());
   const roofState = useRef(initialRoofState());
+  const compatibilityState = useRef(initialCompatibilityState());
 
   useEffect(() => {
     const root = rootRef.current;
@@ -288,85 +277,8 @@ export default function EngineeringLabClient() {
     // Roof V2: dimension-based area estimate, with legacy reference preserved.
     const cleanupRoof = bindRoofV2(root, locale, roofState.current);
 
-    // Broad compatibility screening
-    const compatibility = () => {
-      const pv = field("compPV")?.value ?? "normal";
-      const inverterType = field("compInv")?.value ?? "hybrid48";
-      const batteryType = field("compBat")?.value ?? "lv48";
-      let status = "Technical review required";
-      const rows: Array<[string, string]> = [];
-
-      if (
-        pv === "portable" ||
-        inverterType === "portable" ||
-        batteryType === "portable"
-      ) {
-        const okay =
-          pv === "portable" &&
-          inverterType === "portable" &&
-          (batteryType === "portable" || batteryType === "none");
-
-        status = okay
-          ? "Same portable architecture family"
-          : "Architecture mismatch likely";
-        rows.push([
-          "PV ↔ inverter",
-          okay ? "Portable family" : "Different architecture family",
-        ]);
-        rows.push([
-          "Battery ↔ inverter",
-          okay ? "Portable storage path" : "Dedicated input must be checked",
-        ]);
-      } else {
-        const projectInverter = inverterType === "project3p";
-        const projectBattery = batteryType === "project";
-
-        if (projectInverter && projectBattery) {
-          status = "Project-scale architecture family";
-        } else if (
-          inverterType === "hybrid48" &&
-          (batteryType === "lv48" || batteryType === "none")
-        ) {
-          status = "Likely low-voltage hybrid family";
-        }
-
-        rows.push([
-          "PV ↔ inverter",
-          projectInverter && pv === "project"
-            ? "Broad project direction"
-            : "MPPT voltage/current must be checked",
-        ]);
-        rows.push([
-          "Inverter ↔ battery",
-          batteryType === "none"
-            ? "No storage selected"
-            : projectInverter === projectBattery
-              ? "Broad voltage-family direction"
-              : "Voltage/BMS family needs review",
-        ]);
-      }
-
-      rows.push([
-        "Final verification",
-        "String voltage, current, MPPT, BMS and manufacturer approval",
-      ]);
-
-      text("compStatus", status);
-      text("compSummary", "Architecture-only screening — not compatibility approval.");
-
-      const output = $<HTMLElement>("#compatRows");
-      if (output) {
-        output.innerHTML = rows
-          .map(([label, value]) => `<div><small>${label}</small><b>${value}</b></div>`)
-          .join("");
-      }
-    };
-
-    ["compPV", "compInv", "compBat"].forEach((id) => {
-      const select = field(id);
-      if (select) select.onchange = compatibility;
-    });
-    compatibility();
+    // Equipment compatibility: manual screening and reviewed registry.
+    const cleanupCompatibility = bindCompatibilityV2(root, locale, compatibilityState.current);
 
     // Interactive Solar Energy OS
     const energy: Record<string, EnergyInfo> = {
@@ -693,6 +605,7 @@ export default function EngineeringLabClient() {
       cleanupBattery();
       cleanupLoadSizing();
       cleanupRoof();
+      cleanupCompatibility();
       root.removeEventListener("input", onNumericInput, true);
       root.removeEventListener("change", onNumericInput, true);
       translateChanges.disconnect();
@@ -706,7 +619,7 @@ export default function EngineeringLabClient() {
       className="engineeringLabRoot"
       data-locale={locale}
       dangerouslySetInnerHTML={{
-        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale)).replace("<!--DESHSOLAR_INVERTER_V5_PANEL-->", loadSizingMarkup(locale)).replace("<!--DESHSOLAR_ROOF_V6_PANEL-->", roofMarkup(locale))}</div>`,
+        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale)).replace("<!--DESHSOLAR_BATTERY_V2_PANEL-->", batteryMarkup(locale)).replace("<!--DESHSOLAR_INVERTER_V5_PANEL-->", loadSizingMarkup(locale)).replace("<!--DESHSOLAR_ROOF_V6_PANEL-->", roofMarkup(locale)).replace("<!--DESHSOLAR_COMPAT_V7_PANEL-->", compatibilityMarkup(locale))}</div>`,
       }}
     />
   );
