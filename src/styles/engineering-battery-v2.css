@@ -1,0 +1,12 @@
+/* Engineering Lab Phase 4, isolated battery panel */
+[data-battery-v2] [hidden]{display:none!important;}
+[data-battery-v2] .bv4Fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+[data-battery-v2] .bv4Fields label{min-width:0;}
+[data-battery-v2] .bv4Fields input{width:100%;min-width:0;box-sizing:border-box;}
+[data-battery-v2] .bv4Limits{margin-top:16px;padding:14px;border:1px solid rgba(160,188,195,.22);border-radius:10px;min-width:0;}
+[data-battery-v2] .bv4Limits legend{font-size:13px;color:#b8f66a;padding:0 6px;}
+[data-battery-v2] .resultTiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+[data-battery-v2] .toolResult strong,[data-battery-v2] .resultTiles b{overflow-wrap:anywhere;}
+[data-battery-v2] [data-state="warning"]{color:#f5c477;}
+[data-battery-v2] input[aria-invalid="true"]{outline:1px solid #f5c477;}
+@media(max-width:540px){[data-battery-v2] .bv4Fields{grid-template-columns:minmax(0,1fr);}}
