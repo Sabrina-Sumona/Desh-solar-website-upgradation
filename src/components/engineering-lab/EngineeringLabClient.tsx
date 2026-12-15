@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+// DESHSOLAR_GENERATION_V2_INTEGRATION
+import { generationMarkup, bindNormalGeneration, initialGenerationState } from "@/lib/engineering-v2/normalGenerationUi";
+import "@/styles/engineering-generation-v2.css";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { translateEngineeringText, translateEngineeringDom, translateEngineeringMarkup } from "@/components/i18n/EngineeringLabText";
 import "@/styles/engineering-lab-bangla-inputs.css";
@@ -37,27 +40,7 @@ const PAGE_HTML = String.raw`
 <button class="toolTab" data-tool="compat"><span>◇</span><b>Compatibility</b><small>Architecture screening</small></button>
 </div>
 <div class="toolWorkspace">
-<article class="toolPanel active" data-panel="generation">
-<div class="toolForm">
-<div class="demoEyebrow">Solar Generation Calculator</div>
-<h3>Estimate PV energy output.</h3>
-<div class="labFields">
-<label>PV size (kWp)<input id="genPV" min=".5" step=".1" type="number" value="6"/></label>
-<label>Peak-sun hours<input id="genSun" max="7" min="2" step=".1" type="number" value="4.5"/></label>
-<label>Performance factor (%)<input id="genFactor" max="95" min="50" type="number" value="82"/></label>
-</div>
-<p class="toolDisclaimer">Use site-specific solar-resource data for real engineering.</p>
-</div>
-<div class="toolResult">
-<small>ESTIMATED DAILY GENERATION</small><strong id="genDaily">—</strong>
-<div class="resultTiles">
-<div><small>Monthly</small><b id="genMonth">—</b></div>
-<div><small>Annual</small><b id="genYear">—</b></div>
-<div><small>PV Size</small><b id="genPVOut">—</b></div>
-</div>
-<div class="miniBars" id="genBars"></div>
-</div>
-</article>
+<!--DESHSOLAR_GENERATION_V2_PANEL-->
 <article class="toolPanel" data-panel="battery">
 <div class="toolForm">
 <div class="demoEyebrow">Battery Backup Lab</div>
@@ -275,6 +258,7 @@ type TopicInfo = {
 export default function EngineeringLabClient() {
   const { locale } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
+  const generationState = useRef(initialGenerationState());
 
   useEffect(() => {
     const root = rootRef.current;
@@ -374,37 +358,8 @@ export default function EngineeringLabClient() {
     window.addEventListener("hashchange", handleHashChange);
     activateToolFromHash(true);
 
-    // Solar generation calculator
-    const generation = () => {
-      const pv = Math.max(0.1, numberValue("genPV", 6));
-      const sun = clamp(numberValue("genSun", 4.5), 1, 8);
-      const factor = clamp(numberValue("genFactor", 82), 20, 100) / 100;
-      const daily = pv * sun * factor;
-
-      text("genDaily", `${daily.toFixed(1)} kWh`);
-      text("genMonth", `${Math.round(daily * 30).toLocaleString()} kWh`);
-      text("genYear", `${Math.round(daily * 365).toLocaleString()} kWh`);
-      text("genPVOut", `${pv.toFixed(1)} kWp`);
-
-      const bars = $<HTMLElement>("#genBars");
-      if (bars) {
-        bars.innerHTML = [
-          0.76, 0.82, 0.9, 0.98, 1.05, 1.08, 1.02, 0.97, 0.93, 0.88,
-          0.81, 0.74,
-        ]
-          .map(
-            (height) =>
-              `<i style="height:${Math.round(height * 62)}px"></i>`,
-          )
-          .join("");
-      }
-    };
-
-    ["genPV", "genSun", "genFactor"].forEach((id) => {
-      const input = field(id);
-      if (input) input.oninput = generation;
-    });
-    generation();
+    // Location-based normal generation. Existing five tools remain unchanged.
+    const cleanupGeneration = bindNormalGeneration(root, locale, generationState.current);
 
     // Battery backup calculator
     let batteryMode: "runtime" | "required" = "runtime";
@@ -998,6 +953,7 @@ export default function EngineeringLabClient() {
     translateEngineeringDom(root, locale);
 
     return () => {
+      cleanupGeneration();
       root.removeEventListener("input", onNumericInput, true);
       root.removeEventListener("change", onNumericInput, true);
       translateChanges.disconnect();
@@ -1011,7 +967,7 @@ export default function EngineeringLabClient() {
       className="engineeringLabRoot"
       data-locale={locale}
       dangerouslySetInnerHTML={{
-        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale)}</div>`,
+        __html: `<div class="demoPage techLabPage">${translateEngineeringMarkup(PAGE_HTML, locale).replace("<!--DESHSOLAR_GENERATION_V2_PANEL-->", generationMarkup(locale))}</div>`,
       }}
     />
   );
